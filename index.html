@@ -387,7 +387,7 @@
   <button class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
 </nav>
 
-<!-- BACKUP & DIRECT FILE RESTORE MODAL (Opens File Manager Directly, No Key!) -->
+<!-- BACKUP & DIRECT FILE RESTORE MODAL -->
 <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💾 बैकअप और सीधा Restore</strong><button class="btn-outline" onclick="closeModal('backupModal')">✕</button></div>
@@ -398,7 +398,7 @@
     </div>
     <div class="card" style="background:var(--blue-bg); border-color:#93c5fd;">
       <div style="font-weight:900; font-size:14px; color:#1e40af; margin-bottom:6px;">2️⃣ सीधा Restore करें (फ़ाइल मैनेजर खुलेगा — कोई Key नहीं)</div>
-      <input type="file" id="restoreFileInput" accept=".json,.html,application/json,text/html" style="display:none;" onchange="restoreFromFile(event)">
+      <input type="file" id="restoreFileInput" accept=".json,.html,.txt,*/*" style="display:none;" onchange="restoreFromFile(event)">
       <button class="btn-gold" style="width:100%; font-size:14px; padding:12px;" onclick="document.getElementById('restoreFileInput').click()">📂 सीधा Restore करें (फ़ाइल मैनेजर खोलें)</button>
     </div>
   </div>
@@ -502,7 +502,7 @@
     } catch (e) {}
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); localStorage.setItem('mb_laser_data', JSON.stringify(state)); }
-  function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2600); }
+  function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2800); }
 
   function renderKuberArt() {
     const box = document.getElementById('kuberArtContainer');
@@ -552,7 +552,7 @@
   function matchesPeriod(d) { if(!d) return false; const t=todayStr(); if(currentFilter==='today') return d===t; if(currentFilter==='month') return d.slice(0,7)===t.slice(0,7); if(currentFilter==='date') return d===(document.getElementById('customFilterDate').value||t); return true; }
   function getCashInBreakdown() {
     const out=[];
-    state.entries.forEach(e=>{ const ip=Number(e.initialPaid!==undefined?e.initialPaid:e.paid)||0; if(ip>0 && matchesPeriod(e.date)) out.push({name:e.name,item:e.item,payDate:e.date,amount:ip,tag:'नकद / बिल के साथ जमा'}); });
+    state.entries.forEach(e=>{ const ip=Number(e.initialPaid!==undefined?e.initialPaid:e.paid)||0; if(ip>0 && matchesPeriod(e.date)) out.push({name:e.name||'ग्राहक',item:e.item||'',payDate:e.date,amount:ip,tag:'नकद / बिल के साथ जमा'}); });
     state.payments.forEach(p=>{ if(Number(p.amount)>0 && matchesPeriod(p.date)){ const parent=state.entries.find(e=>e.id===p.entryId); out.push({name:parent?parent.name:(p.custName||'पुराना ग्राहक'),item:parent?parent.item:(p.note||'उधार जमा'),payDate:p.date,amount:Number(p.amount),tag:parent?`बिल ता. ${parent.date} का जमा`:'पुराना उधार जमा'}); } });
     return out;
   }
@@ -602,24 +602,29 @@
   }
 
   function renderEntryCard(e){
+    const custName = e.name || e.customerName || e.custName || e.title || 'नाम दर्ज नहीं';
     const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0));
-    const badge=due>0?`<span class="badge badge-udhar">उधार ₹${due}</span>`:`<span class="badge badge-paid">जमा ₹${e.paid}</span>`;
+    const badge=due>0?`<span class="badge badge-udhar">उधार ₹${due}</span>`:`<span class="badge badge-paid">जमा ₹${e.paid||0}</span>`;
     const pkt=e.status==='packet'?`<span class="badge badge-packet">📦 पैकेट</span>`:'';
-    return `<div class="entry-item"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${e.name} <span style="font-size:11px;color:var(--muted);">(${e.date})</span></div><div style="font-size:12px;color:var(--muted);">${e.item} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;">${due>0||e.status==='packet'?`<button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openJamaModal(${e.id})">💵 जमा</button>`:''}${e.phone?`<button class="btn-outline" style="padding:4px 7px;font-size:11px;" onclick="sendCustWhatsApp(${e.id})">💬</button>`:''}<button class="btn-red" onclick="deleteEntry(${e.id})">🗑️</button></div></div></div></div>`;
+    return `<div class="entry-item"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;">${due>0||e.status==='packet'?`<button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openJamaModal(${e.id})">💵 जमा</button>`:''}${e.phone?`<button class="btn-outline" style="padding:4px 7px;font-size:11px;" onclick="sendCustWhatsApp(${e.id})">💬</button>`:''}<button class="btn-red" onclick="deleteEntry(${e.id})">🗑️</button></div></div></div></div>`;
   }
+
   function renderHisab(){
     const q=(document.getElementById('searchHisab').value||'').toLowerCase(), mode=document.getElementById('hisabSortMode').value, fD=document.getElementById('hisabFromDate').value, tD=document.getElementById('hisabToDate').value;
-    let list=state.entries.filter(e=>(!q||(e.name+' '+e.item+' '+e.date).toLowerCase().includes(q))&&(!fD||e.date>=fD)&&(!tD||e.date<=tD));
-    list.sort((a,b)=>mode==='date_asc'?(a.date.localeCompare(b.date)||a.id-b.id):(b.date.localeCompare(a.date)||b.id-a.id));
+    let list=state.entries.filter(e=>{
+      const nm = e.name || e.customerName || e.custName || '';
+      return (!q||(nm+' '+(e.item||'')+' '+(e.date||'')).toLowerCase().includes(q))&&(!fD||(e.date||'')>=fD)&&(!tD||(e.date||'')<=tD);
+    });
+    list.sort((a,b)=>mode==='date_asc'?((a.date||'').localeCompare(b.date||'')||a.id-b.id):((b.date||'').localeCompare(a.date||'')||b.id-a.id));
     const c=document.getElementById('hisabList');
     if(!list.length){ c.innerHTML='<div class="card" style="text-align:center;color:var(--muted);">कोई रिकॉर्ड नहीं</div>'; return; }
     if(mode==='date_group'){
-      const g={}; list.forEach(e=>(g[e.date]=g[e.date]||[]).push(e));
+      const g={}; list.forEach(e=>{ const dk=e.date||'अज्ञात तारीख'; (g[dk]=g[dk]||[]).push(e); });
       c.innerHTML=Object.keys(g).sort((a,b)=>b.localeCompare(a)).map(d=>`<div class="date-group-header"><span>📅 ${d}</span><span>₹${g[d].reduce((s,x)=>s+(Number(x.total)||0),0).toLocaleString('en-IN')}</span></div>${g[d].map(renderEntryCard).join('')}`).join('');
     } else c.innerHTML=list.map(renderEntryCard).join('');
   }
-  function renderUdhar(){ const l=state.entries.filter(e=>((Number(e.total)||0)-(Number(e.paid)||0))>0).sort((a,b)=>b.date.localeCompare(a.date)); document.getElementById('udharList').innerHTML=l.length?l.map(renderEntryCard).join(''):'<div class="card" style="text-align:center;color:var(--muted);">कोई उधार नहीं है</div>'; }
-  function renderExpenses(){ const l=[...state.expenses].sort((a,b)=>b.date.localeCompare(a.date)); document.getElementById('expenseList').innerHTML=l.map(x=>`<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${x.desc}</div><div style="font-size:11px;color:var(--muted);">📅 ${x.date}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--red);">-₹${Number(x.amount).toLocaleString('en-IN')}</strong><button class="btn-red" onclick="deleteExpense(${x.id})">🗑️</button></div></div>`).join(''); }
+  function renderUdhar(){ const l=state.entries.filter(e=>((Number(e.total)||0)-(Number(e.paid)||0))>0).sort((a,b)=>(b.date||'').localeCompare(a.date||'')); document.getElementById('udharList').innerHTML=l.length?l.map(renderEntryCard).join(''):'<div class="card" style="text-align:center;color:var(--muted);">कोई उधार नहीं है</div>'; }
+  function renderExpenses(){ const l=[...state.expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||'')); document.getElementById('expenseList').innerHTML=l.map(x=>`<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${x.desc}</div><div style="font-size:11px;color:var(--muted);">📅 ${x.date||''}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--red);">-₹${Number(x.amount||0).toLocaleString('en-IN')}</strong><button class="btn-red" onclick="deleteExpense(${x.id})">🗑️</button></div></div>`).join(''); }
   function autoFillRate(){ const v=document.getElementById('eItem').value; if(v.includes('300')) document.getElementById('eLabor').value=300; else if(v.includes('500')) document.getElementById('eLabor').value=500; else if(v.includes('600')) document.getElementById('eLabor').value=600; calcEntryTotal(); }
   function calcEntryTotal(){ const m=document.getElementById('eMetal').value, w=parseFloat(document.getElementById('eWeight').value)||0, r=parseFloat(document.getElementById('eRate').value)||state.rate, l=parseFloat(document.getElementById('eLabor').value)||0, mk=Number(state.markup??30); document.getElementById('eTotal').value=(m==='silver_own'?Math.round(w*(r+mk)):0)+l; }
   function saveEntry(){
@@ -630,15 +635,14 @@
     saveState(); ['eName','ePhone','eWeight','ePaid','eNote'].forEach(id=>document.getElementById(id).value=''); toast('✅ बिल सेव हो गया'); switchTab(0);
   }
   function deleteEntry(id){ if(!confirm('डिलीट करें?')) return; state.entries=state.entries.filter(e=>e.id!==id); state.payments=state.payments.filter(p=>p.entryId!==id); saveState(); renderAll(); }
-  function openJamaModal(id){ const e=state.entries.find(x=>x.id===id); if(!e) return; const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0)); document.getElementById('jamaEntryId').value=id; document.getElementById('jamaCustInfo').textContent=`${e.name} • बकाया: ₹${due}`; document.getElementById('jamaDate').value=todayStr(); document.getElementById('jamaAmt').value=due; document.getElementById('jamaDeliverCheck').checked=e.status==='packet'; document.getElementById('jamaModal').classList.add('open'); }
-  function submitJama(){ const id=Number(document.getElementById('jamaEntryId').value), e=state.entries.find(x=>x.id===id); if(!e) return; const amt=Number(document.getElementById('jamaAmt').value)||0, d=document.getElementById('jamaDate').value||todayStr(); if(amt>0){ e.paid=(Number(e.paid)||0)+amt; state.payments.push({id:Date.now(),entryId:e.id,custName:e.name,date:d,amount:amt,note:e.item}); } if(document.getElementById('jamaDeliverCheck').checked) e.status='delivered'; saveState(); closeModal('jamaModal'); renderAll(); toast('✅ जमा हो गया'); }
+  function openJamaModal(id){ const e=state.entries.find(x=>x.id===id); if(!e) return; const custName = e.name || e.customerName || e.custName || 'ग्राहक'; const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0)); document.getElementById('jamaEntryId').value=id; document.getElementById('jamaCustInfo').textContent=`${custName} • बकाया: ₹${due}`; document.getElementById('jamaDate').value=todayStr(); document.getElementById('jamaAmt').value=due; document.getElementById('jamaDeliverCheck').checked=e.status==='packet'; document.getElementById('jamaModal').classList.add('open'); }
+  function submitJama(){ const id=Number(document.getElementById('jamaEntryId').value), e=state.entries.find(x=>x.id===id); if(!e) return; const amt=Number(document.getElementById('jamaAmt').value)||0, d=document.getElementById('jamaDate').value||todayStr(); const custName = e.name || e.customerName || e.custName || 'ग्राहक'; if(amt>0){ e.paid=(Number(e.paid)||0)+amt; state.payments.push({id:Date.now(),entryId:e.id,custName,date:d,amount:amt,note:e.item}); } if(document.getElementById('jamaDeliverCheck').checked) e.status='delivered'; saveState(); closeModal('jamaModal'); renderAll(); toast('✅ जमा हो गया'); }
   function saveExpense(){ const amt=Number(document.getElementById('expAmt').value)||0, desc=document.getElementById('expDesc').value.trim(); if(!amt||!desc) return toast('⚠️ विवरण लिखें'); state.expenses.push({id:Date.now(),date:document.getElementById('expDate').value||todayStr(),amount:amt,desc}); saveState(); document.getElementById('expAmt').value=''; document.getElementById('expDesc').value=''; renderAll(); }
   function deleteExpense(id){ state.expenses=state.expenses.filter(x=>x.id!==id); saveState(); renderAll(); }
   function promptSilverRate(){ const r=prompt('चांदी भाव (₹/g):', state.rate); if(r && !isNaN(r)){ state.rate=Number(r); document.getElementById('eRate').value=state.rate; saveState(); renderAll(); } }
   function toggleWidget(k){ state.visibility[k]=document.getElementById('vis-'+k).checked; saveState(); renderAll(); }
   function toggleWidgetFromAdmin(k, checked){ state.visibility[k]=checked; saveState(); renderAll(); }
 
-  // SAVE BACKUP AS index.html INSIDE "mb laser" FOLDER
   async function saveBackupInMBLaserFolder(){
     const payload = JSON.stringify({ ...state, _backupAppHtml: document.documentElement.outerHTML }, null, 2);
     const info = document.getElementById('backupSaveInfo');
@@ -664,7 +668,28 @@
     toast('✅ बैकअप फ़ाइल सेव हो गई!');
   }
 
-  // DIRECT RESTORE FROM FILE MANAGER (Supports both JSON backup & embedded index.html backup)
+  // Normalize any old backup entry fields so customer names are ALWAYS preserved
+  function normalizeEntries(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.map((e, idx) => {
+      const resolvedName = (
+        e.name || e.customerName || e.custName || e.grahakName ||
+        e.clientName || e.partyName || e.customer || e.title || ''
+      ).toString().trim() || ('ग्राहक #' + (idx + 1));
+      return {
+        ...e,
+        id: e.id || (Date.now() + idx),
+        name: resolvedName,
+        date: e.date || e.billDate || e.createdAt || todayStr(),
+        item: e.item || e.workType || e.work || e.category || 'कस्टम काम',
+        total: Number(e.total ?? e.amount ?? e.billTotal ?? 0) || 0,
+        paid: Number(e.paid ?? e.advance ?? e.jama ?? 0) || 0,
+        initialPaid: Number(e.initialPaid ?? e.paid ?? e.advance ?? 0) || 0,
+        status: e.status || (e.isPacket ? 'packet' : 'delivered')
+      };
+    });
+  }
+
   function restoreFromFile(ev){
     const f = ev.target.files[0];
     if(!f) return;
@@ -677,15 +702,32 @@
           d = JSON.parse(rawText);
         } else {
           const match = rawText.match(/const\s+state\s*=\s*(\{[\s\S]*?\});/);
-          if(match) d = JSON.parse(match[1]);
+          if(match) {
+            try { d = JSON.parse(match[1]); }
+            catch(_) { d = (new Function('return ' + match[1]))(); }
+          }
         }
-        if(!d || !Array.isArray(d.entries)) return toast('⚠️ यह सही MB Laser बैकअप फ़ाइल नहीं है');
+        if(!d) return toast('⚠️ यह सही MB Laser बैकअप फ़ाइल नहीं है');
+
+        // Support both { entries: [...] } and raw array [...] backup formats
+        const rawEntries = Array.isArray(d) ? d : (d.entries || d.bills || d.records || []);
+        const cleanedEntries = normalizeEntries(rawEntries);
+        const cleanedPayments = Array.isArray(d.payments) ? d.payments : (Array.isArray(d.udharPayments) ? d.udharPayments : []);
+        const cleanedExpenses = Array.isArray(d.expenses) ? d.expenses : [];
+
         delete d._backupAppHtml;
-        state = { ...state, ...d, visibility: { ...state.visibility, ...(d.visibility || {}) } };
+        state = {
+          ...state,
+          ...(Array.isArray(d) ? {} : d),
+          entries: cleanedEntries,
+          payments: cleanedPayments,
+          expenses: cleanedExpenses,
+          visibility: { ...state.visibility, ...((d && d.visibility) || {}) }
+        };
         saveState();
         renderAll();
         closeModal('backupModal');
-        toast(`✅ ${state.entries.length} बिल सफलतापूर्वक Restore हो गए!`);
+        toast(`✅ ${cleanedEntries.length} ग्राहकों के नाम व बिल Restore हो गए!`);
       }catch(err){
         toast('⚠️ फ़ाइल पढ़ने में त्रुटि');
       }
@@ -697,7 +739,7 @@
   function sendBackupWhatsApp(){ window.location.href=`whatsapp://send?text=${encodeURIComponent(`*${state.shopTitle}*
 कुल बिल: ${state.entries.length}
 चांदी भाव: ₹${state.rate}/g`)}`; }
-  function sendCustWhatsApp(id){ const e=state.entries.find(x=>x.id===id); if(!e) return; const p=e.phone.replace(/\D/g,''), fp=p.length===10?'91'+p:p; window.location.href=`whatsapp://send?phone=${fp}&text=${encodeURIComponent(`नमस्ते ${e.name} जी, ${state.shopTitle} से ऑर्डर (${e.item}) कुल ₹${e.total}, जमा ₹${e.paid}, बकाया ₹${Math.max(0,e.total-e.paid)}`)}`; }
+  function sendCustWhatsApp(id){ const e=state.entries.find(x=>x.id===id); if(!e) return; const p=(e.phone||'').replace(/\D/g,''), fp=p.length===10?'91'+p:p; const custName = e.name || e.customerName || e.custName || 'ग्राहक'; window.location.href=`whatsapp://send?phone=${fp}&text=${encodeURIComponent(`नमस्ते ${custName} जी, ${state.shopTitle} से ऑर्डर (${e.item}) कुल ₹${e.total}, जमा ₹${e.paid}, बकाया ₹${Math.max(0,e.total-e.paid)}`)}`; }
   function openBackupModal(){ document.getElementById('backupModal').classList.add('open'); }
 
   function openAdminModal(){
@@ -718,7 +760,7 @@
       document.getElementById('admKuberPin').checked = !!state.visibility.kuberBanner;
       document.getElementById('adminSilverStock').textContent=state.silverStock+' g';
       const pk=state.entries.filter(e=>e.status==='packet');
-      document.getElementById('adminPacketList').innerHTML=pk.length?pk.map(p=>`<div>📦 <b>${p.name}</b> - ${p.item}</div>`).join(''):'कोई पैकेट नहीं';
+      document.getElementById('adminPacketList').innerHTML=pk.length?pk.map(p=>`<div>📦 <b>${p.name||'ग्राहक'}</b> - ${p.item}</div>`).join(''):'कोई पैकेट नहीं';
       toast('🔓 Admin Studio खुल गया');
     } else toast('❌ गलत PIN');
   }
@@ -741,6 +783,7 @@
   function printHisab(){ window.print(); }
 
   loadState();
+  state.entries = normalizeEntries(state.entries);
   document.getElementById('eDate').value=todayStr();
   document.getElementById('expDate').value=todayStr();
   document.getElementById('customFilterDate').value=todayStr();
