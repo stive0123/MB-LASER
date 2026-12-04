@@ -24,6 +24,8 @@
     --muted: #64748b;
     --border: #e2e8f0;
   }
+
+  /* 6 DISTINCT VISUAL THEMES FOR COMPLETE LOOK & FEEL SWITCHING */
   body[data-theme="dark"] {
     --bg: #090d16; --card: #111827; --navy: #030712; --navy-light: #1f2937;
     --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
@@ -35,11 +37,15 @@
   }
   body[data-theme="emerald"] {
     --bg: #ecfdf5; --card: #ffffff; --navy: #064e3b; --navy-light: #065f46;
-    --gold: #d97706; --text: #022c22; --muted: #047857; --border: #a7f3d0;
+    --gold: #059669; --text: #022c22; --muted: #047857; --border: #a7f3d0;
   }
   body[data-theme="saffron"] {
     --bg: #fff7ed; --card: #ffffff; --navy: #7c2d12; --navy-light: #9a3412;
     --gold: #ea580c; --text: #431407; --muted: #9a3412; --border: #fed7aa;
+  }
+  body[data-theme="ocean-sapphire"] {
+    --bg: #eef4fb; --card: #ffffff; --navy: #0b2545; --navy-light: #13315c;
+    --gold: #0284c7; --text: #0b2545; --muted: #475569; --border: #cbd5e1;
   }
   body[data-theme="midnight-gold"] {
     --bg: #0c0a09; --card: #1c1917; --navy: #1c1917; --navy-light: #292524;
@@ -185,30 +191,6 @@
   .modal-backdrop.open { display: flex; }
   .modal-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 16px; }
   .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fbbf24; padding: 9px 16px; border-radius: 20px; font-size: 12.5px; font-weight: 700; z-index: 120; display: none; }
-
-  /* 5 DISTINCT VISUAL THEMES FOR LOOK & FEEL SWITCHING */
-  body[data-theme="ocean-sapphire"] {
-    --bg: #eef4fb; --card: #ffffff; --navy: #0b2545; --navy-light: #13315c;
-    --gold: #0284c7; --text: #0b2545; --muted: #475569; --border: #cbd5e1;
-  }
-  body[data-theme="royal-velvet"] {
-    --bg: #fdf4f8; --card: #fffdfd; --navy: #4a0e2e; --navy-light: #6b1442;
-    --gold: #e11d48; --text: #2d071b; --muted: #7c3a5c; --border: #f5d0e3;
-  }
-  body[data-theme="forest-emerald"] {
-    --bg: #ecfdf5; --card: #ffffff; --navy: #064e3b; --navy-light: #065f46;
-    --gold: #059669; --text: #022c22; --muted: #047857; --border: #a7f3d0;
-  }
-  body[data-theme="obsidion-gold"] {
-    --bg: #090d16; --card: #111827; --navy: #030712; --navy-light: #1f2937;
-    --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
-    --green-bg: rgba(5,150,105,0.18); --red-bg: rgba(220,38,38,0.18); --blue-bg: rgba(37,99,235,0.18);
-  }
-  body[data-theme="kesariya-raj"] {
-    --bg: #fff7ed; --card: #ffffff; --navy: #7c2d12; --navy-light: #9a3412;
-    --gold: #ea580c; --text: #431407; --muted: #9a3412; --border: #fed7aa;
-  }
-
 </style>
 </head>
 <body data-theme="classic">
@@ -234,13 +216,7 @@
     <div id="w-kuberBanner" class="kuber-banner">
       <div class="kuber-art" id="kuberArtContainer">
         <svg viewBox="0 0 100 100" width="60" height="60">
-          <defs>
-            <radialGradient id="kuberGlow" cx="50%" cy="40%" r="55%">
-              <stop offset="0%" stop-color="#fef9c3"/>
-              <stop offset="65%" stop-color="#f59e0b"/>
-              <stop offset="100%" stop-color="#78350f"/>
-            </radialGradient>
-          </defs>
+          <defs><radialGradient id="kuberGlow" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></radialGradient></defs>
           <circle cx="50" cy="48" r="42" fill="url(#kuberGlow)" opacity="0.5"/>
           <path d="M28,32 Q50,6 72,32 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2.2"/>
           <circle cx="50" cy="18" r="4" fill="#dc2626"/>
@@ -254,9 +230,7 @@
           <path d="M24,78 Q50,54 76,78 Z" fill="#d97706" stroke="#78350f" stroke-width="2.2"/>
           <path d="M36,57 Q50,70 64,57" stroke="#fef08a" stroke-width="3.2" fill="none"/>
           <ellipse cx="50" cy="83" rx="18" ry="11" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
-          <circle cx="43" cy="72" r="3.2" fill="#fde047"/>
-          <circle cx="50" cy="70" r="3.8" fill="#fde047"/>
-          <circle cx="57" cy="72" r="3.2" fill="#fde047"/>
+          <circle cx="43" cy="72" r="3.2" fill="#fde047"/><circle cx="50" cy="70" r="3.8" fill="#fde047"/><circle cx="57" cy="72" r="3.2" fill="#fde047"/>
           <text x="50" y="87" font-size="10.5" font-weight="900" fill="#fef08a" text-anchor="middle">ॐ</text>
         </svg>
       </div>
@@ -319,15 +293,46 @@
     </div>
   </div>
 
-  <!-- TAB 1: नई एंट्री -->
+  <!-- TAB 1: नई एंट्री (WITH LIVE SUGGESTIONS & FULL EDIT MODE) -->
   <div id="tab-1" class="tab-panel">
     <div class="card">
-      <div style="font-weight:900; font-size:16px; margin-bottom:10px;">➕ नया काम / बिल एंट्री</div>
-      <div class="row-2"><div class="form-group"><label>तारीख</label><input type="date" id="eDate"></div><div class="form-group"><label>मोबाइल नंबर</label><input type="tel" id="ePhone" placeholder="98XXXXXXXX"></div></div>
-      <div class="form-group"><label>ग्राहक का नाम *</label><input type="text" id="eName" placeholder="जैसे: राहुल सोनी"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div id="formHeading" style="font-weight:900; font-size:16px;">➕ नया काम / बिल एंट्री</div>
+        <button type="button" id="cancelFormEditBtn" class="btn-outline" style="display:none; padding:4px 9px; font-size:11px;" onclick="resetEntryForm()">रद्द करें ✕</button>
+      </div>
+      <input type="hidden" id="eEditId" value="">
       <div class="row-2">
-        <div class="form-group"><label>काम / आइटम</label><select id="eItem" onchange="autoFillRate()"><option value="Single Name Pendant (Cutting)">Single Name Pendant (₹300)</option><option value="Single Name + Engraving">Single Name + Engraving (₹500)</option><option value="Couple Name Pendant">Couple Name Pendant (₹500)</option><option value="Couple Name + Engraving">Couple Name + Engraving (₹600)</option><option value="Silver Kada / Bracelet">पन्जाबी कड़ा / ब्रेसलेट</option><option value="Ring / Locket / Coin">अंगूठी / लॉकेट / सिक्का</option><option value="Laser Soldering / Polish">लेजर सोल्डरिंग / पॉलिश</option><option value="Custom Work">अन्य कस्टम काम</option></select></div>
-        <div class="form-group"><label>धातु</label><select id="eMetal" onchange="calcEntryTotal()"><option value="silver_own">हमारी चांदी (भाव + मार्कअप)</option><option value="silver_cust">ग्राहक की चांदी (मजदूरी)</option><option value="gold_cust">ग्राहक का सोना (मजदूरी)</option></select></div>
+        <div class="form-group"><label>तारीख</label><input type="date" id="eDate"></div>
+        <div class="form-group"><label>मोबाइल नंबर</label><input type="tel" id="ePhone" placeholder="98XXXXXXXX"></div>
+      </div>
+      <div class="form-group">
+        <label>ग्राहक का नाम *</label>
+        <input type="text" id="eName" list="custSuggestions" placeholder="जैसे: राहुल सोनी" oninput="renderCustomerSuggestChips()" onfocus="renderCustomerSuggestChips()">
+        <datalist id="custSuggestions"></datalist>
+        <div id="custSuggestChips" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
+      </div>
+      <div class="row-2">
+        <div class="form-group">
+          <label>काम / आइटम</label>
+          <select id="eItem" onchange="autoFillRate()">
+            <option value="Single Name Pendant (Cutting)">Single Name Pendant (₹300)</option>
+            <option value="Single Name + Engraving">Single Name + Engraving (₹500)</option>
+            <option value="Couple Name Pendant">Couple Name Pendant (₹500)</option>
+            <option value="Couple Name + Engraving">Couple Name + Engraving (₹600)</option>
+            <option value="Silver Kada / Bracelet">पन्जाबी कड़ा / ब्रेसलेट</option>
+            <option value="Ring / Locket / Coin">अंगूठी / लॉकेट / सिक्का</option>
+            <option value="Laser Soldering / Polish">लेजर सोल्डरिंग / पॉलिश</option>
+            <option value="Custom Work">अन्य कस्टम काम</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>धातु</label>
+          <select id="eMetal" onchange="calcEntryTotal()">
+            <option value="silver_own">हमारी चांदी (भाव + मार्कअप)</option>
+            <option value="silver_cust">ग्राहक की चांदी (मजदूरी)</option>
+            <option value="gold_cust">ग्राहक का सोना (मजदूरी)</option>
+          </select>
+        </div>
       </div>
       <div class="row-3">
         <div class="form-group"><label>वजन (g)</label><input type="number" step="0.01" id="eWeight" placeholder="0.00" oninput="calcEntryTotal()"></div>
@@ -339,10 +344,16 @@
         <div class="form-group"><label>जमा / एडवांस (₹)</label><input type="number" id="ePaid" placeholder="0"></div>
       </div>
       <div class="row-2">
-        <div class="form-group"><label>स्थिति</label><select id="eStatus"><option value="delivered">✅ सामान ले गया</option><option value="packet">📦 पैकेट दुकान में पड़ा है</option></select></div>
+        <div class="form-group">
+          <label>स्थिति</label>
+          <select id="eStatus">
+            <option value="delivered">✅ सामान ले गया</option>
+            <option value="packet">📦 पैकेट दुकान में पड़ा है</option>
+          </select>
+        </div>
         <div class="form-group"><label>नोट</label><input type="text" id="eNote" placeholder="विवरण..."></div>
       </div>
-      <button class="btn-gold" style="width:100%; font-size:15px; padding:13px;" onclick="saveEntry()">💾 बिल सेव करें</button>
+      <button id="eSubmitBtn" class="btn-gold" style="width:100%; font-size:15px; padding:13px;" onclick="saveEntry()">💾 बिल सेव करें</button>
     </div>
   </div>
 
@@ -372,22 +383,17 @@
     <div id="hisabList"></div>
   </div>
 
-  <!-- TAB 5: ⚙️ सेटिंग्स -->
+  <!-- TAB 5: ⚙️ सेटिंग्स (ADJUST HOME & EVERY TAB) -->
   <div id="tab-5" class="tab-panel">
     <div class="card">
-      <div style="font-weight:900; font-size:15px;">🎨 ऐप थीम चुनें (तुरंत बदलें)</div>
-      <div class="theme-grid" style="grid-template-columns: repeat(5, 1fr);">
-        <div class="theme-chip" id="th-ocean-sapphire" onclick="setTheme('ocean-sapphire')"><div class="theme-swatch" style="background:#0b2545;"></div>Sapphire</div>
-        <div class="theme-chip" id="th-royal-velvet" onclick="setTheme('royal-velvet')"><div class="theme-swatch" style="background:#4a0e2e;"></div>Velvet</div>
-        <div class="theme-chip" id="th-forest-emerald" onclick="setTheme('forest-emerald')"><div class="theme-swatch" style="background:#064e3b;"></div>Emerald</div>
-        <div class="theme-chip" id="th-obsidion-gold" onclick="setTheme('obsidion-gold')"><div class="theme-swatch" style="background:#f59e0b;"></div>Obsidian</div>
-        <div class="theme-chip" id="th-kesariya-raj" onclick="setTheme('kesariya-raj')"><div class="theme-swatch" style="background:#ea580c;"></div>केसरिया</div>
-
+      <div style="font-weight:900; font-size:15px;">🎨 ऐप थीम चुनें (तुरंत लुक बदलें)</div>
+      <div class="theme-grid">
         <div class="theme-chip active" id="th-classic" onclick="setTheme('classic')"><div class="theme-swatch" style="background:#0f172a;"></div>Navy Gold</div>
         <div class="theme-chip" id="th-dark" onclick="setTheme('dark')"><div class="theme-swatch" style="background:#030712;"></div>Dark Mode</div>
         <div class="theme-chip" id="th-royal" onclick="setTheme('royal')"><div class="theme-swatch" style="background:#3b0a2a;"></div>Royal</div>
         <div class="theme-chip" id="th-emerald" onclick="setTheme('emerald')"><div class="theme-swatch" style="background:#064e3b;"></div>Emerald</div>
         <div class="theme-chip" id="th-saffron" onclick="setTheme('saffron')"><div class="theme-swatch" style="background:#7c2d12;"></div>भगवा</div>
+        <div class="theme-chip" id="th-ocean-sapphire" onclick="setTheme('ocean-sapphire')"><div class="theme-swatch" style="background:#0b2545;"></div>Sapphire</div>
         <div class="theme-chip" id="th-midnight-gold" onclick="setTheme('midnight-gold')"><div class="theme-swatch" style="background:#f59e0b;"></div>Black Gold</div>
       </div>
     </div>
@@ -411,47 +417,12 @@
 
 <nav class="bottom-nav">
   <button class="nav-item active" onclick="switchTab(0)"><span class="nav-icon">🏠</span><span>सारांश</span></button>
-  <button class="nav-item plus-btn" onclick="switchTab(1)"><span class="nav-icon">+</span><span>नई एंट्री</span></button>
+  <button class="nav-item plus-btn" onclick="openNewEntryTab()"><span class="nav-icon">+</span><span>नई एंट्री</span></button>
   <button class="nav-item" onclick="switchTab(2)"><span class="nav-dot" id="udharDot" style="display:none;"></span><span class="nav-icon">⏳</span><span>उधार</span></button>
   <button class="nav-item" onclick="switchTab(3)"><span class="nav-icon">💸</span><span>खर्चा</span></button>
   <button class="nav-item" onclick="switchTab(4)"><span class="nav-icon">📒</span><span>हिसाब</span></button>
   <button class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
 </nav>
-
-<!-- EDIT ENTRY MODAL (Full Editing of Any Customer Entry!) -->
-<div id="editEntryModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('editEntryModal')">
-  <div class="modal-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong style="font-size:16px;">✏️ ग्राहक एंट्री एडिट करें</strong>
-      <button class="btn-outline" onclick="closeModal('editEntryModal')">✕</button>
-    </div>
-    <input type="hidden" id="editId">
-    <div class="row-2">
-      <div class="form-group"><label>तारीख (Date)</label><input type="date" id="editDate"></div>
-      <div class="form-group"><label>मोबाइल नंबर</label><input type="tel" id="editPhone"></div>
-    </div>
-    <div class="form-group"><label>ग्राहक का नाम *</label><input type="text" id="editName"></div>
-    <div class="row-2">
-      <div class="form-group"><label>काम / आइटम</label><input type="text" id="editItem"></div>
-      <div class="form-group"><label>वजन (g)</label><input type="number" step="0.01" id="editWeight"></div>
-    </div>
-    <div class="row-2">
-      <div class="form-group"><label>कुल बिल राशि (₹)</label><input type="number" id="editTotal" style="font-weight:900;"></div>
-      <div class="form-group"><label>कुल जमा राशि (₹)</label><input type="number" id="editPaid" style="font-weight:900;"></div>
-    </div>
-    <div class="row-2">
-      <div class="form-group">
-        <label>स्थिति</label>
-        <select id="editStatus">
-          <option value="delivered">✅ सामान ले गया</option>
-          <option value="packet">📦 पैकेट दुकान में पड़ा है</option>
-        </select>
-      </div>
-      <div class="form-group"><label>नोट</label><input type="text" id="editNote"></div>
-    </div>
-    <button class="btn-gold" style="width:100%; font-size:15px; padding:12px;" onclick="saveEditedEntry()">✅ बदलाव सेव करें</button>
-  </div>
-</div>
 
 <!-- BACKUP & DIRECT FILE RESTORE MODAL -->
 <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
@@ -470,17 +441,18 @@
   </div>
 </div>
 
-<!-- FULL EDITABLE ADMIN STUDIO MODAL -->
+<!-- FULL EDITABLE & CUSTOMIZABLE ADMIN STUDIO MODAL -->
 <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('adminModal')">
   <div class="modal-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>🔐 Owner / Admin Studio (पूरा एडिट)</strong><button class="btn-outline" onclick="closeModal('adminModal')">✕</button></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>🔐 Owner / Admin Studio (पूरा एडिट व कस्टमाइज़)</strong><button class="btn-outline" onclick="closeModal('adminModal')">✕</button></div>
     <div id="adminLockScreen">
       <p style="font-size:12.5px; color:var(--muted);">PIN डालकर <b>Enter</b> दबाएं (डिफ़ॉल्ट: <b>1234</b>):</p>
       <form onsubmit="event.preventDefault(); unlockAdmin();"><div class="row-2"><input type="password" id="adminPinInput" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockAdmin();}"><button type="submit" class="btn-gold">🔓 खोलें</button></div></form>
     </div>
     <div id="adminContent" style="display:none;">
+      <!-- Shop & Home Screen Editor -->
       <div class="card">
-        <div style="font-weight:900; font-size:14px; margin-bottom:8px;">✏️ दुकान नाम, मंत्र व रेट एडिट करें</div>
+        <div style="font-weight:900; font-size:14px; margin-bottom:8px;">✏️ होम स्क्रीन, दुकान नाम, मंत्र व रेट एडिट करें</div>
         <div class="form-group"><label>दुकान का नाम</label><input type="text" id="edShopTitle"></div>
         <div class="form-group"><label>सब-टाइटल / पता</label><input type="text" id="edShopSub"></div>
         <div class="form-group"><label>ऊपरी शुभ मंत्र</label><input type="text" id="edMantra"></div>
@@ -491,6 +463,33 @@
         <button class="btn-gold" style="width:100%;" onclick="saveAdminShopEdit()">💾 सभी बदलाव सेव करें</button>
       </div>
 
+      <!-- Add New Custom Work Preset (For Entry Tab) -->
+      <div class="card">
+        <div style="font-weight:900; font-size:14px; margin-bottom:6px;">➕ नया काम / आइटम ऑप्शन जोड़ें (नई एंट्री टैब के लिए)</div>
+        <div class="row-2">
+          <input type="text" id="newCustomWorkName" placeholder="नया काम (जैसे: Chain Cutting)">
+          <button type="button" class="btn-dark" onclick="addCustomWorkItem()">+ जोड़ें</button>
+        </div>
+      </div>
+
+      <!-- Add Quick Note / Custom Field for Any Tab -->
+      <div class="card">
+        <div style="font-weight:900; font-size:14px; margin-bottom:6px;">📝 नया कस्टम नियम / नोट जोड़ें</div>
+        <div class="row-2">
+          <select id="newCustomNoteTab">
+            <option value="होम स्क्रीन">होम स्क्रीन</option>
+            <option value="नई एंट्री">नई एंट्री</option>
+            <option value="उधार">उधार</option>
+            <option value="खर्चा">खर्चा</option>
+            <option value="हिसाब">हिसाब</option>
+          </select>
+          <input type="text" id="newCustomNoteText" placeholder="नया नियम या नोट लिखें...">
+        </div>
+        <button type="button" class="btn-outline" style="width:100%; margin-top:8px;" onclick="addCustomTabNote()">+ नोट सेव करें</button>
+        <div id="customTabNotesList" style="margin-top:8px; font-size:12px;"></div>
+      </div>
+
+      <!-- Kuber Ji Pin & Custom Photo Upload -->
       <div class="card" style="background:#fffbeb; color:#78350f;">
         <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🙏 श्री धन कुबेर जी पिन व फोटो सेटिंग</div>
         <div class="toggle-row"><span>होम स्क्रीन पर कुबेर जी पिन रखें</span><label class="switch"><input type="checkbox" id="admKuberPin" onchange="toggleWidgetFromAdmin('kuberBanner', this.checked)"><span class="slider"></span></label></div>
@@ -554,6 +553,8 @@
     shopSub: 'सोनी मणिलाल भुदरजी भाई • रायपुर',
     mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः',
     customKuberPhoto: '',
+    customWorkItems: [],
+    customTabNotes: [],
     entries: [], expenses: [], payments: [],
     visibility: { kuberBanner:true, gallaHero:true, silverRateBar:true, quickActions:true, kpiCards:true, silverAvgCard:true, recentEntries:true }
   };
@@ -565,6 +566,8 @@
         const p = JSON.parse(raw);
         state = { ...state, ...p, visibility: { ...state.visibility, ...(p.visibility || {}) } };
       }
+      if (!Array.isArray(state.customWorkItems)) state.customWorkItems = [];
+      if (!Array.isArray(state.customTabNotes)) state.customTabNotes = [];
     } catch (e) {}
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); localStorage.setItem('mb_laser_data', JSON.stringify(state)); }
@@ -611,13 +614,20 @@
 
   let currentTab = 0, currentFilter = 'today';
   function switchTab(i) { if (i<0||i>5) return; currentTab=i; document.querySelectorAll('.tab-panel').forEach((p,idx)=>p.classList.toggle('active',idx===i)); document.querySelectorAll('.nav-item').forEach((n,idx)=>n.classList.toggle('active',idx===i)); renderAll(); }
+
+  function openNewEntryTab() {
+    resetEntryForm();
+    switchTab(1);
+    renderCustomerSuggestChips();
+  }
+
   let sx=0, sy=0;
   document.addEventListener('touchstart', e=>{ sx=e.changedTouches[0].screenX; sy=e.changedTouches[0].screenY; }, {passive:true});
   document.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].screenX-sx, dy=e.changedTouches[0].screenY-sy; if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.4){ if(dx<0 && currentTab<5) switchTab(currentTab+1); else if(dx>0 && currentTab>0) switchTab(currentTab-1); } }, {passive:true});
   function setFilter(f, btn) { currentFilter=f; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('pickDateRow').style.display=f==='date'?'block':'none'; const map={today:'आज का',month:'इस महीने का',date:'चुनी तारीख',all:'अब तक का कुल'}; document.getElementById('periodBadge').textContent=map[f]; renderAll(); }
   function matchesPeriod(d) { if(!d) return false; const t=todayStr(); if(currentFilter==='today') return d===t; if(currentFilter==='month') return d.slice(0,7)===t.slice(0,7); if(currentFilter==='date') return d===(document.getElementById('customFilterDate').value||t); return true; }
 
-  // Accurate date-based cash-in: an entry's initialPaid belongs strictly to entry.date (NOT today if entry is from an older date)
+  // Accurate date-based cash-in: an entry's initialPaid belongs strictly to entry.date
   function getCashInBreakdown() {
     const out = [];
     state.entries.forEach(e => {
@@ -650,12 +660,50 @@
   function toggleCashBreakdown(){ const b=document.getElementById('cashTraceBox'); b.style.display=b.style.display==='none'?'block':'none'; renderCashBreakdown(); }
   function renderCashBreakdown(){
     const list=getCashInBreakdown(), el=document.getElementById('cashTraceList');
-    el.innerHTML = list.length ? list.map(i=>`<div class="trace-item"><div><div style="font-weight:800;font-size:13px;">${i.name}</div><div style="font-size:11px;color:#059669;">${i.tag} • जमा ता.: <b>${i.payDate}</b></div></div><div style="font-weight:900;color:#059669;">+₹${i.amount.toLocaleString('en-IN')}</div></div>`).join('') : '<div style="font-size:12px;">इस तारीख में कोई नकद जमा नहीं है।</div>';
+    el.innerHTML = list.length ? list.map(i=>`<div class="trace-item"><div><div style="font-weight:800;font-size:13px;">${i.name}</div><div style="font-size:11px;color:#059669;">${i.tag} • ता.: <b>${i.payDate}</b></div></div><div style="font-weight:900;color:#059669;">+₹${i.amount.toLocaleString('en-IN')}</div></div>`).join('') : '<div style="font-size:12px;">इस तारीख में कोई नकद जमा नहीं है।</div>';
+  }
+
+  function syncCustomWorkDropdown() {
+    const sel = document.getElementById('eItem');
+    if (!sel) return;
+    const base = [
+      'Single Name Pendant (Cutting)',
+      'Single Name + Engraving',
+      'Couple Name Pendant',
+      'Couple Name + Engraving',
+      'Silver Kada / Bracelet',
+      'Ring / Locket / Coin',
+      'Laser Soldering / Polish',
+      'Custom Work'
+    ];
+    const allItems = [...new Set([...base, ...(state.customWorkItems || [])])];
+    const curVal = sel.value;
+    sel.innerHTML = allItems.map(w => `<option value="${w}">${w}</option>`).join('');
+    if (allItems.includes(curVal)) sel.value = curVal;
+  }
+
+  function renderCustomerSuggestChips() {
+    const inp = document.getElementById('eName');
+    const dl = document.getElementById('custSuggestions');
+    const chips = document.getElementById('custSuggestChips');
+    if (!inp || !dl || !chips) return;
+    const q = (inp.value || '').trim().toLowerCase();
+    const uniqueNames = [...new Set(state.entries.map(e => (e.name || '').trim()).filter(Boolean))];
+    dl.innerHTML = uniqueNames.map(n => `<option value="${n}"></option>`).join('');
+    const filtered = (q ? uniqueNames.filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q) : uniqueNames).slice(0, 6);
+    chips.innerHTML = filtered.map(n => `<button type="button" class="btn-outline" style="padding:3px 9px; font-size:11px; border-radius:14px;" onclick="selectCustSuggestion('${n.replace(/'/g, "\'")}')">👤 ${n}</button>`).join('');
+  }
+
+  function selectCustSuggestion(nm) {
+    document.getElementById('eName').value = nm;
+    document.getElementById('custSuggestChips').innerHTML = '';
   }
 
   function renderAll(){
     setTheme(state.theme||'classic');
     renderKuberArt();
+    syncCustomWorkDropdown();
+    renderCustomerSuggestChips();
     document.getElementById('dispShopTitle').textContent = state.shopTitle || 'MB Laser Creations';
     document.getElementById('dispShopSub').textContent = state.shopSub || 'सोनी मणिलाल भुदरजी भाई • रायपुर';
     document.getElementById('dispMantra').textContent = state.mantra || '';
@@ -697,52 +745,53 @@
     const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0));
     const badge=due>0?`<span class="badge badge-udhar">उधार ₹${due}</span>`:`<span class="badge badge-paid">जमा ₹${Number(e.paid||0).toLocaleString('en-IN')}</span>`;
     const pkt=e.status==='packet'?`<span class="badge badge-packet">📦 पैकेट</span>`:'';
-    return `<div class="entry-item"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due>0||e.status==='packet'?`<button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openJamaModal(${e.id})">💵 जमा</button>`:''}<button class="btn-blue" onclick="openEditEntryModal(${e.id})">✏️ एडिट</button>${e.phone?`<button class="btn-outline" style="padding:4px 7px;font-size:11px;" onclick="sendCustWhatsApp(${e.id})">💬</button>`:''}<button class="btn-red" onclick="deleteEntry(${e.id})">🗑️</button></div></div></div></div>`;
+    return `<div class="entry-item"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due>0||e.status==='packet'?`<button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openJamaModal(${e.id})">💵 जमा</button>`:''}<button class="btn-blue" onclick="startEditEntryInTab(${e.id})">✏️ एडिट</button>${e.phone?`<button class="btn-outline" style="padding:4px 7px;font-size:11px;" onclick="sendCustWhatsApp(${e.id})">💬</button>`:''}<button class="btn-red" onclick="deleteEntry(${e.id})">🗑️</button></div></div></div></div>`;
   }
 
-  function openEditEntryModal(id) {
+  // Open Tab 1 directly pre-filled with the selected entry so user can edit in Tab 1
+  function startEditEntryInTab(id) {
     const e = state.entries.find(x => x.id === id);
     if (!e) return;
-    document.getElementById('editId').value = e.id;
-    document.getElementById('editDate').value = e.date || todayStr();
-    document.getElementById('editPhone').value = e.phone || '';
-    document.getElementById('editName').value = e.name || '';
-    document.getElementById('editItem').value = e.item || '';
-    document.getElementById('editWeight').value = e.weight ?? '';
-    document.getElementById('editTotal').value = e.total ?? 0;
-    document.getElementById('editPaid').value = e.paid ?? 0;
-    document.getElementById('editStatus').value = e.status || 'delivered';
-    document.getElementById('editNote').value = e.note || '';
-    document.getElementById('editEntryModal').classList.add('open');
-  }
+    switchTab(1);
+    document.getElementById('eEditId').value = e.id;
+    document.getElementById('formHeading').textContent = '✏️ एंट्री एडिट करें (Tab 1)';
+    document.getElementById('cancelFormEditBtn').style.display = 'inline-block';
+    document.getElementById('eSubmitBtn').textContent = '✅ बदलाव सेव करें';
 
-  function saveEditedEntry() {
-    const id = Number(document.getElementById('editId').value);
-    const e = state.entries.find(x => x.id === id);
-    if (!e) return;
-    const nm = document.getElementById('editName').value.trim();
-    if (!nm) return toast('⚠️ ग्राहक का नाम लिखें');
-    const newPaid = Number(document.getElementById('editPaid').value) || 0;
-    const oldPaid = Number(e.paid) || 0;
-    e.date = document.getElementById('editDate').value || e.date || todayStr();
-    e.phone = document.getElementById('editPhone').value.trim();
-    e.name = nm;
-    e.item = document.getElementById('editItem').value.trim();
-    e.weight = parseFloat(document.getElementById('editWeight').value) || 0;
-    e.total = Number(document.getElementById('editTotal').value) || 0;
-    // Keep initialPaid aligned if entry wasn't modified via separate payments
-    if (state.payments.filter(p => p.entryId === e.id).length === 0) {
-      e.initialPaid = newPaid;
-    } else if (newPaid !== oldPaid) {
-      e.initialPaid = Math.max(0, (Number(e.initialPaid) || 0) + (newPaid - oldPaid));
+    document.getElementById('eDate').value = e.date || todayStr();
+    document.getElementById('ePhone').value = e.phone || '';
+    document.getElementById('eName').value = e.name || '';
+    syncCustomWorkDropdown();
+    const sel = document.getElementById('eItem');
+    const exists = Array.from(sel.options).some(o => o.value === e.item);
+    if (!exists && e.item) {
+      const opt = document.createElement('option');
+      opt.value = e.item;
+      opt.textContent = e.item;
+      sel.appendChild(opt);
     }
-    e.paid = newPaid;
-    e.status = document.getElementById('editStatus').value;
-    e.note = document.getElementById('editNote').value.trim();
-    saveState();
-    closeModal('editEntryModal');
-    renderAll();
-    toast('✅ एंट्री एडिट हो गई!');
+    sel.value = e.item || 'Custom Work';
+    document.getElementById('eMetal').value = e.metal || 'silver_own';
+    document.getElementById('eWeight').value = e.weight ?? '';
+    document.getElementById('eRate').value = e.rate ?? state.rate;
+    document.getElementById('eLabor').value = e.labor ?? 0;
+    document.getElementById('eTotal').value = e.total ?? 0;
+    document.getElementById('ePaid').value = e.paid ?? 0;
+    document.getElementById('eStatus').value = e.status || 'delivered';
+    document.getElementById('eNote').value = e.note || '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetEntryForm() {
+    document.getElementById('eEditId').value = '';
+    document.getElementById('formHeading').textContent = '➕ नया काम / बिल एंट्री';
+    document.getElementById('cancelFormEditBtn').style.display = 'none';
+    document.getElementById('eSubmitBtn').textContent = '💾 बिल सेव करें';
+    ['eName','ePhone','eWeight','ePaid','eTotal','eNote'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('eDate').value = todayStr();
+    document.getElementById('eRate').value = state.rate;
+    document.getElementById('eLabor').value = 300;
+    renderCustomerSuggestChips();
   }
 
   function renderHisab(){
@@ -768,6 +817,39 @@
     const name=document.getElementById('eName').value.trim(); if(!name) return toast('⚠️ नाम लिखें');
     const dateVal = document.getElementById('eDate').value || todayStr();
     const paid=Number(document.getElementById('ePaid').value)||0, wt=parseFloat(document.getElementById('eWeight').value)||0, metal=document.getElementById('eMetal').value;
+    const totalVal = Number(document.getElementById('eTotal').value)||0;
+    const editIdVal = document.getElementById('eEditId').value;
+
+    if (editIdVal) {
+      const target = state.entries.find(x => String(x.id) === String(editIdVal));
+      if (target) {
+        const prevPaid = Number(target.paid) || 0;
+        target.date = dateVal;
+        target.name = name;
+        target.phone = document.getElementById('ePhone').value.trim();
+        target.item = document.getElementById('eItem').value;
+        target.metal = metal;
+        target.weight = wt;
+        target.rate = Number(document.getElementById('eRate').value)||state.rate;
+        target.labor = Number(document.getElementById('eLabor').value)||0;
+        target.total = totalVal;
+        if (state.payments.filter(p => p.entryId === target.id).length === 0) {
+          target.initialPaid = paid;
+        } else if (paid !== prevPaid) {
+          target.initialPaid = Math.max(0, (Number(target.initialPaid) || 0) + (paid - prevPaid));
+        }
+        target.paid = paid;
+        target.status = document.getElementById('eStatus').value;
+        target.note = document.getElementById('eNote').value.trim();
+      }
+      saveState();
+      resetEntryForm();
+      renderAll();
+      toast('✅ एंट्री सफलतापूर्वक एडिट हो गई!');
+      switchTab(4);
+      return;
+    }
+
     state.entries.push({
       id:Date.now(),
       date: dateVal,
@@ -778,15 +860,16 @@
       weight:wt,
       rate:Number(document.getElementById('eRate').value)||state.rate,
       labor:Number(document.getElementById('eLabor').value)||0,
-      total:Number(document.getElementById('eTotal').value)||0,
+      total:totalVal,
       initialPaid:paid,
       paid,
       status:document.getElementById('eStatus').value,
       note:document.getElementById('eNote').value.trim()
     });
     if(metal==='silver_own' && wt>0) state.silverStock=Math.max(0,+(state.silverStock-wt).toFixed(2));
-    saveState(); ['eName','ePhone','eWeight','ePaid','eNote'].forEach(id=>document.getElementById(id).value=''); toast('✅ बिल सेव हो गया'); switchTab(0);
+    saveState(); resetEntryForm(); toast('✅ बिल सेव हो गया'); switchTab(0);
   }
+
   function deleteEntry(id){ if(!confirm('डिलीट करें?')) return; state.entries=state.entries.filter(e=>e.id!==id); state.payments=state.payments.filter(p=>p.entryId!==id); saveState(); renderAll(); }
   function openJamaModal(id){ const e=state.entries.find(x=>x.id===id); if(!e) return; const custName = e.name || e.customerName || e.custName || 'ग्राहक'; const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0)); document.getElementById('jamaEntryId').value=id; document.getElementById('jamaCustInfo').textContent=`${custName} • बकाया: ₹${due}`; document.getElementById('jamaDate').value=todayStr(); document.getElementById('jamaAmt').value=due; document.getElementById('jamaDeliverCheck').checked=e.status==='packet'; document.getElementById('jamaModal').classList.add('open'); }
   function submitJama(){ const id=Number(document.getElementById('jamaEntryId').value), e=state.entries.find(x=>x.id===id); if(!e) return; const amt=Number(document.getElementById('jamaAmt').value)||0, d=document.getElementById('jamaDate').value||todayStr(); const custName = e.name || e.customerName || e.custName || 'ग्राहक'; if(amt>0){ e.paid=(Number(e.paid)||0)+amt; state.payments.push({id:Date.now(),entryId:e.id,custName,date:d,amount:amt,note:e.item}); } if(document.getElementById('jamaDeliverCheck').checked) e.status='delivered'; saveState(); closeModal('jamaModal'); renderAll(); toast('✅ जमा हो गया'); }
@@ -819,6 +902,17 @@
     a.click();
     info.textContent = '✅ सेव हो गया: Downloads / mb_laser_index.html (सीधे इसी फ़ाइल से Restore कर सकते हैं)';
     toast('✅ बैकअप फ़ाइल सेव हो गई!');
+  }
+
+  function extractMoneyVal(obj, keysList) {
+    for (const k of keysList) {
+      if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
+        const cleaned = String(obj[k]).replace(/[₹,\s]/g, '');
+        const num = parseFloat(cleaned);
+        if (!isNaN(num)) return num;
+      }
+    }
+    return 0;
   }
 
   function parseMoneyNum(val) {
@@ -854,17 +948,6 @@
         status: e.status || (e.isPacket ? 'packet' : 'delivered')
       };
     });
-  }
-
-  function extractMoneyVal(obj, keysList) {
-    for (const k of keysList) {
-      if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
-        const cleaned = String(obj[k]).replace(/[₹,\s]/g, '');
-        const num = parseFloat(cleaned);
-        if (!isNaN(num)) return num;
-      }
-    }
-    return 0;
   }
 
   function restoreFromFile(ev){
@@ -928,6 +1011,42 @@
   }
   function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 
+  function renderAdminCustomNotes() {
+    const el = document.getElementById('customTabNotesList');
+    if (!el) return;
+    const notes = state.customTabNotes || [];
+    el.innerHTML = notes.length
+      ? notes.map(n => `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--bg);border-radius:8px;margin-bottom:4px;"><span><b>[${n.tab}]</b> ${n.text}</span><button type="button" class="btn-red" style="padding:2px 6px;font-size:10px;" onclick="deleteCustomTabNote(${n.id})">✕</button></div>`).join('')
+      : '<div style="color:var(--muted);">कोई कस्टम नोट नहीं है।</div>';
+  }
+
+  function addCustomWorkItem() {
+    const w = document.getElementById('newCustomWorkName').value.trim();
+    if (!w) return toast('⚠️ काम का नाम लिखें');
+    state.customWorkItems = [...new Set([...(state.customWorkItems || []), w])];
+    document.getElementById('newCustomWorkName').value = '';
+    saveState();
+    syncCustomWorkDropdown();
+    toast('✅ नया काम ऑप्शन जुड़ गया!');
+  }
+
+  function addCustomTabNote() {
+    const tab = document.getElementById('newCustomNoteTab').value;
+    const text = document.getElementById('newCustomNoteText').value.trim();
+    if (!text) return toast('⚠️ नोट लिखें');
+    state.customTabNotes = [...(state.customTabNotes || []), { id: Date.now(), tab, text }];
+    document.getElementById('newCustomNoteText').value = '';
+    saveState();
+    renderAdminCustomNotes();
+    toast('✅ कस्टम नोट सेव हो गया!');
+  }
+
+  function deleteCustomTabNote(id) {
+    state.customTabNotes = (state.customTabNotes || []).filter(n => n.id !== id);
+    saveState();
+    renderAdminCustomNotes();
+  }
+
   function unlockAdmin(){
     if(document.getElementById('adminPinInput').value.trim()===state.pin){
       document.getElementById('adminLockScreen').style.display='none';
@@ -939,6 +1058,7 @@
       document.getElementById('edMarkup').value = state.markup ?? 30;
       document.getElementById('admKuberPin').checked = !!state.visibility.kuberBanner;
       document.getElementById('adminSilverStock').textContent=state.silverStock+' g';
+      renderAdminCustomNotes();
       const pk=state.entries.filter(e=>e.status==='packet');
       document.getElementById('adminPacketList').innerHTML=pk.length?pk.map(p=>`<div>📦 <b>${p.name||'ग्राहक'}</b> - ${p.item}</div>`).join(''):'कोई पैकेट नहीं';
       toast('🔓 Admin Studio खुल गया');
