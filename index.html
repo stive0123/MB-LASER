@@ -26,10 +26,10 @@
   <!-- Firebase SDK for Real Online Cloud Sync -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    window._fbModules = { initializeApp, getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, getFirestore, doc, setDoc, getDoc, onSnapshot };
+    window._fbModules = { initializeApp, getAuth, signInAnonymously, signInWithCustomToken, getFirestore, doc, setDoc, getDoc, onSnapshot };
     if (typeof window.initOnlineCloudSync === 'function') {
       window.initOnlineCloudSync();
     }
@@ -85,6 +85,13 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
       touch-action: pan-y;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     @keyframes voicePulse {
       0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55); }
@@ -220,15 +227,15 @@
           </div>
 
           <!-- Separate Owner / Admin Studio Button -->
-          <button type="button" onclick="openAdminStudio()" title="Admin Studio" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/50 flex items-center justify-center text-sm active:scale-95 transition">
+          <button type="button" onclick="openAdminStudio()" title="Admin Panel" class="w-8 h-8 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-500/50 flex items-center justify-center text-sm active:scale-95 transition">
             🔐
           </button>
         </div>
       </div>
     </header>
 
-    <!-- ==================== MAIN CONTENT AREA ==================== -->
-    <main class="flex-1 px-3.5 sm:px-5 pt-3.5 pb-safe overflow-y-auto">
+    <!-- ==================== MAIN CONTENT AREA (SUPPORTS TOUCH SWIPE + TAP) ==================== -->
+    <main id="mainSwipeContainer" class="flex-1 px-3.5 sm:px-5 pt-3.5 pb-safe overflow-y-auto">
 
       <!-- ==================== TAB 1: CLEAN HOME SUMMARY DASHBOARD ==================== -->
       <section id="tab-home" class="tab-pane space-y-3.5">
@@ -247,7 +254,7 @@
         </div>
 
         <!-- Hero Card: Cash in Galla -->
-        <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-2xl p-4 shadow-lg border border-gold-500/40 relative overflow-hidden">
+        <div id="homeWidget-gallaHero" class="bg-gradient-to-br from-navy-900 via-navy-800 to-navy-950 text-white rounded-2xl p-4 shadow-lg border border-gold-500/40 relative overflow-hidden">
           <div class="flex items-center justify-between">
             <span data-i18n="cashInHand" class="text-xs font-bold text-gold-400">गल्ले में नकद</span>
             <span id="dashFilterLabel" class="text-[10px] bg-navy-950/70 text-slate-300 px-2.5 py-0.5 rounded-md border border-slate-700 font-semibold"></span>
@@ -260,7 +267,7 @@
         </div>
 
         <!-- Live India / Raipur Standard Silver Rate Bar -->
-        <div class="bg-white rounded-2xl p-3 shadow-sm border border-amber-200 flex items-center justify-between gap-2">
+        <div id="homeWidget-silverRateBar" class="bg-white rounded-2xl p-3 shadow-sm border border-amber-200 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <div class="flex items-center gap-1.5">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -287,24 +294,20 @@
           </div>
         </div>
 
-        <!-- Quick Action Row -->
-        <div class="grid grid-cols-3 gap-2">
-          <button type="button" onclick="openVoiceModal()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-extrabold text-[11px] shadow-md active:scale-95 transition">
+        <!-- Quick Action Row (Only Voice Entry & Report/PDF - No Duplicate New Entry Button) -->
+        <div id="homeWidget-quickActions" class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="openVoiceModal()" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-navy-950 font-extrabold text-xs shadow-md active:scale-95 transition">
             <span class="text-base leading-none">🎤</span>
             <span data-i18n="voiceEntryBtn">बोलकर एंट्री</span>
           </button>
-          <button type="button" onclick="openNewEntryTab()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl bg-navy-900 text-gold-400 font-bold text-[11px] shadow-md active:scale-95 transition border border-gold-500/30">
-            <span class="text-base leading-none">＋</span>
-            <span data-i18n="newEntryBtn">नई एंट्री</span>
-          </button>
-          <button type="button" onclick="openPrintModal()" class="flex flex-col items-center justify-center gap-1 py-2.5 px-2 rounded-2xl bg-white text-navy-900 font-bold text-[11px] shadow-sm border border-slate-300 active:scale-95 transition">
+          <button type="button" onclick="openPrintModal()" class="flex items-center justify-center gap-2 py-3 px-3 rounded-2xl bg-white text-navy-900 font-extrabold text-xs shadow-sm border border-slate-300 active:scale-95 transition">
             <span class="text-base leading-none">🖨️</span>
             <span data-i18n="printReportBtn">रिपोर्ट / PDF</span>
           </button>
         </div>
 
         <!-- 6-Card Core Summary Grid -->
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+        <div id="homeWidget-kpiCards" class="grid grid-cols-2 md:grid-cols-3 gap-2.5">
           <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
             <div class="flex items-center justify-between mb-1">
               <span data-i18n="totalSales" class="text-[11px] font-semibold text-slate-500">कुल कमाई (काम)</span>
@@ -350,7 +353,7 @@
             <div id="kpiKharchaCount" class="text-[11px] text-slate-400 mt-0.5">0</div>
           </div>
 
-          <div onclick="switchTab('advance')" class="cursor-pointer bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 active:scale-[0.98] transition">
+          <div onclick="openAdminSilverStockDirectly()" class="cursor-pointer bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 active:scale-[0.98] transition">
             <div class="flex items-center justify-between mb-1">
               <span data-i18n="ownSilverUsed" class="text-[11px] font-semibold text-slate-500">दुकान की चांदी</span>
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -361,7 +364,7 @@
         </div>
 
         <!-- Silver Average Profit / Loss Switch Card -->
-        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-300/80 space-y-2.5">
+        <div id="homeWidget-silverAvgCard" class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-300/80 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div>
               <div class="text-xs font-extrabold text-navy-900">⚖️ चांदी औसत हिसाब (मार्जिन व स्टॉक)</div>
@@ -388,17 +391,17 @@
           </div>
         </div>
 
-        <!-- Pinned Shortcuts from Advance Tab (Shown only if user pins tools to Home) -->
+        <!-- Pinned Shortcuts from Settings -> Extra Settings -->
         <div id="homePinnedShortcutsBox" class="hidden space-y-2">
           <div class="flex items-center justify-between px-1">
             <span class="text-xs font-extrabold text-navy-900">📌 मेरे पिन शॉर्टकट</span>
-            <button type="button" onclick="switchTab('advance')" class="text-[11px] font-bold text-gold-600">एडवांस टूल्स →</button>
+            <button type="button" onclick="switchTab('settings')" class="text-[11px] font-bold text-gold-600">सेटिंग्स →</button>
           </div>
           <div id="homePinnedShortcutsGrid" class="grid grid-cols-2 gap-2"></div>
         </div>
 
         <!-- Recent 5 Entries -->
-        <div class="space-y-2">
+        <div id="homeWidget-recentEntries" class="space-y-2">
           <div class="flex items-center justify-between px-1">
             <h2 data-i18n="recentEntries" class="text-xs font-bold text-slate-500">हाल की 5 एंट्री</h2>
             <button type="button" onclick="switchTab('hisab')" data-i18n="viewAll" class="text-xs font-bold text-gold-600">सभी देखें →</button>
@@ -438,7 +441,7 @@
           <form id="entryForm" onsubmit="saveEntry(event)" class="space-y-3.5">
             <input type="hidden" id="editingEntryId" value="" />
 
-            <!-- Customer Name (Name Suggestion Only - Keeps New Bill Separate) -->
+            <!-- Customer Name -->
             <div>
               <label for="customerName" class="block text-xs font-bold text-slate-600 mb-1">ग्राहक का नाम * <span class="text-[10px] font-normal text-slate-400">(पुराने ग्राहक के नाम का सुझाव)</span></label>
               <input type="text" id="customerName" list="customerList" required onfocus="renderCustomerQuickSuggestions()" oninput="onCustomerNameInput()" placeholder="ग्राहक का नाम लिखें..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-gold-500 focus:bg-white" />
@@ -622,7 +625,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 5: HISAB (FULL LEDGER + BACKUP CENTER) ==================== -->
+      <!-- ==================== TAB 5: HISAB (DATE-WISE CHRONOLOGICAL LEDGER) ==================== -->
       <section id="tab-hisab" class="tab-pane hidden space-y-3.5">
         <div class="bg-white rounded-2xl p-2.5 shadow-sm border border-slate-200 grid grid-cols-3 gap-1.5">
           <button type="button" onclick="openPrintModal()" class="flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-[11px] border border-amber-200 active:scale-95 transition">
@@ -641,6 +644,7 @@
 
         <input type="text" id="hisabSearch" oninput="renderHisabTab()" placeholder="ग्राहक का नाम या काम खोजें..." class="w-full px-4 py-3 rounded-2xl bg-white border border-slate-200 shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
 
+        <!-- Status Filter Row -->
         <div class="grid grid-cols-4 gap-1.5">
           <button type="button" onclick="setHisabStatusFilter('all')" id="hfilter-all" class="py-2 text-[11px] font-bold rounded-xl border transition"></button>
           <button type="button" onclick="setHisabStatusFilter('packet')" id="hfilter-packet" class="py-2 text-[11px] font-bold rounded-xl border transition"></button>
@@ -648,145 +652,68 @@
           <button type="button" onclick="setHisabStatusFilter('udhar')" id="hfilter-udhar" class="py-2 text-[11px] font-bold rounded-xl border transition"></button>
         </div>
 
+        <!-- Date-Wise Arrange & Group Controls -->
+        <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200 flex items-center justify-between gap-1.5">
+          <span class="text-[10.5px] font-extrabold text-slate-500 pl-1.5 shrink-0">📅 क्रम:</span>
+          <div class="grid grid-cols-3 gap-1 flex-1">
+            <button type="button" id="hsort-desc" onclick="setHisabDateSort('desc')" class="py-1.5 px-1.5 rounded-xl text-[10.5px] font-extrabold transition">नई तारीख ऊपर</button>
+            <button type="button" id="hsort-asc" onclick="setHisabDateSort('asc')" class="py-1.5 px-1.5 rounded-xl text-[10.5px] font-extrabold transition">पुरानी ऊपर</button>
+            <button type="button" id="hsort-grouped" onclick="setHisabDateSort('grouped')" class="py-1.5 px-1.5 rounded-xl text-[10.5px] font-extrabold transition">तारीख ग्रुप</button>
+          </div>
+        </div>
+
         <div class="flex items-center justify-between px-1">
-          <h3 data-i18n="fullLedgerTitle" class="text-xs font-bold text-slate-500">पूरा हिसाब</h3>
+          <h3 data-i18n="fullLedgerTitle" class="text-xs font-bold text-slate-500">तारीख अनुसार हिसाब</h3>
           <span id="hisabCount" class="text-xs font-bold text-slate-400">0</span>
         </div>
 
         <div id="hisabList" class="space-y-3"></div>
       </section>
 
-      <!-- ==================== TAB 6: ADVANCE TOOLS TAB (DEDICATED) ==================== -->
-      <section id="tab-advance" class="tab-pane hidden space-y-4">
+      <!-- ==================== TAB 6: SETTINGS & EXTRA SETTINGS (HOME WIDGET CUSTOMIZER) ==================== -->
+      <section id="tab-settings" class="tab-pane hidden space-y-4">
         <div class="bg-gradient-to-r from-navy-900 to-navy-800 text-white rounded-2xl p-4 border border-gold-500/40 shadow-md">
-          <h2 class="text-base font-extrabold text-gold-400">✨ एडवांस वर्कशॉप टूल्स</h2>
-          <p class="text-[11px] text-slate-300 mt-0.5">किसी भी टूल पर <strong>📌 होम पर रखें</strong> दबाकर उसका शॉर्टकट मुख्य स्क्रीन पर लगाएं</p>
+          <h2 class="text-base font-extrabold text-gold-400">⚙️ ऐप सेटिंग्स व होम स्क्रीन कस्टमाइज़</h2>
+          <p class="text-[11px] text-slate-300 mt-0.5">अपनी पसंद अनुसार होम स्क्रीन के बॉक्स दिखाएं/छुपाएं या शॉर्टकट पिन करें</p>
         </div>
 
-        <!-- 1. Editable Silver Stock Book -->
-        <div id="advMod-silverStock" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <div class="flex items-center justify-between gap-2">
+        <!-- Home Screen Cards Show / Hide Controls -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-extrabold text-navy-900">⚖️ चांदी स्टॉक रजिस्टर (खरीद व एडिट)</h3>
-              <p class="text-[11px] text-slate-500">गलत वजन/नोट हो तो नीचे सूची से ✏️ सुधारें</p>
+              <h3 class="text-sm font-extrabold text-navy-900">🏠 होम स्क्रीन बॉक्स दिखाएं / छुपाएं</h3>
+              <p class="text-[11px] text-slate-500">जो बॉक्स होम स्क्रीन पर नहीं चाहिए उसे बंद (OFF) कर दें</p>
             </div>
-            <button type="button" id="pinBtn-silverStock" onclick="togglePinShortcut('silverStock')" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border transition"></button>
+            <button type="button" onclick="resetHomeWidgetsVisibility()" class="text-[10.5px] font-bold text-amber-800 bg-amber-50 border border-amber-300 px-2.5 py-1 rounded-lg">सब चालू करें</button>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 bg-amber-50 p-2.5 rounded-xl border border-amber-200 text-center">
-            <div>
-              <div class="text-[10px] font-bold text-slate-500">कुल खरीदी</div>
-              <div id="advSilverAdded" class="text-xs font-extrabold text-navy-900">0.00 g</div>
-            </div>
-            <div>
-              <div class="text-[10px] font-bold text-slate-500">बिल में लगी</div>
-              <div id="advSilverUsed" class="text-xs font-extrabold text-amber-700">0.00 g</div>
-            </div>
-            <div>
-              <div class="text-[10px] font-bold text-emerald-700">बची चांदी</div>
-              <div id="advSilverLeft" class="text-xs font-extrabold text-emerald-700">0.00 g</div>
-            </div>
-          </div>
-
-          <form onsubmit="saveSilverStockEntry(event)" class="space-y-2">
-            <input type="hidden" id="editingSilverStockId" value="" />
-            <div class="grid grid-cols-3 gap-2">
-              <input type="number" id="silverStockGrams" step="0.01" min="0.01" required placeholder="ग्राम (जैसे 170)" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-              <input type="number" id="silverStockRate" step="1" min="0" placeholder="भाव ₹/g" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-              <input type="date" id="silverStockDate" class="px-2 py-2 rounded-xl border border-slate-300 text-[11px] font-bold" />
-            </div>
-            <div class="flex gap-2">
-              <input type="text" id="silverStockNote" placeholder="विवरण (जैसे: रायपुर सराफा से खरीदी)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-              <button type="submit" id="saveSilverStockBtn" class="px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs shrink-0">+ स्टॉक जोड़ें</button>
-              <button type="button" id="cancelSilverStockEditBtn" onclick="resetSilverStockForm()" class="hidden px-2.5 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">✕</button>
-            </div>
-          </form>
-
-          <div id="silverStockHistoryList" class="space-y-1.5 max-h-48 overflow-y-auto pt-1"></div>
+          <div id="homeWidgetsToggleList" class="space-y-2"></div>
         </div>
 
-        <!-- 2. Ready Packet WhatsApp Follow-up Center -->
-        <div id="advMod-packetFollowup" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-navy-900">📦 तैयार पैकेट WhatsApp फॉलो-अप</h3>
-              <p class="text-[11px] text-slate-500">दुकान में पड़े पैकेट के लिए 1-टैप संदेश भेजें</p>
-            </div>
-            <button type="button" id="pinBtn-packetFollowup" onclick="togglePinShortcut('packetFollowup')" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border transition"></button>
+        <!-- Extra Settings: Pin / Unpin Tools to Home Screen -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-navy-900">📌 Extra Settings — होम पर टूल पिन / अनपिन करें</h3>
+            <p class="text-[11px] text-slate-500">पिन किए गए टूल्स सीधे होम स्क्रीन पर शॉर्टकट बनकर दिखेंगे</p>
           </div>
-          <div id="advanceReadyPacketsList" class="space-y-2"></div>
+          <div id="extraSettingsPinList" class="space-y-2"></div>
         </div>
 
-        <!-- 3. Direct Estimate / Quotation Maker -->
-        <div id="advMod-quoteMaker" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-navy-900">🧾 तुरंत कोटेशन / एस्टीमेट मेकर</h3>
-              <p class="text-[11px] text-slate-500">ग्राहक को भाव बताएं या सीधे ऑर्डर में बदलें</p>
-            </div>
-            <button type="button" id="pinBtn-quoteMaker" onclick="togglePinShortcut('quoteMaker')" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border transition"></button>
+        <!-- Quick Jump to Owner Admin Panel -->
+        <div class="bg-amber-50/80 border border-amber-300 rounded-2xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-extrabold text-navy-900">🔐 Owner / Admin Control Panel</div>
+            <div class="text-[11px] text-slate-600 mt-0.5">चांदी स्टॉक, कोटेशन, कारीगर काम, VIP ग्राहक, थीम और सर्वर सेटिंग्स</div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <input type="text" id="qCustName" placeholder="ग्राहक का नाम" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
-            <input type="text" id="qWorkDesc" placeholder="काम (जैसे: कपल पेंडेंट)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold" />
-            <input type="number" id="qSilverWt" step="0.01" oninput="calcQuoteEstimate()" placeholder="चांदी वजन (g)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-            <input type="number" id="qMajuri" step="1" oninput="calcQuoteEstimate()" placeholder="मजदूरी (₹)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-600">अनुमानित कुल भाव (चांदी+मार्जिन+मजदूरी):</span>
-            <span id="qEstimatedTotal" class="text-base font-extrabold text-navy-900">₹0</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="sendQuoteWhatsApp()" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">💬 WhatsApp भाव भेजें</button>
-            <button type="button" onclick="convertQuoteToOrder()" class="py-2.5 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs">＋ ऑर्डर फॉर्म में भरें</button>
-          </div>
-        </div>
-
-        <!-- 4. Karigar / Daily Workshop Tasks -->
-        <div id="advMod-karigarTasks" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-navy-900">🛠️ कारीगर व आज के ज़रूरी काम</h3>
-              <p class="text-[11px] text-slate-500">ऑर्डर, डिज़ाइन और डिलीवरी चेकलिस्ट</p>
-            </div>
-            <button type="button" id="pinBtn-karigarTasks" onclick="togglePinShortcut('karigarTasks')" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border transition"></button>
-          </div>
-          <div class="flex gap-2">
-            <input type="text" id="newTaskInput" placeholder="नया काम लिखें (जैसे: राजू भाई को कॉल)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs" />
-            <button type="button" onclick="addWorkshopTask()" class="px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs">＋ जोड़ें</button>
-          </div>
-          <div id="workshopTasksList" class="space-y-1.5"></div>
-        </div>
-
-        <!-- 5. Top VIP Customers -->
-        <div id="advMod-vipCustomers" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-navy-900">👑 टॉप VIP ग्राहक रैंकिंग</h3>
-              <p class="text-[11px] text-slate-500">सबसे ज़्यादा काम देने वाले ग्राहक</p>
-            </div>
-            <button type="button" id="pinBtn-vipCustomers" onclick="togglePinShortcut('vipCustomers')" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border transition"></button>
-          </div>
-          <div id="vipCustomersList" class="space-y-1.5"></div>
-        </div>
-
-        <!-- 6. Business Growth Tips -->
-        <div id="advMod-businessTips" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h3 class="text-sm font-extrabold text-navy-900">🚀 धंधा बढ़ाने के टिप्स</h3>
-              <p class="text-[11px] text-slate-500">ज्वेलरी व लेजर वर्कशॉप ग्रोथ गाइड</p>
-            </div>
-            <button type="button" id="pinBtn-businessTips" onclick="togglePinShortcut('businessTips')" class="text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border transition"></button>
-          </div>
-          <div id="businessTipText" class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs font-semibold text-navy-900 leading-relaxed"></div>
-          <button type="button" onclick="nextBusinessTip()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold text-xs">अगला टिप देखें →</button>
+          <button type="button" onclick="openAdminStudio()" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs shadow active:scale-95 transition">
+            खोलें →
+          </button>
         </div>
       </section>
 
     </main>
 
-    <!-- ==================== 6-TAB BOTTOM NAVIGATION ==================== -->
+    <!-- ==================== 6-TAB BOTTOM NAVIGATION (TAP + SWIPE) ==================== -->
     <nav id="bottomNav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md md:max-w-2xl lg:max-w-4xl bg-navy-900 border-t border-gold-500/30 z-40 bottom-nav-safe shadow-[0_-4px_20px_rgba(0,0,0,0.18)]">
       <div class="grid grid-cols-6 h-16">
         <button type="button" onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center justify-center gap-0.5 text-gold-400 transition">
@@ -815,9 +742,9 @@
           <span class="text-[9.5px] font-bold">हिसाब</span>
         </button>
 
-        <button type="button" onclick="switchTab('advance')" id="nav-advance" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 transition">
-          <span class="text-base">✨</span>
-          <span class="text-[9.5px] font-bold">एडवांस</span>
+        <button type="button" onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 transition">
+          <span class="text-base">⚙️</span>
+          <span class="text-[9.5px] font-bold">सेटिंग्स</span>
         </button>
       </div>
     </nav>
@@ -854,7 +781,6 @@
         <textarea id="voiceTranscriptInput" rows="2" oninput="previewParsedVoiceText()" placeholder="जैसे: नकोडा ज्वेलर्स लेजर कटिंग 5 ग्राम 175 का भाव मजदूरी 400" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
       </div>
 
-      <!-- Quick Sample Voice Chips -->
       <div class="flex flex-wrap gap-1.5">
         <button type="button" onclick="applySampleVoice('नकोडा ज्वेलर्स लेजर कटिंग 5 ग्राम 175 का भाव मजदूरी 400')" class="text-[10.5px] font-bold bg-amber-50 text-amber-900 border border-amber-200 px-2.5 py-1 rounded-lg">
           "नकोडा ज्वेलर्स 5g 175 भाव मजदूरी 400"
@@ -864,7 +790,6 @@
         </button>
       </div>
 
-      <!-- Live Parsed Preview -->
       <div id="voiceParsedPreview" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs space-y-1">
         <div class="font-extrabold text-emerald-900">पहचानी गई जानकारी:</div>
         <div id="vpSummaryText" class="text-slate-700 font-semibold">ऊपर बोलें या वाक्य लिखें...</div>
@@ -952,7 +877,7 @@
           आपका हर बिल, खर्चा और चांदी स्टॉक अपने आप ऑनलाइन सेव होता है।
         </div>
         <div class="bg-white/90 border border-emerald-200 rounded-xl p-2 space-y-1">
-          <div class="text-[10px] font-bold text-slate-500">आपकी ऑनलाइन सिंक ID (दूसरे फोन पर डेटा लाने के लिए):</div>
+          <div class="text-[10px] font-bold text-slate-500">आपकी ऑनलाइन सिंक ID (दूसरे फोन/PC पर डेटा लाने के लिए):</div>
           <div class="flex items-center justify-between gap-2">
             <code id="cloudSyncShopCodeDisplay" class="text-[11px] font-extrabold text-navy-900 truncate">MB-LASER-RAIPUR</code>
             <button type="button" onclick="copyCloudSyncCode()" class="px-2 py-1 rounded-lg bg-navy-900 text-gold-400 text-[10px] font-bold shrink-0">कॉपी ID</button>
@@ -976,13 +901,13 @@
       <div class="bg-blue-50 border border-blue-300 rounded-2xl p-3.5 space-y-2">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold text-blue-950">📂 सीधा Google Drive बैकअप</span>
-          <span id="gdriveStatusBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-blue-200 text-blue-950">सेटअप करें / तैयार</span>
+          <span id="gdriveStatusBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-blue-200 text-blue-950">तैयार</span>
         </div>
         <div id="gdriveLastSavedText" class="text-[10px] text-blue-900 font-medium">
           अपने Google Drive में सीधे <code>MB_Laser_Backup.json</code> सेव करें
         </div>
         <div class="flex gap-1.5">
-          <input type="text" id="gdriveClientIdInput" placeholder="Google OAuth Client ID डालें (या Admin से सेट करें)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-blue-300 bg-white text-[10.5px] font-mono" />
+          <input type="text" id="gdriveClientIdInput" placeholder="Google OAuth Client ID डालें (वैकल्पिक)..." class="flex-1 px-2.5 py-1.5 rounded-lg border border-blue-300 bg-white text-[10.5px] font-mono" />
           <button type="button" onclick="saveGDriveClientId()" class="px-2.5 py-1.5 rounded-lg bg-blue-900 text-white font-bold text-[10.5px]">सेव ID</button>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-0.5">
@@ -995,17 +920,17 @@
         </div>
       </div>
 
-      <!-- Custom Folder Permission Card -->
+      <!-- Strict Custom Folder Picker Card (Only Selects Folder - Does Not Auto-Download) -->
       <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 space-y-2">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-navy-900">📁 लोकल फाइल बैकअप (ऑफ़लाइन कॉपी):</span>
+          <span class="text-xs font-extrabold text-navy-900">📁 लोकल फोल्डर बैकअप:</span>
           <span id="chosenFolderStatusBadge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-950">मानक मोड</span>
         </div>
         <div id="chosenFolderNameDisplay" class="text-xs font-bold text-slate-700">डिफ़ॉल्ट Downloads फोल्डर</div>
         <div id="lastAutoBackupTimeDisplay" class="text-[10.5px] text-slate-500">अंतिम बैकअप: अभी नहीं</div>
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button type="button" onclick="chooseCustomBackupFolder()" class="py-2.5 px-2 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs shadow active:scale-95 transition">
-            📁 फोल्डर / लोकेशन चुनें
+            📁 फोल्डर चुनें
           </button>
           <button type="button" onclick="saveBackupNowToSelectedLocation()" class="py-2.5 px-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs shadow active:scale-95 transition">
             💾 अभी फाइल सेव करें
@@ -1013,10 +938,10 @@
         </div>
       </div>
 
-      <!-- Direct Cloud Share (Google Drive / WhatsApp) -->
+      <!-- Direct Installed WhatsApp App Backup + Excel CSV -->
       <div class="grid grid-cols-2 gap-2">
-        <button type="button" onclick="shareBackupViaCloud()" class="py-3 px-2 rounded-xl bg-emerald-700 text-white font-extrabold text-xs shadow active:scale-95 transition">
-          💬 WhatsApp / Drive पर भेजें
+        <button type="button" onclick="sendBackupDirectlyToWhatsAppApp()" class="py-3 px-2 rounded-xl bg-emerald-700 text-white font-extrabold text-xs shadow active:scale-95 transition">
+          💬 सीधे WhatsApp ऐप में भेजें
         </button>
         <button type="button" onclick="downloadFullReadableLedgerBackup()" class="py-3 px-2 rounded-xl bg-amber-600 text-white font-extrabold text-xs shadow active:scale-95 transition">
           📊 पूरा हिसाब (Excel/CSV)
@@ -1048,13 +973,13 @@
     </div>
   </div>
 
-  <!-- ==================== SEPARATE PIN-PROTECTED ADMIN STUDIO MODAL ==================== -->
+  <!-- ==================== SEPARATE PIN-PROTECTED OWNER / ADMIN PANEL MODAL ==================== -->
   <div id="adminStudioModal" class="no-print fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full max-w-md md:max-w-xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] rounded-t-3xl sm:rounded-3xl flex flex-col shadow-2xl">
+    <div class="bg-white w-full max-w-md md:max-w-2xl h-[92dvh] sm:h-auto sm:max-h-[90dvh] rounded-t-3xl sm:rounded-3xl flex flex-col shadow-2xl">
       <div class="bg-navy-950 text-white px-4 py-3.5 rounded-t-3xl flex items-center justify-between border-b border-gold-500/40 shrink-0">
         <div class="flex items-center gap-2">
           <span>🔐</span>
-          <h3 class="text-sm font-extrabold text-gold-400">Owner / Admin Control Studio</h3>
+          <h3 class="text-sm font-extrabold text-gold-400">Owner / Admin Control Panel</h3>
         </div>
         <div class="flex items-center gap-1.5">
           <button type="button" onclick="scrollAdminModalTop()" title="सबसे ऊपर जाएं" class="px-2 py-1 rounded-lg bg-navy-800 text-gold-400 font-bold text-[11px]">↑ ऊपर</button>
@@ -1062,55 +987,131 @@
         </div>
       </div>
 
-      <!-- PIN Lock Screen -->
-      <div id="adminPinLockScreen" class="p-6 text-center space-y-4 my-auto">
+      <!-- PIN Lock Screen (Supports Direct Keyboard Enter Key) -->
+      <form id="adminPinLockScreen" onsubmit="event.preventDefault(); unlockAdminStudio();" class="p-6 text-center space-y-4 my-auto">
         <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mx-auto shadow">🔐</div>
         <div>
           <h4 class="text-base font-extrabold text-navy-900">एडमिन लॉगिन पिन डालें</h4>
-          <p class="text-xs text-slate-500 mt-0.5">डिफ़ॉल्ट PIN: <strong>1234</strong> (अंदर जाकर बदल सकते हैं)</p>
+          <p class="text-xs text-slate-500 mt-0.5">PIN डालकर कीबोर्ड से <strong>Enter</strong> दबाएं (डिफ़ॉल्ट: <strong>1234</strong>)</p>
         </div>
-        <input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" placeholder="••••" class="w-40 mx-auto text-center tracking-[0.5em] px-4 py-3 rounded-xl border-2 border-navy-900 text-lg font-extrabold focus:outline-none" />
+        <input type="password" id="adminPinInput" maxlength="8" inputmode="numeric" enterkeyhint="go" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockAdminStudio();}" placeholder="••••" class="w-44 mx-auto text-center tracking-[0.5em] px-4 py-3 rounded-xl border-2 border-navy-900 text-lg font-extrabold focus:outline-none focus:ring-2 focus:ring-gold-500" />
         <div>
-          <button type="button" onclick="unlockAdminStudio()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-extrabold text-sm shadow">
-            अनलॉक करें
+          <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 text-navy-950 font-extrabold text-sm shadow">
+            अनलॉक करें (Enter)
           </button>
         </div>
-      </div>
+      </form>
 
-      <!-- Unlocked Admin Controls -->
-      <div id="adminUnlockedBody" class="hidden p-4 modal-scroll-safe space-y-4 flex-1 min-h-0 text-xs pb-10">
+      <!-- Unlocked Admin Controls (All Workshop Tools + System Configuration) -->
+      <div id="adminUnlockedBody" class="hidden p-4 modal-scroll-safe space-y-4 flex-1 min-h-0 text-xs pb-12">
+
+        <!-- A1. Editable Silver Stock Book -->
+        <div id="adminSec-silverStock" class="bg-amber-50/60 border border-amber-300 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="font-extrabold text-navy-900 text-sm">⚖️ चांदी स्टॉक रजिस्टर (खरीद व एडिट)</div>
+            <span class="text-[10px] font-bold text-amber-800 bg-amber-200/70 px-2 py-0.5 rounded">Admin Tool</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 bg-white p-2 rounded-xl border border-amber-200 text-center">
+            <div><div class="text-[10px] font-bold text-slate-500">कुल खरीदी</div><div id="advSilverAdded" class="text-xs font-extrabold text-navy-900">0.00 g</div></div>
+            <div><div class="text-[10px] font-bold text-slate-500">बिल में लगी</div><div id="advSilverUsed" class="text-xs font-extrabold text-amber-700">0.00 g</div></div>
+            <div><div class="text-[10px] font-bold text-emerald-700">बची चांदी</div><div id="advSilverLeft" class="text-xs font-extrabold text-emerald-700">0.00 g</div></div>
+          </div>
+          <form onsubmit="saveSilverStockEntry(event)" class="space-y-2">
+            <input type="hidden" id="editingSilverStockId" value="" />
+            <div class="grid grid-cols-3 gap-2">
+              <input type="number" id="silverStockGrams" step="0.01" min="0.01" required placeholder="ग्राम (जैसे 170)" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+              <input type="number" id="silverStockRate" step="1" min="0" placeholder="भाव ₹/g" class="px-2.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+              <input type="date" id="silverStockDate" class="px-2 py-2 rounded-xl border border-slate-300 bg-white text-[11px] font-bold" />
+            </div>
+            <div class="flex gap-2">
+              <input type="text" id="silverStockNote" placeholder="विवरण (जैसे: रायपुर सराफा से खरीदी)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+              <button type="submit" id="saveSilverStockBtn" class="px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs shrink-0">+ स्टॉक जोड़ें</button>
+              <button type="button" id="cancelSilverStockEditBtn" onclick="resetSilverStockForm()" class="hidden px-2.5 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">✕</button>
+            </div>
+          </form>
+          <div id="silverStockHistoryList" class="space-y-1.5 max-h-40 overflow-y-auto pt-1"></div>
+        </div>
+
+        <!-- A2. Ready Packet WhatsApp Follow-up Center -->
+        <div id="adminSec-packetFollowup" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <div class="font-extrabold text-navy-900 text-sm">📦 तैयार पैकेट WhatsApp फॉलो-अप</div>
+          <div id="advanceReadyPacketsList" class="space-y-2"></div>
+        </div>
+
+        <!-- A3. Direct Estimate / Quotation Maker -->
+        <div id="adminSec-quoteMaker" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <div class="font-extrabold text-navy-900 text-sm">🧾 तुरंत कोटेशन / एस्टीमेट मेकर</div>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="qCustName" placeholder="ग्राहक का नाम" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold" />
+            <input type="text" id="qWorkDesc" placeholder="काम (जैसे: कपल पेंडेंट)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold" />
+            <input type="number" id="qSilverWt" step="0.01" oninput="calcQuoteEstimate()" placeholder="चांदी वजन (g)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+            <input type="number" id="qMajuri" step="1" oninput="calcQuoteEstimate()" placeholder="मजदूरी (₹)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold" />
+          </div>
+          <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-600">अनुमानित कुल भाव (चांदी+मार्जिन+मजदूरी):</span>
+            <span id="qEstimatedTotal" class="text-base font-extrabold text-navy-900">₹0</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="sendQuoteWhatsApp()" class="py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-xs">💬 WhatsApp भाव भेजें</button>
+            <button type="button" onclick="convertQuoteToOrder()" class="py-2.5 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs">＋ ऑर्डर फॉर्म में भरें</button>
+          </div>
+        </div>
+
+        <!-- A4. Karigar / Daily Workshop Tasks -->
+        <div id="adminSec-karigarTasks" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <div class="font-extrabold text-navy-900 text-sm">🛠️ कारीगर व आज के ज़रूरी काम</div>
+          <div class="flex gap-2">
+            <input type="text" id="newTaskInput" placeholder="नया काम लिखें (जैसे: राजू भाई को कॉल)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs" />
+            <button type="button" onclick="addWorkshopTask()" class="px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-xs">＋ जोड़ें</button>
+          </div>
+          <div id="workshopTasksList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- A5. Top VIP Customers -->
+        <div id="adminSec-vipCustomers" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <div class="font-extrabold text-navy-900 text-sm">👑 टॉप VIP ग्राहक रैंकिंग</div>
+          <div id="vipCustomersList" class="space-y-1.5"></div>
+        </div>
+
+        <!-- A6. Business Growth Tips -->
+        <div id="adminSec-businessTips" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
+          <div class="font-extrabold text-navy-900 text-sm">🚀 धंधा बढ़ाने के टिप्स</div>
+          <div id="businessTipText" class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs font-semibold text-navy-900 leading-relaxed"></div>
+          <button type="button" onclick="nextBusinessTip()" class="w-full py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-navy-900 font-bold text-xs">अगला टिप देखें →</button>
+        </div>
+
         <!-- 1. Shop Branding & Mantra -->
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
           <div class="font-extrabold text-navy-900 text-sm">🏪 दुकान का नाम, मंत्र व चांदी मार्जिन</div>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="font-bold text-slate-600">दुकान नाम (English)</label>
-              <input type="text" id="admShopEn" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 font-bold" />
+              <input type="text" id="admShopEn" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-bold" />
             </div>
             <div>
               <label class="font-bold text-slate-600">दुकान नाम (हिंदी)</label>
-              <input type="text" id="admShopHi" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 font-bold" />
+              <input type="text" id="admShopHi" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-bold" />
             </div>
             <div>
               <label class="font-bold text-slate-600">पता (Address)</label>
-              <input type="text" id="admAddress" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300" />
+              <input type="text" id="admAddress" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white" />
             </div>
             <div>
               <label class="font-bold text-slate-600">मोबाइल नंबर</label>
-              <input type="text" id="admPhone" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 font-bold" />
+              <input type="text" id="admPhone" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-bold" />
             </div>
             <div>
               <label class="font-bold text-slate-600">चांदी एक्स्ट्रा चार्ज (+₹/g)</label>
-              <input type="number" id="admSilverExtra" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-emerald-400 font-extrabold text-emerald-800" />
+              <input type="number" id="admSilverExtra" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-emerald-400 bg-white font-extrabold text-emerald-800" />
             </div>
             <div>
               <label class="font-bold text-slate-600">नया Admin PIN</label>
-              <input type="text" id="admNewPin" maxlength="8" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 font-bold" />
+              <input type="text" id="admNewPin" maxlength="8" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-bold" />
             </div>
           </div>
           <div>
             <label class="font-bold text-slate-600">ऊपर लिखा शुभ मंत्र</label>
-            <input type="text" id="admMantra" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 font-semibold" />
+            <input type="text" id="admMantra" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white font-semibold" />
           </div>
           <button type="button" onclick="saveAdminBrandingSettings()" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-extrabold">✅ सेटिंग्स सेव करें</button>
         </div>
@@ -1125,7 +1126,7 @@
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
           <div class="font-extrabold text-navy-900 text-sm">🧩 नई एंट्री में नया बॉक्स जोड़ें / हटाएं</div>
           <div class="flex gap-2">
-            <input type="text" id="admNewFieldLabel" placeholder="जैसे: पैकेट नं., कारीगर नाम..." class="flex-1 px-2.5 py-2 rounded-lg border border-slate-300" />
+            <input type="text" id="admNewFieldLabel" placeholder="जैसे: पैकेट नं., कारीगर नाम..." class="flex-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white" />
             <button type="button" onclick="adminAddCustomField()" class="px-3 py-2 rounded-lg bg-navy-900 text-gold-400 font-extrabold">＋ जोड़ें</button>
           </div>
           <div id="admCustomFieldsList" class="space-y-1"></div>
@@ -1135,8 +1136,8 @@
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2">
           <div class="font-extrabold text-navy-900 text-sm">⚡ काम के शॉर्टकट बटन जोड़ें / हटाएं</div>
           <div class="flex gap-1.5">
-            <input type="text" id="admPresetName" placeholder="काम का नाम" class="flex-1 px-2.5 py-2 rounded-lg border border-slate-300" />
-            <input type="number" id="admPresetRate" placeholder="रेट ₹" class="w-20 px-2.5 py-2 rounded-lg border border-slate-300" />
+            <input type="text" id="admPresetName" placeholder="काम का नाम" class="flex-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-white" />
+            <input type="number" id="admPresetRate" placeholder="रेट ₹" class="w-20 px-2.5 py-2 rounded-lg border border-slate-300 bg-white" />
             <button type="button" onclick="adminAddWorkPreset()" class="px-3 py-2 rounded-lg bg-navy-900 text-gold-400 font-extrabold">＋</button>
           </div>
           <div id="admWorkPresetsList" class="space-y-1"></div>
@@ -1154,12 +1155,9 @@
           <div id="admMemoryStatusText" class="text-[11px] font-bold text-emerald-700"></div>
         </div>
 
-        <!-- 6. Custom Firebase & Google Drive Cloud Credentials (For Standalone APK/Phone) -->
+        <!-- 6. Custom Firebase & Google Drive Cloud Credentials -->
         <div class="bg-blue-50/70 border border-blue-300 rounded-2xl p-3.5 space-y-2">
           <div class="font-extrabold text-blue-950 text-sm">☁️ अपना Google Firebase व Google Drive सर्वर जोड़ें</div>
-          <p class="text-[10.5px] text-slate-600 leading-relaxed">
-            अगर आप इस ऐप को फोन में अलग से डाउनलोड करके चलाते हैं, तो यहाँ अपना फ्री <strong>Firebase Config JSON</strong> और <strong>Google Drive Client ID</strong> डालकर सेव करें — फिर फोन से भी सीधा आपके Google सर्वर पर लाइव सेव होगा!
-          </p>
           <div>
             <label class="font-bold text-slate-700">Google Drive OAuth Client ID:</label>
             <input type="text" id="admGdriveClientId" placeholder="xxxx-xxxx.apps.googleusercontent.com" class="w-full mt-1 px-2.5 py-2 rounded-lg border border-blue-300 bg-white font-mono text-[11px]" />
@@ -1171,12 +1169,9 @@
           <button type="button" onclick="saveAdminCloudServerCredentials()" class="w-full py-2.5 rounded-xl bg-blue-800 text-white font-extrabold">☁️ Cloud व Drive सर्वर सेव करें</button>
         </div>
 
-        <!-- 7. No-Ad Direct App Install Guide & Emergency Mirror Recovery -->
+        <!-- 7. Emergency Mirror Recovery -->
         <div class="bg-emerald-50 border border-emerald-300 rounded-2xl p-3.5 space-y-2">
-          <div class="font-extrabold text-emerald-950 text-sm">🛡️ बिना विज्ञापन (No WebIntoApp Popup) सीधा इंस्टॉल</div>
-          <p class="text-[10.5px] text-slate-700 leading-relaxed">
-            <strong>WebIntoApp.com</strong> फ्री ऐप में अपने विज्ञापन पॉपअप डालता है। बिना पॉपअप और बिना क्रैश के चलाने के लिए इस `.html` फाइल को सीधे <strong>Google Chrome</strong> में खोलें → ऊपर <strong>⋮ (3 डॉट्स)</strong> दबाएं → <strong>"Install App / Add to Home Screen"</strong> करें।
-          </p>
+          <div class="font-extrabold text-emerald-950 text-sm">🛡️ सेफ्टी मिरर (IndexedDB) रिकवरी</div>
           <button type="button" onclick="recoverFromIndexedDBMirror()" class="w-full py-2 rounded-xl bg-emerald-700 text-white font-extrabold">🔄 सेफ्टी मिरर (IndexedDB) से डेटा रीस्टोर करें</button>
         </div>
       </div>
@@ -1251,33 +1246,28 @@
         canvas.height = 512;
         const ctx = canvas.getContext('2d');
         if (ctx) {
-          // Royal Navy rounded background
           ctx.fillStyle = '#0f172a';
           ctx.beginPath();
           ctx.roundRect(0, 0, 512, 512, 110);
           ctx.fill();
 
-          // Gold border frame
           ctx.strokeStyle = '#fbbf24';
           ctx.lineWidth = 16;
           ctx.beginPath();
           ctx.roundRect(26, 26, 460, 460, 90);
           ctx.stroke();
 
-          // Top decorative gold dot
           ctx.fillStyle = '#fbbf24';
           ctx.beginPath();
           ctx.arc(256, 106, 14, 0, Math.PI * 2);
           ctx.fill();
 
-          // Bold Gold "MB" Monogram
           ctx.fillStyle = '#fbbf24';
           ctx.font = '900 185px Inter, Arial, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText('MB', 256, 245);
 
-          // Subtitle "LASER"
           ctx.fillStyle = '#fcd34d';
           ctx.font = '800 46px Inter, Arial, sans-serif';
           ctx.fillText('LASER', 256, 368);
@@ -1335,6 +1325,24 @@
       { id: 'indigo', name: 'Midnight Indigo & Gold', primary: '#312e81', dark: '#1e1b4b', accent: '#fbbf24' }
     ];
 
+    const DEFAULT_HOME_WIDGETS = {
+      gallaHero: true,
+      silverRateBar: true,
+      quickActions: true,
+      kpiCards: true,
+      silverAvgCard: true,
+      recentEntries: true
+    };
+
+    const HOME_WIDGETS_META = [
+      { key: 'gallaHero', icon: '💰', title: 'गल्ले में नकद (मुख्य कार्ड)' },
+      { key: 'silverRateBar', icon: '📈', title: 'रायपुर सराफा चांदी लाइव भाव' },
+      { key: 'quickActions', icon: '🎤', title: 'बोलकर एंट्री व रिपोर्ट बटन' },
+      { key: 'kpiCards', icon: '📊', title: '6 हिसाब कार्ड (कमाई, पैकेट, उधार, खर्चा)' },
+      { key: 'silverAvgCard', icon: '⚖️', title: 'चांदी औसत हिसाब (प्रॉफिट / लॉस)' },
+      { key: 'recentEntries', icon: '🕒', title: 'हाल की 5 एंट्री सूची' }
+    ];
+
     const DEFAULT_CONFIG = {
       shopEn: 'MB Laser Creations',
       shopHi: 'सोनी मणिलाल भुदरजी भाई',
@@ -1343,6 +1351,7 @@
       mantra: '🪷 ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः 🪷',
       themeId: 'navy',
       pin: '1234',
+      homeWidgets: { ...DEFAULT_HOME_WIDGETS },
       pinnedTools: ['silverStock', 'packetFollowup'],
       customFields: [],
       workPresets: [
@@ -1369,6 +1378,8 @@
     };
 
     // ==================== STATE VARIABLES ====================
+    const TAB_ORDER = ['home', 'add', 'udhar', 'kharcha', 'hisab', 'settings'];
+    let activeTabName = 'home';
     let currentLang = localStorage.getItem(KEYS.LANG) || 'hi';
     let currentDateFormat = localStorage.getItem(KEYS.DATE_FMT) || 'DD/MM/YYYY';
     let appConfig = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
@@ -1381,6 +1392,7 @@
     let dashFilter = 'today';
     let silverAvgMode = 'profit';
     let hisabStatusFilter = 'all';
+    let hisabDateSortMode = localStorage.getItem('mb_laser_hisab_sort_mode') || 'desc';
     let printPeriod = 'today';
     let currentOrderStatus = 'packet';
     let activeDeliverEntryId = null;
@@ -1444,6 +1456,28 @@
       toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
     }
 
+    // ==================== DIRECT WHATSAPP APP LAUNCHER (NO WEB REDIRECT) ====================
+    function openInstalledWhatsApp(messageText, rawPhone) {
+      const phoneClean = (rawPhone || '').replace(/\D/g, '');
+      const waPhone = phoneClean.length === 10 ? `91${phoneClean}` : phoneClean;
+      const encoded = encodeURIComponent(messageText);
+
+      // Prefer native whatsapp:// protocol on mobile so installed WhatsApp/WhatsApp Business opens directly
+      const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+      if (isMobile) {
+        const nativeUri = waPhone
+          ? `whatsapp://send?phone=${waPhone}&text=${encoded}`
+          : `whatsapp://send?text=${encoded}`;
+        window.location.href = nativeUri;
+        return;
+      }
+
+      const webUrl = waPhone
+        ? `https://api.whatsapp.com/send?phone=${waPhone}&text=${encoded}`
+        : `https://api.whatsapp.com/send?text=${encoded}`;
+      window.open(webUrl, '_blank');
+    }
+
     // ==================== INDEXEDDB MIRROR + FOLDER HANDLE ====================
     function openWorkshopDB() {
       return new Promise((resolve, reject) => {
@@ -1485,7 +1519,11 @@
       try {
         const savedCfg = JSON.parse(localStorage.getItem(KEYS.CONFIG) || 'null');
         if (savedCfg && typeof savedCfg === 'object') {
-          appConfig = { ...DEFAULT_CONFIG, ...savedCfg };
+          appConfig = {
+            ...DEFAULT_CONFIG,
+            ...savedCfg,
+            homeWidgets: { ...DEFAULT_HOME_WIDGETS, ...(savedCfg.homeWidgets || {}) }
+          };
         }
         entries = JSON.parse(localStorage.getItem(KEYS.ENTRIES) || '[]');
         entries.forEach(e => {
@@ -1585,7 +1623,7 @@
         const payload = buildBackupPayloadObject();
         const filename = `MB_Laser_Backup_${getTodayISO()}.json`;
         triggerReliableFileDownload(JSON.stringify(payload, null, 2), filename);
-        showToast('📥 फाइल डाउनलोड हो गई — अब खुल रहे Google Drive में "+" दबाकर अपलोड करें!');
+        showToast('📥 फाइल डाउनलोड हो गई — खुल रहे Google Drive में "+" दबाकर अपलोड करें');
         setTimeout(() => openGoogleDriveWeb(), 800);
         return;
       }
@@ -1836,7 +1874,7 @@
       }
     }
 
-    // ==================== INITIALIZATION ====================
+    // ==================== INITIALIZATION & SWIPE GESTURES ====================
     document.addEventListener('DOMContentLoaded', async () => {
       loadData();
       const today = getTodayISO();
@@ -1852,6 +1890,7 @@
 
       loadSilverDefaults();
       applyShopBranding();
+      applyHomeWidgetsVisibility();
       renderLiveSilverRateCard();
       renderWorkPresets();
       renderCustomFormFields();
@@ -1860,14 +1899,58 @@
       setOrderStatus('packet');
       setDashboardFilter('today');
       setHisabStatusFilter('all');
+      setHisabDateSort(hisabDateSortMode);
       setPrintPeriod('today');
-      renderAdvanceTab();
+      renderSettingsTab();
+      renderAdminToolsData();
       updateCustomerDatalist();
+      setupSwipeTabNavigation();
       checkAndRun10HourAutoBackup(false);
       if (window._fbModules && !cloudDb && typeof window.initOnlineCloudSync === 'function') {
         window.initOnlineCloudSync();
       }
     });
+
+    function setupSwipeTabNavigation() {
+      const container = document.getElementById('mainSwipeContainer');
+      if (!container) return;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      container.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (['input', 'textarea', 'select', 'button'].includes(tag)) {
+          touchStartX = 0;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      container.addEventListener('touchend', (e) => {
+        if (!touchStartX || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = 0;
+        touchStartY = 0;
+
+        // Horizontal swipe threshold (at least 75px and clearly horizontal)
+        if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          const curIdx = TAB_ORDER.indexOf(activeTabName);
+          if (curIdx === -1) return;
+          if (dx < 0 && curIdx < TAB_ORDER.length - 1) {
+            const nextTab = TAB_ORDER[curIdx + 1];
+            if (nextTab === 'add') openNewEntryTab();
+            else switchTab(nextTab);
+          } else if (dx > 0 && curIdx > 0) {
+            const prevTab = TAB_ORDER[curIdx - 1];
+            if (prevTab === 'add') openNewEntryTab();
+            else switchTab(prevTab);
+          }
+        }
+      }, { passive: true });
+    }
 
     function loadSilverDefaults() {
       const baseRate = localStorage.getItem(KEYS.SILVER_RATE) || String(liveMarketSilverPerGram || 175);
@@ -1894,6 +1977,32 @@
       if (headerEl) headerEl.style.backgroundColor = theme.primary;
       if (navEl) navEl.style.backgroundColor = theme.primary;
       if (mantraEl) mantraEl.style.backgroundColor = theme.dark;
+    }
+
+    // ==================== HOME SCREEN WIDGET SHOW / HIDE ====================
+    function applyHomeWidgetsVisibility() {
+      const vis = { ...DEFAULT_HOME_WIDGETS, ...(appConfig.homeWidgets || {}) };
+      HOME_WIDGETS_META.forEach(w => {
+        const el = document.getElementById(`homeWidget-${w.key}`);
+        if (el) el.classList.toggle('hidden', !vis[w.key]);
+      });
+    }
+
+    function toggleHomeWidgetVisibility(widgetKey) {
+      appConfig.homeWidgets = { ...DEFAULT_HOME_WIDGETS, ...(appConfig.homeWidgets || {}) };
+      appConfig.homeWidgets[widgetKey] = !appConfig.homeWidgets[widgetKey];
+      saveData();
+      applyHomeWidgetsVisibility();
+      renderSettingsTab();
+      showToast(appConfig.homeWidgets[widgetKey] ? '👁️ होम स्क्रीन पर दिखा दिया गया' : '🙈 होम स्क्रीन से छुपा दिया गया');
+    }
+
+    function resetHomeWidgetsVisibility() {
+      appConfig.homeWidgets = { ...DEFAULT_HOME_WIDGETS };
+      saveData();
+      applyHomeWidgetsVisibility();
+      renderSettingsTab();
+      showToast('✅ होम स्क्रीन के सभी बॉक्स चालू हो गए!');
     }
 
     // ==================== LIVE INDIA / RAIPUR SILVER RATE ====================
@@ -2029,13 +2138,14 @@
       renderUdharTab();
       renderExpensesTab();
       renderHisabTab();
-      renderAdvanceTab();
+      renderAdminToolsData();
       showToast('📅 तारीख का फॉर्मेट बदल गया!');
     }
 
     // ==================== NAVIGATION ====================
     function switchTab(tabName) {
-      ['home', 'add', 'udhar', 'kharcha', 'hisab', 'advance'].forEach(tName => {
+      activeTabName = tabName;
+      TAB_ORDER.forEach(tName => {
         const sec = document.getElementById(`tab-${tName}`);
         const nav = document.getElementById(`nav-${tName}`);
         if (sec) sec.classList.toggle('hidden', tName !== tabName);
@@ -2049,7 +2159,7 @@
       if (tabName === 'udhar') renderUdharTab();
       if (tabName === 'kharcha') renderExpensesTab();
       if (tabName === 'hisab') renderHisabTab();
-      if (tabName === 'advance') renderAdvanceTab();
+      if (tabName === 'settings') renderSettingsTab();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2063,7 +2173,17 @@
       setHisabStatusFilter('packet');
     }
 
-    // ==================== CUSTOMER NAME SUGGESTION (NAME ONLY) ====================
+    function openAdminSilverStockDirectly() {
+      openAdminStudio();
+      setTimeout(() => {
+        const sec = document.getElementById('adminSec-silverStock');
+        if (sec && !document.getElementById('adminUnlockedBody').classList.contains('hidden')) {
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 120);
+    }
+
+    // ==================== CUSTOMER NAME SUGGESTION ====================
     function updateCustomerDatalist() {
       const datalist = document.getElementById('customerList');
       if (!datalist) return;
@@ -2119,7 +2239,7 @@
       showToast(`👤 ${name}`);
     }
 
-    // ==================== ENTRY FORM CALCULATIONS (BASE SILVER + EXTRA MARGIN) ====================
+    // ==================== ENTRY FORM CALCULATIONS ====================
     function renderWorkPresets() {
       const box = document.getElementById('workPresetsContainer');
       if (!box) return;
@@ -2327,6 +2447,7 @@
       } else {
         entries.unshift({
           id: 'E_' + Date.now(),
+          createdAtMs: Date.now(),
           customerName, customerPhone, date, workType,
           ownSilver, silverWeight, silverBaseRate, silverExtraMargin, silverRate, silverAmount, silverMarginProfit,
           majuri, totalAmount, paidAmount, initialPaid: paidAmount, bakiAmount,
@@ -2378,7 +2499,7 @@
       document.getElementById('saveEntryBtn').textContent = 'बदलाव सेव करें';
     }
 
-    // ==================== SMART VOICE ENTRY PARSER (+₹30 MARGIN AUTO-ADD) ====================
+    // ==================== SMART VOICE ENTRY PARSER ====================
     function openVoiceModal() {
       document.getElementById('voiceTranscriptInput').value = '';
       document.getElementById('vpSummaryText').textContent = 'ऊपर बोलें या वाक्य लिखें...';
@@ -2616,7 +2737,7 @@
       renderDashboard();
       renderUdharTab();
       renderHisabTab();
-      renderAdvanceTab();
+      renderAdminToolsData();
       showToast('✅ सामान डिलीवर हो गया!');
     }
 
@@ -2762,7 +2883,11 @@
       renderPinnedHomeShortcuts();
 
       const recentBox = document.getElementById('recentEntriesList');
-      const recent = entries.slice(0, 5);
+      // Sort recent entries by date descending so newest date entries appear first
+      const recent = [...entries]
+        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || String(b.id || '').localeCompare(String(a.id || '')))
+        .slice(0, 5);
+
       if (recent.length === 0) {
         recentBox.innerHTML = `<div class="bg-white rounded-2xl p-5 text-center border border-dashed border-slate-300 text-xs text-slate-400">अभी कोई एंट्री नहीं है। "नई एंट्री" या "बोलकर एंट्री" से शुरू करें।</div>`;
         return;
@@ -2789,29 +2914,72 @@
       }).join('');
     }
 
-    // ==================== PINNED SHORTCUTS ON HOME ====================
+    // ==================== SETTINGS TAB & PINNED SHORTCUTS ====================
     const ADVANCE_TOOLS_META = {
-      silverStock: { icon: '⚖️', title: 'चांदी स्टॉक बुक' },
-      packetFollowup: { icon: '📦', title: 'तैयार पैकेट फॉलो-अप' },
-      quoteMaker: { icon: '🧾', title: 'कोटेशन मेकर' },
-      karigarTasks: { icon: '🛠️', title: 'कारीगर काम' },
-      vipCustomers: { icon: '👑', title: 'VIP ग्राहक' },
-      businessTips: { icon: '🚀', title: 'धंधा टिप्स' }
+      silverStock: { icon: '⚖️', title: 'चांदी स्टॉक रजिस्टर', adminSec: 'adminSec-silverStock' },
+      packetFollowup: { icon: '📦', title: 'तैयार पैकेट फॉलो-अप', adminSec: 'adminSec-packetFollowup' },
+      quoteMaker: { icon: '🧾', title: 'तुरंत कोटेशन मेकर', adminSec: 'adminSec-quoteMaker' },
+      karigarTasks: { icon: '🛠️', title: 'कारीगर व आज के काम', adminSec: 'adminSec-karigarTasks' },
+      vipCustomers: { icon: '👑', title: 'टॉप VIP ग्राहक', adminSec: 'adminSec-vipCustomers' },
+      businessTips: { icon: '🚀', title: 'धंधा बढ़ाने के टिप्स', adminSec: 'adminSec-businessTips' }
     };
+
+    function renderSettingsTab() {
+      const vis = { ...DEFAULT_HOME_WIDGETS, ...(appConfig.homeWidgets || {}) };
+      const wBox = document.getElementById('homeWidgetsToggleList');
+      if (wBox) {
+        wBox.innerHTML = HOME_WIDGETS_META.map(w => {
+          const isOn = Boolean(vis[w.key]);
+          return `
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-base">${w.icon}</span>
+                <span class="text-xs font-extrabold text-navy-900 truncate">${w.title}</span>
+              </div>
+              <button type="button" onclick="toggleHomeWidgetVisibility('${w.key}')"
+                class="shrink-0 px-3 py-1 rounded-lg text-[11px] font-extrabold transition ${isOn ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">
+                ${isOn ? '👁️ दिख रहा है' : '🙈 छुपा है'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const pinBox = document.getElementById('extraSettingsPinList');
+      if (pinBox) {
+        const pinnedList = Array.isArray(appConfig.pinnedTools) ? appConfig.pinnedTools : [];
+        pinBox.innerHTML = Object.keys(ADVANCE_TOOLS_META).map(k => {
+          const meta = ADVANCE_TOOLS_META[k];
+          const isPinned = pinnedList.includes(k);
+          return `
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2.5 rounded-xl border border-slate-200">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-base">${meta.icon}</span>
+                <span class="text-xs font-extrabold text-navy-900 truncate">${meta.title}</span>
+              </div>
+              <button type="button" onclick="togglePinShortcut('${k}')"
+                class="shrink-0 px-3 py-1 rounded-lg text-[11px] font-extrabold border transition ${isPinned ? 'bg-gold-400 text-navy-950 border-gold-500' : 'bg-white text-slate-700 border-slate-300'}">
+                ${isPinned ? '📌 पिन है (हटाएं)' : '📌 होम पर पिन करें'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
 
     function togglePinShortcut(toolKey) {
       const list = Array.isArray(appConfig.pinnedTools) ? appConfig.pinnedTools : [];
       const idx = list.indexOf(toolKey);
       if (idx === -1) {
         list.push(toolKey);
-        showToast('📌 होम स्क्रीन पर शॉर्टकट जोड़ दिया गया!');
+        showToast('📌 होम स्क्रीन पर शॉर्टकट पिन कर दिया गया!');
       } else {
         list.splice(idx, 1);
-        showToast('होम स्क्रीन से शॉर्टकट हटा दिया गया');
+        showToast('होम स्क्रीन से शॉर्टकट अनपिन कर दिया गया');
       }
       appConfig.pinnedTools = list;
       saveData();
-      renderAdvanceTab();
+      renderSettingsTab();
       renderPinnedHomeShortcuts();
     }
 
@@ -2828,7 +2996,7 @@
       grid.innerHTML = pinned.map(k => {
         const meta = ADVANCE_TOOLS_META[k];
         return `
-          <button type="button" onclick="openPinnedAdvanceTool('${k}')" class="bg-white rounded-xl p-2.5 shadow-sm border border-gold-400/60 flex items-center gap-2 text-left active:scale-95 transition">
+          <button type="button" onclick="openPinnedAdminTool('${k}')" class="bg-white rounded-xl p-2.5 shadow-sm border border-gold-400/60 flex items-center gap-2 text-left active:scale-95 transition">
             <span class="text-base">${meta.icon}</span>
             <span class="text-xs font-extrabold text-navy-900 truncate">${meta.title}</span>
           </button>
@@ -2836,12 +3004,17 @@
       }).join('');
     }
 
-    function openPinnedAdvanceTool(toolKey) {
-      switchTab('advance');
-      setTimeout(() => {
-        const el = document.getElementById(`advMod-${toolKey}`);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 80);
+    function openPinnedAdminTool(toolKey) {
+      const meta = ADVANCE_TOOLS_META[toolKey];
+      openAdminStudio();
+      if (meta && meta.adminSec) {
+        setTimeout(() => {
+          const el = document.getElementById(meta.adminSec);
+          if (el && !document.getElementById('adminUnlockedBody').classList.contains('hidden')) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 120);
+      }
     }
 
     // ==================== UDHAR TAB ====================
@@ -2968,9 +3141,7 @@
       const group = getUdharCustomerGroups().find(g => g.key === activeUdharCustomerKey);
       if (!group) return;
       const msg = `नमस्ते ${group.name} जी 🙏\n\n*${appConfig.shopEn}* (${appConfig.shopHi}, ${appConfig.address}) की ओर से विनम्र निवेदन है कि आपके *${group.billCount} बिल* की कुल *${formatINR(group.totalDue)}* राशि बकाया है।\n\nकृपया सुविधा अनुसार भुगतान कर दें। धन्यवाद!\n📞 ${appConfig.phone}`;
-      const phoneClean = (group.phone || '').replace(/\D/g, '');
-      const waPhone = phoneClean.length === 10 ? `91${phoneClean}` : phoneClean;
-      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      openInstalledWhatsApp(msg, group.phone);
     }
 
     // ==================== EXPENSES TAB ====================
@@ -3031,7 +3202,8 @@
         container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center border border-dashed border-slate-300 text-xs text-slate-400">अभी कोई खर्चा नहीं लिखा गया है।</div>`;
         return;
       }
-      container.innerHTML = expenses.map(ex => `
+      const sortedExp = [...expenses].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      container.innerHTML = sortedExp.map(ex => `
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="text-sm font-bold text-navy-900 truncate">${escapeHTML(getCategoryDisplay(ex.category))}${ex.note ? ` <span class="text-xs font-normal text-slate-500">• ${escapeHTML(ex.note)}</span>` : ''}</div>
@@ -3045,7 +3217,7 @@
       `).join('');
     }
 
-    // ==================== HISAB (FULL LEDGER) TAB ====================
+    // ==================== HISAB (DATE-WISE CHRONOLOGICAL & GROUPED LEDGER) ====================
     function setHisabStatusFilter(status) {
       hisabStatusFilter = status;
       ['all', 'packet', 'paid', 'udhar'].forEach(s => {
@@ -3054,6 +3226,19 @@
         btn.className = s === status
           ? 'py-2 text-[11px] font-extrabold rounded-xl border bg-navy-900 text-gold-400 border-navy-900 transition'
           : 'py-2 text-[11px] font-bold rounded-xl border bg-white text-slate-600 border-slate-200 transition';
+      });
+      renderHisabTab();
+    }
+
+    function setHisabDateSort(mode) {
+      hisabDateSortMode = mode;
+      localStorage.setItem('mb_laser_hisab_sort_mode', mode);
+      ['desc', 'asc', 'grouped'].forEach(m => {
+        const btn = document.getElementById(`hsort-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? 'py-1.5 px-1.5 rounded-xl text-[10.5px] font-extrabold bg-navy-900 text-gold-400 shadow-xs transition'
+          : 'py-1.5 px-1.5 rounded-xl text-[10.5px] font-bold text-slate-600 hover:bg-slate-100 transition';
       });
       renderHisabTab();
     }
@@ -3096,9 +3281,61 @@
       } else {
         lines.push(`✅ पूरा जमा`);
       }
-      const phoneClean = (e.customerPhone || '').replace(/\D/g, '');
-      const waPhone = phoneClean.length === 10 ? `91${phoneClean}` : phoneClean;
-      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(lines.join('\n'))}` : `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+      openInstalledWhatsApp(lines.join('\n'), e.customerPhone);
+    }
+
+    function renderSingleHisabCardHTML(e) {
+      const baki = Number(e.bakiAmount) || 0;
+      const isPacket = e.orderStatus === 'packet';
+      let statusPill = `<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">✅ जमा</span>`;
+      if (isPacket) statusPill = `<span class="text-[10px] font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md">📦 पैकेट पड़ा है</span>`;
+      else if (baki > 0) statusPill = `<span class="text-[10px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">⏳ उधार: ${formatINR(baki)}</span>`;
+
+      const baseR = e.silverBaseRate !== undefined ? e.silverBaseRate : e.silverRate;
+      const extraM = Number(e.silverExtraMargin) || 0;
+
+      return `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border ${isPacket ? 'border-amber-300' : 'border-slate-200'} space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-navy-900 truncate">${escapeHTML(e.customerName)}</div>
+              <div class="text-xs text-slate-500 font-medium">${escapeHTML(e.workType)}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-bold">${formatDisplayDate(e.date)}</span>
+              <div class="mt-1">${statusPill}</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-2.5 text-xs space-y-1 border border-slate-100">
+            ${e.ownSilver ? `
+              <div class="flex justify-between text-slate-600">
+                <span>चांदी (${e.silverWeight}g × ₹${baseR}${extraM ? `+₹${extraM}` : ''}/g)</span>
+                <span class="font-bold text-amber-700">${formatINR(e.silverAmount)}</span>
+              </div>` : ''}
+            <div class="flex justify-between text-slate-600">
+              <span>मजदूरी</span>
+              <span class="font-bold text-slate-800">${formatINR(e.majuri)}</span>
+            </div>
+            <div class="flex justify-between pt-1.5 mt-1 border-t border-slate-200 font-extrabold text-navy-900">
+              <span>कुल राशि: ${formatINR(e.totalAmount)}</span>
+              <span class="text-emerald-700">जमा: ${formatINR(e.paidAmount)}</span>
+            </div>
+          </div>
+
+          ${isPacket ? `
+            <button type="button" onclick="openDeliverModal('${e.id}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-gold-500 text-navy-950 font-extrabold text-xs shadow active:scale-95 transition">
+              📦 सामान ले गया (बाकी: ${formatINR(baki)})
+            </button>
+          ` : ''}
+
+          <div class="grid grid-cols-5 gap-1.5 pt-0.5">
+            <button type="button" onclick="sendWhatsAppBill('${e.id}')" class="col-span-2 py-2 rounded-xl bg-emerald-600 text-white font-bold text-[11px]">💬 WhatsApp</button>
+            <button type="button" onclick="printSingleBill('${e.id}')" class="py-2 rounded-xl bg-navy-900 text-gold-400 font-bold text-xs">🖨️</button>
+            <button type="button" onclick="editEntry('${e.id}')" class="py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[11px]">सुधारें</button>
+            <button type="button" onclick="deleteEntry('${e.id}')" class="py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 font-bold text-[11px]">हटाएं</button>
+          </div>
+        </div>`;
     }
 
     function renderHisabTab() {
@@ -3113,149 +3350,141 @@
         return (e.customerName || '').toLowerCase().includes(q) || (e.workType || '').toLowerCase().includes(q);
       });
 
-      document.getElementById('hisabCount').textContent = `${filtered.length} बिल`;
+      // Strict Chronological Date Sorting (Fixes 16th entry appearing above 20th)
+      const sorted = [...filtered].sort((a, b) => {
+        const da = a.date || '';
+        const db = b.date || '';
+        if (da !== db) {
+          return hisabDateSortMode === 'asc' ? da.localeCompare(db) : db.localeCompare(da);
+        }
+        return hisabDateSortMode === 'asc'
+          ? String(a.id || '').localeCompare(String(b.id || ''))
+          : String(b.id || '').localeCompare(String(a.id || ''));
+      });
+
+      document.getElementById('hisabCount').textContent = `${sorted.length} बिल`;
       const container = document.getElementById('hisabList');
-      if (!filtered.length) {
+      if (!sorted.length) {
         container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300 text-xs text-slate-400">कोई रिकॉर्ड नहीं मिला।</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map(e => {
-        const baki = Number(e.bakiAmount) || 0;
-        const isPacket = e.orderStatus === 'packet';
-        let statusPill = `<span class="text-[10px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">✅ जमा</span>`;
-        if (isPacket) statusPill = `<span class="text-[10px] font-extrabold text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-md">📦 पैकेट पड़ा है</span>`;
-        else if (baki > 0) statusPill = `<span class="text-[10px] font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">⏳ उधार: ${formatINR(baki)}</span>`;
+      if (hisabDateSortMode === 'grouped') {
+        const groupsMap = new Map();
+        sorted.forEach(e => {
+          const dKey = e.date || 'अन्य';
+          if (!groupsMap.has(dKey)) groupsMap.set(dKey, []);
+          groupsMap.get(dKey).push(e);
+        });
 
-        const baseR = e.silverBaseRate !== undefined ? e.silverBaseRate : e.silverRate;
-        const extraM = Number(e.silverExtraMargin) || 0;
-
-        return `
-          <div class="bg-white rounded-2xl p-4 shadow-sm border ${isPacket ? 'border-amber-300' : 'border-slate-200'} space-y-2.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-sm font-extrabold text-navy-900 truncate">${escapeHTML(e.customerName)}</div>
-                <div class="text-xs text-slate-500 font-medium">${escapeHTML(e.workType)}</div>
+        let html = '';
+        groupsMap.forEach((dayEntries, dKey) => {
+          const dayTotal = dayEntries.reduce((s, x) => s + (Number(x.totalAmount) || 0), 0);
+          html += `
+            <div class="space-y-2">
+              <div class="sticky top-14 z-10 bg-navy-900 text-white px-3.5 py-2 rounded-xl flex items-center justify-between text-xs shadow">
+                <span class="font-extrabold text-gold-400">📅 ${formatDisplayDate(dKey)} (${dayEntries.length} बिल)</span>
+                <span class="font-extrabold">कुल: ${formatINR(dayTotal)}</span>
               </div>
-              <div class="text-right shrink-0">
-                <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-bold">${formatDisplayDate(e.date)}</span>
-                <div class="mt-1">${statusPill}</div>
-              </div>
-            </div>
-
-            <div class="bg-slate-50 rounded-xl p-2.5 text-xs space-y-1 border border-slate-100">
-              ${e.ownSilver ? `
-                <div class="flex justify-between text-slate-600">
-                  <span>चांदी (${e.silverWeight}g × ₹${baseR}${extraM ? `+₹${extraM}` : ''}/g)</span>
-                  <span class="font-bold text-amber-700">${formatINR(e.silverAmount)}</span>
-                </div>` : ''}
-              <div class="flex justify-between text-slate-600">
-                <span>मजदूरी</span>
-                <span class="font-bold text-slate-800">${formatINR(e.majuri)}</span>
-              </div>
-              <div class="flex justify-between pt-1.5 mt-1 border-t border-slate-200 font-extrabold text-navy-900">
-                <span>कुल राशि: ${formatINR(e.totalAmount)}</span>
-                <span class="text-emerald-700">जमा: ${formatINR(e.paidAmount)}</span>
+              <div class="space-y-2.5">
+                ${dayEntries.map(e => renderSingleHisabCardHTML(e)).join('')}
               </div>
             </div>
+          `;
+        });
+        container.innerHTML = html;
+        return;
+      }
 
-            ${isPacket ? `
-              <button type="button" onclick="openDeliverModal('${e.id}')" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-gold-500 text-navy-950 font-extrabold text-xs shadow active:scale-95 transition">
-                📦 सामान ले गया (बाकी: ${formatINR(baki)})
-              </button>
-            ` : ''}
-
-            <div class="grid grid-cols-5 gap-1.5 pt-0.5">
-              <button type="button" onclick="sendWhatsAppBill('${e.id}')" class="col-span-2 py-2 rounded-xl bg-emerald-600 text-white font-bold text-[11px]">💬 WhatsApp</button>
-              <button type="button" onclick="printSingleBill('${e.id}')" class="py-2 rounded-xl bg-navy-900 text-gold-400 font-bold text-xs">🖨️</button>
-              <button type="button" onclick="editEntry('${e.id}')" class="py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[11px]">सुधारें</button>
-              <button type="button" onclick="deleteEntry('${e.id}')" class="py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 font-bold text-[11px]">हटाएं</button>
-            </div>
-          </div>`;
-      }).join('');
+      container.innerHTML = sorted.map(e => renderSingleHisabCardHTML(e)).join('');
     }
 
-    // ==================== ADVANCE TAB (EDITABLE SILVER STOCK, PACKETS, QUOTE, TASKS, VIP, TIPS) ====================
-    function renderAdvanceTab() {
+    // ==================== ADMIN TOOLS RENDERING (SILVER STOCK, PACKETS, QUOTE, TASKS, VIP, TIPS) ====================
+    function renderAdminToolsData() {
       const m = computePeriodMetrics('all');
-      document.getElementById('advSilverAdded').textContent = `${m.totalStockPurchased.toFixed(2)} g`;
-      document.getElementById('advSilverUsed').textContent = `${m.totalSilverUsedAll.toFixed(2)} g`;
-      document.getElementById('advSilverLeft').textContent = `${m.silverStockRemaining.toFixed(2)} g`;
-
-      Object.keys(ADVANCE_TOOLS_META).forEach(k => {
-        const btn = document.getElementById(`pinBtn-${k}`);
-        if (!btn) return;
-        const isPinned = (appConfig.pinnedTools || []).includes(k);
-        btn.textContent = isPinned ? '📌 पिन है' : '📌 होम पर रखें';
-        btn.className = isPinned
-          ? 'text-[10.5px] font-extrabold px-2.5 py-1 rounded-lg border bg-gold-400 text-navy-950 border-gold-500 transition'
-          : 'text-[10.5px] font-bold px-2.5 py-1 rounded-lg border bg-slate-100 text-slate-700 border-slate-300 transition';
-      });
+      const elAdd = document.getElementById('advSilverAdded');
+      const elUsed = document.getElementById('advSilverUsed');
+      const elLeft = document.getElementById('advSilverLeft');
+      if (elAdd) elAdd.textContent = `${m.totalStockPurchased.toFixed(2)} g`;
+      if (elUsed) elUsed.textContent = `${m.totalSilverUsedAll.toFixed(2)} g`;
+      if (elLeft) elLeft.textContent = `${m.silverStockRemaining.toFixed(2)} g`;
 
       const sList = document.getElementById('silverStockHistoryList');
-      if (!silverStockLogs.length) {
-        sList.innerHTML = `<div class="text-[11px] text-slate-400 text-center py-2">अभी कोई चांदी स्टॉक खरीद दर्ज नहीं है।</div>`;
-      } else {
-        sList.innerHTML = silverStockLogs.map(item => `
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-extrabold text-navy-900">+${Number(item.grams).toFixed(2)} g ${item.rate ? `<span class="text-amber-700">(@ ₹${item.rate}/g)</span>` : ''}</div>
-              <div class="text-[10.5px] text-slate-500 truncate">${formatDisplayDate(item.date)}${item.note ? ` • ${escapeHTML(item.note)}` : ''}</div>
+      if (sList) {
+        if (!silverStockLogs.length) {
+          sList.innerHTML = `<div class="text-[11px] text-slate-400 text-center py-2">अभी कोई चांदी स्टॉक खरीद दर्ज नहीं है।</div>`;
+        } else {
+          sList.innerHTML = silverStockLogs.map(item => `
+            <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-extrabold text-navy-900">+${Number(item.grams).toFixed(2)} g ${item.rate ? `<span class="text-amber-700">(@ ₹${item.rate}/g)</span>` : ''}</div>
+                <div class="text-[10.5px] text-slate-500 truncate">${formatDisplayDate(item.date)}${item.note ? ` • ${escapeHTML(item.note)}` : ''}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="editSilverStockEntry('${item.id}')" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-[10.5px]">✏️ सुधारें</button>
+                <button type="button" onclick="deleteSilverStockEntry('${item.id}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[10.5px]">🗑️</button>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="editSilverStockEntry('${item.id}')" class="px-2 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-[10.5px]">✏️ सुधारें</button>
-              <button type="button" onclick="deleteSilverStockEntry('${item.id}')" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[10.5px]">🗑️</button>
-            </div>
-          </div>
-        `).join('');
+          `).join('');
+        }
       }
 
       const pktList = document.getElementById('advanceReadyPacketsList');
-      if (!m.packetEntries.length) {
-        pktList.innerHTML = `<div class="text-[11px] text-slate-400 text-center py-2">दुकान में कोई पैकेट पेंडिंग नहीं है।</div>`;
-      } else {
-        pktList.innerHTML = m.packetEntries.map(p => `
-          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
-            <div class="min-w-0">
-              <div class="font-extrabold text-navy-900 truncate">${escapeHTML(p.customerName)}</div>
-              <div class="text-[10.5px] text-slate-600 truncate">${escapeHTML(p.workType)} • बाकी: ${formatINR(p.bakiAmount)}</div>
+      if (pktList) {
+        if (!m.packetEntries.length) {
+          pktList.innerHTML = `<div class="text-[11px] text-slate-400 text-center py-2">दुकान में कोई पैकेट पेंडिंग नहीं है।</div>`;
+        } else {
+          pktList.innerHTML = m.packetEntries.map(p => `
+            <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-extrabold text-navy-900 truncate">${escapeHTML(p.customerName)}</div>
+                <div class="text-[10.5px] text-slate-600 truncate">${escapeHTML(p.workType)} • बाकी: ${formatINR(p.bakiAmount)}</div>
+              </div>
+              <button type="button" onclick="sendPacketReadyWhatsApp('${p.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[10.5px]">💬 संदेश भेजें</button>
             </div>
-            <button type="button" onclick="sendPacketReadyWhatsApp('${p.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[10.5px]">💬 संदेश भेजें</button>
-          </div>
-        `).join('');
+          `).join('');
+        }
       }
 
       const tList = document.getElementById('workshopTasksList');
-      tList.innerHTML = workshopTasks.length
-        ? workshopTasks.map(tk => `
-          <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
-            <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
-              <input type="checkbox" ${tk.done ? 'checked' : ''} onchange="toggleWorkshopTask('${tk.id}')" class="w-4 h-4 accent-navy-900" />
-              <span class="${tk.done ? 'line-through text-slate-400' : 'font-bold text-navy-900'} truncate">${escapeHTML(tk.text)}</span>
-            </label>
-            <button type="button" onclick="deleteWorkshopTask('${tk.id}')" class="text-rose-500 font-bold px-1.5">✕</button>
-          </div>
-        `).join('')
-        : `<div class="text-[11px] text-slate-400 text-center py-1">कोई पेंडिंग टास्क नहीं।</div>`;
+      if (tList) {
+        tList.innerHTML = workshopTasks.length
+          ? workshopTasks.map(tk => `
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" ${tk.done ? 'checked' : ''} onchange="toggleWorkshopTask('${tk.id}')" class="w-4 h-4 accent-navy-900" />
+                <span class="${tk.done ? 'line-through text-slate-400' : 'font-bold text-navy-900'} truncate">${escapeHTML(tk.text)}</span>
+              </label>
+              <button type="button" onclick="deleteWorkshopTask('${tk.id}')" class="text-rose-500 font-bold px-1.5">✕</button>
+            </div>
+          `).join('')
+          : `<div class="text-[11px] text-slate-400 text-center py-1">कोई पेंडिंग टास्क नहीं।</div>`;
+      }
 
-      const vipMap = new Map();
-      entries.forEach(e => {
-        const k = (e.customerName || '').trim();
-        if (!k) return;
-        vipMap.set(k, (vipMap.get(k) || 0) + (Number(e.totalAmount) || 0));
-      });
-      const vips = Array.from(vipMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
-      document.getElementById('vipCustomersList').innerHTML = vips.length
-        ? vips.map(([name, amt], idx) => `
-          <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
-            <span class="font-bold text-navy-900">${idx + 1}. ${escapeHTML(name)}</span>
-            <span class="font-extrabold text-amber-800">${formatINR(amt)}</span>
-          </div>
-        `).join('')
-        : `<div class="text-[11px] text-slate-400 text-center py-1">डेटा आने पर VIP ग्राहक दिखेंगे।</div>`;
+      const vipList = document.getElementById('vipCustomersList');
+      if (vipList) {
+        const vipMap = new Map();
+        entries.forEach(e => {
+          const k = (e.customerName || '').trim();
+          if (!k) return;
+          vipMap.set(k, (vipMap.get(k) || 0) + (Number(e.totalAmount) || 0));
+        });
+        const vips = Array.from(vipMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 5);
+        vipList.innerHTML = vips.length
+          ? vips.map(([name, amt], idx) => `
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 text-xs">
+              <span class="font-bold text-navy-900">${idx + 1}. ${escapeHTML(name)}</span>
+              <span class="font-extrabold text-amber-800">${formatINR(amt)}</span>
+            </div>
+          `).join('')
+          : `<div class="text-[11px] text-slate-400 text-center py-1">डेटा आने पर VIP ग्राहक दिखेंगे।</div>`;
+      }
 
-      const tips = appConfig.tips || DEFAULT_CONFIG.tips;
-      document.getElementById('businessTipText').textContent = tips[currentTipIdx % tips.length] || '';
+      const tipBox = document.getElementById('businessTipText');
+      if (tipBox) {
+        const tips = appConfig.tips || DEFAULT_CONFIG.tips;
+        tipBox.textContent = tips[currentTipIdx % tips.length] || '';
+      }
     }
 
     function saveSilverStockEntry(event) {
@@ -3277,7 +3506,7 @@
       }
       resetSilverStockForm();
       saveData();
-      renderAdvanceTab();
+      renderAdminToolsData();
       renderDashboard();
     }
 
@@ -3307,7 +3536,7 @@
       openConfirmModal('स्टॉक एंट्री हटाएं?', 'क्या आप इस चांदी खरीद एंट्री को हटाना चाहते हैं?', () => {
         silverStockLogs = silverStockLogs.filter(x => x.id !== id);
         saveData();
-        renderAdvanceTab();
+        renderAdminToolsData();
         renderDashboard();
         showToast('स्टॉक एंट्री हट गई');
       });
@@ -3317,9 +3546,7 @@
       const e = entries.find(item => item.id === id);
       if (!e) return;
       const msg = `नमस्ते ${e.customerName} जी 🙏\n\n*${appConfig.shopEn}* (${appConfig.address}) से आपका *${e.workType}* का पैकेट तैयार हो गया है। कुल बिल *${formatINR(e.totalAmount)}* (बाकी: *${formatINR(e.bakiAmount)}*) है। कृपया सुविधा अनुसार प्राप्त कर लें। धन्यवाद!\n📞 ${appConfig.phone}`;
-      const phoneClean = (e.customerPhone || '').replace(/\D/g, '');
-      const waPhone = phoneClean.length === 10 ? `91${phoneClean}` : phoneClean;
-      window.open(waPhone ? `https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      openInstalledWhatsApp(msg, e.customerPhone);
     }
 
     function calcQuoteEstimate() {
@@ -3337,7 +3564,7 @@
       const work = document.getElementById('qWorkDesc').value.trim() || 'Laser Work';
       const total = calcQuoteEstimate();
       const msg = `नमस्ते ${name} जी 🙏\n\n*${appConfig.shopEn}* की ओर से *${work}* का अनुमानित कोटेशन *${formatINR(total)}* है। ऑर्डर कन्फर्म करने के लिए रिप्लाई करें।\n📞 ${appConfig.phone}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      openInstalledWhatsApp(msg, '');
     }
 
     function convertQuoteToOrder() {
@@ -3345,6 +3572,7 @@
       const work = document.getElementById('qWorkDesc').value.trim();
       const wt = parseFloat(document.getElementById('qSilverWt').value) || 0;
       const majuri = parseFloat(document.getElementById('qMajuri').value) || 0;
+      closeAdminStudio();
       resetEntryForm();
       switchTab('add');
       document.getElementById('customerName').value = name;
@@ -3366,35 +3594,35 @@
       workshopTasks.unshift({ id: 'T_' + Date.now(), text: txt, done: false });
       inp.value = '';
       saveData();
-      renderAdvanceTab();
+      renderAdminToolsData();
     }
 
     function toggleWorkshopTask(id) {
       const t = workshopTasks.find(x => x.id === id);
       if (t) t.done = !t.done;
       saveData();
-      renderAdvanceTab();
+      renderAdminToolsData();
     }
 
     function deleteWorkshopTask(id) {
       workshopTasks = workshopTasks.filter(x => x.id !== id);
       saveData();
-      renderAdvanceTab();
+      renderAdminToolsData();
     }
 
     function nextBusinessTip() {
       currentTipIdx += 1;
-      renderAdvanceTab();
+      renderAdminToolsData();
     }
 
-    // ==================== BACKUP CENTER & CUSTOM FOLDER PERMISSION ====================
+    // ==================== BACKUP CENTER, STRICT FOLDER PICKER & DIRECT WHATSAPP APP ====================
     function openBackupCenterModal() {
       const nameEl = document.getElementById('chosenFolderNameDisplay');
       const badgeEl = document.getElementById('chosenFolderStatusBadge');
       const lastTsEl = document.getElementById('lastAutoBackupTimeDisplay');
 
       if (designatedBackupDirHandle) {
-        nameEl.textContent = `📁 फोल्डर: ${designatedBackupDirHandle.name}`;
+        nameEl.textContent = `📁 चुना हुआ फोल्डर: ${designatedBackupDirHandle.name}`;
         badgeEl.textContent = '✅ फोल्डर सेट है';
         badgeEl.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-200 text-emerald-950';
       } else if (designatedBackupFileHandle) {
@@ -3402,7 +3630,7 @@
         badgeEl.textContent = '✅ लोकेशन सेट है';
         badgeEl.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-emerald-200 text-emerald-950';
       } else {
-        nameEl.textContent = 'डिफ़ॉल्ट Downloads / ब्राउज़र सेव';
+        nameEl.textContent = 'डिफ़ॉल्ट Downloads फोल्डर';
         badgeEl.textContent = 'मानक मोड';
         badgeEl.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-amber-200 text-amber-950';
       }
@@ -3426,13 +3654,15 @@
     }
 
     async function chooseCustomBackupFolder() {
+      // Strictly opens folder/location picker ONLY — does not force-download unwanted files
       if (typeof window.showDirectoryPicker === 'function') {
         try {
           const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
           designatedBackupDirHandle = dirHandle;
           designatedBackupFileHandle = null;
           await idbSet('backup_dir_handle', dirHandle);
-          await saveBackupNowToSelectedLocation();
+          openBackupCenterModal();
+          showToast(`📁 फोल्डर "${dirHandle.name}" चुन लिया गया! अब "अभी फाइल सेव करें" दबाएं`);
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
@@ -3448,15 +3678,20 @@
           designatedBackupFileHandle = fileHandle;
           designatedBackupDirHandle = null;
           await idbSet('backup_file_handle', fileHandle);
-          await saveBackupNowToSelectedLocation();
+          openBackupCenterModal();
+          showToast(`📄 फाइल लोकेशन "${fileHandle.name}" चुन ली गई!`);
           return;
         } catch (err) {
           if (err && err.name === 'AbortError') return;
         }
       }
 
-      showToast('📥 आपका ब्राउज़र सीधा फोल्डर लॉक नहीं देता — फाइल सीधे सेव हो रही है...');
-      await saveBackupNowToSelectedLocation();
+      // Android Chrome security does not expose raw folder picker to websites; inform user clearly without forcing download
+      const nameEl = document.getElementById('chosenFolderNameDisplay');
+      const badgeEl = document.getElementById('chosenFolderStatusBadge');
+      if (nameEl) nameEl.textContent = '📱 Android सुरक्षा नियम: सभी फाइलें फोन के "Downloads" फोल्डर में ही सेव होती हैं';
+      if (badgeEl) badgeEl.textContent = 'Downloads लॉक';
+      showToast('ℹ️ Android Chrome में सुरक्षा कारणों से सिर्फ "Downloads" फोल्डर ही उपलब्ध रहता है');
     }
 
     function triggerReliableFileDownload(jsonStr, filename) {
@@ -3522,42 +3757,25 @@
       const ok = triggerReliableFileDownload(jsonStr, filename);
       openBackupCenterModal();
       if (ok) {
-        showToast(`✅ फाइल "${filename}" डाउनलोड हो गई!`);
+        showToast(`✅ फाइल "${filename}" Downloads में सेव हो गई!`);
       } else {
-        showToast('⚠️ डाउनलोड ब्लॉक है — नीचे "WhatsApp / Drive पर भेजें" या "कोड कॉपी करें" दबाएं');
+        showToast('⚠️ डाउनलोड ब्लॉक है — नीचे "सीधे WhatsApp ऐप में भेजें" दबाएं');
       }
     }
 
-    async function shareBackupViaCloud() {
+    function sendBackupDirectlyToWhatsAppApp() {
       const payload = buildBackupPayloadObject();
-      const jsonStr = JSON.stringify(payload, null, 2);
       const compactStr = JSON.stringify(payload);
-      const filename = `MB_Laser_Backup_${getTodayISO()}.json`;
+      localStorage.setItem(KEYS.AUTO_BACKUP_TS, String(Date.now()));
 
-      try {
-        const file = new File([jsonStr], filename, { type: 'application/json' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            files: [file],
-            title: 'MB Laser Creations Backup',
-            text: `MB Laser Creations हिसाब बैकअप (${formatDisplayDate(getTodayISO())})`
-          });
-          localStorage.setItem(KEYS.AUTO_BACKUP_TS, String(Date.now()));
-          showToast('✅ बैकअप फाइल शेयर हो गई!');
-          return;
-        }
-      } catch (e) {
-        if (e && e.name === 'AbortError') return;
-      }
-
-      triggerReliableFileDownload(jsonStr, filename);
-      const waMsg = `*MB Laser Creations Backup (${formatDisplayDate(getTodayISO())})*\nकुल एंट्री: ${entries.length} | खर्चे: ${expenses.length}\n\n(नीचे दिया कोड संभाल कर रखें, इससे पूरा डेटा वापस आ जाएगा):\n\n${compactStr}`;
-      if (waMsg.length <= 3800) {
-        window.open(`https://wa.me/?text=${encodeURIComponent(waMsg)}`, '_blank');
-        showToast('💬 WhatsApp खुल गया — अपने खुद के नंबर पर भेज दें!');
+      const headerLine = `*MB Laser Creations Backup (${formatDisplayDate(getTodayISO())})*\nकुल एंट्री: ${entries.length} | खर्चे: ${expenses.length}\n\n`;
+      if ((headerLine + compactStr).length <= 3600) {
+        openInstalledWhatsApp(headerLine + compactStr, '');
+        showToast('💬 WhatsApp ऐप खुल रहा है — अपने खुद के नंबर पर भेज दें!');
       } else {
         copyBackupCodeToClipboard();
-        window.open(`https://wa.me/?text=${encodeURIComponent(`*MB Laser Creations Backup (${formatDisplayDate(getTodayISO())})*\nकुल एंट्री: ${entries.length}\n\nबैकअप कोड कॉपी हो गया है — यहाँ पेस्ट करके खुद को भेज दें!`)}`, '_blank');
+        const shortMsg = `${headerLine}बैकअप कोड कॉपी हो गया है — यहाँ चैट में पेस्ट (Paste) करके खुद को भेज दें!`;
+        openInstalledWhatsApp(shortMsg, '');
       }
     }
 
@@ -3569,7 +3787,7 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      showToast('📋 बैकअप कोड कॉपी हो गया! Google Keep या WhatsApp पर पेस्ट कर लें');
+      showToast('📋 बैकअप कोड कॉपी हो गया! WhatsApp या Keep में पेस्ट कर लें');
     }
 
     function togglePasteRestoreBox() {
@@ -3610,7 +3828,13 @@
       udharPayments = Array.isArray(data.udharPayments) ? data.udharPayments : [];
       silverStockLogs = Array.isArray(data.silverStockLogs) ? data.silverStockLogs : [];
       workshopTasks = Array.isArray(data.workshopTasks) ? data.workshopTasks : [];
-      if (data.appConfig) appConfig = { ...DEFAULT_CONFIG, ...data.appConfig };
+      if (data.appConfig) {
+        appConfig = {
+          ...DEFAULT_CONFIG,
+          ...data.appConfig,
+          homeWidgets: { ...DEFAULT_HOME_WIDGETS, ...(data.appConfig.homeWidgets || {}) }
+        };
+      }
       if (data.lastSilverRate) localStorage.setItem(KEYS.SILVER_RATE, String(data.lastSilverRate));
       if (data.silverExtraMargin) localStorage.setItem(KEYS.SILVER_EXTRA, String(data.silverExtraMargin));
 
@@ -3626,15 +3850,17 @@
         updateCustomerDatalist();
       }
       applyShopBranding();
+      applyHomeWidgetsVisibility();
       renderDashboard();
       renderUdharTab();
       renderExpensesTab();
       renderHisabTab();
-      renderAdvanceTab();
+      renderSettingsTab();
+      renderAdminToolsData();
       if (!silent) showToast('✅ पूरा बैकअप सफलतापूर्वक वापस आ गया!');
     }
 
-    // ==================== OWNER / ADMIN STUDIO (PIN PROTECTED) ====================
+    // ==================== OWNER / ADMIN PANEL (PIN PROTECTED + DIRECT KEYBOARD ENTER) ====================
     function scrollAdminModalTop() {
       const body = document.getElementById('adminUnlockedBody');
       if (body) body.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3651,12 +3877,14 @@
     }
 
     function openAdminStudio() {
-      document.getElementById('adminPinInput').value = '';
+      const pinInput = document.getElementById('adminPinInput');
+      pinInput.value = '';
       document.getElementById('adminPinLockScreen').classList.remove('hidden');
       const body = document.getElementById('adminUnlockedBody');
       body.classList.add('hidden');
       body.scrollTop = 0;
       document.getElementById('adminStudioModal').classList.remove('hidden');
+      setTimeout(() => pinInput.focus(), 80);
     }
 
     function closeAdminStudio() {
@@ -3668,10 +3896,12 @@
       const expected = String(appConfig.pin || '1234');
       if (entered !== expected) {
         showToast('❌ गलत PIN! (डिफ़ॉल्ट: 1234)');
+        document.getElementById('adminPinInput').select();
         return;
       }
       document.getElementById('adminPinLockScreen').classList.add('hidden');
       document.getElementById('adminUnlockedBody').classList.remove('hidden');
+      renderAdminToolsData();
       populateAdminControls();
     }
 
@@ -3885,12 +4115,13 @@
       }
 
       if (incLedger) {
-        const totPaid = m.fEntries.reduce((s, e) => s + (Number(e.paidAmount) || 0), 0);
-        const totDue = m.fEntries.reduce((s, e) => s + (Number(e.bakiAmount) || 0), 0);
+        const sortedPrintEntries = [...m.fEntries].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+        const totPaid = sortedPrintEntries.reduce((s, e) => s + (Number(e.paidAmount) || 0), 0);
+        const totDue = sortedPrintEntries.reduce((s, e) => s + (Number(e.bakiAmount) || 0), 0);
 
         html += `
           <div class="print-section">
-            <div style="font-weight:800;font-size:10.5px;">2. पूरा हिसाब तालिका (${m.fEntries.length})</div>
+            <div style="font-weight:800;font-size:10.5px;">2. तारीख अनुसार हिसाब तालिका (${sortedPrintEntries.length})</div>
             <table class="print-table">
               <colgroup>
                 <col style="width:11%;" />
@@ -3919,9 +4150,9 @@
                 </tr>
               </thead>
               <tbody>
-                ${m.fEntries.length === 0
+                ${sortedPrintEntries.length === 0
                   ? `<tr><td colspan="10" class="print-center">-</td></tr>`
-                  : m.fEntries.map(e => `
+                  : sortedPrintEntries.map(e => `
                       <tr>
                         <td>${formatDisplayDate(e.date)}</td>
                         <td><strong>${escapeHTML(e.customerName)}</strong></td>
@@ -4080,10 +4311,11 @@
         showToast('डाउनलोड के लिए कोई डेटा नहीं है');
         return;
       }
+      const sortedEntries = [...entries].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       let csv = `=== ${appConfig.shopEn} (${appConfig.shopHi}) - COMPLETE HISAB BACKUP (${formatDisplayDate(getTodayISO())}) ===\n\n`;
-      csv += '--- 1. GRAHAK KAAM AUR CHANDI HISAB ---\n';
+      csv += '--- 1. GRAHAK KAAM AUR CHANDI HISAB (DATE-WISE) ---\n';
       csv += 'Date,Customer Name,Mobile,Work,Status,Silver(g),BaseRate,ExtraMargin,BillRate,SilverAmount,Majuri,TotalBill,Paid,UdharDue\n';
-      entries.forEach(e => {
+      sortedEntries.forEach(e => {
         const statusTxt = e.orderStatus === 'packet' ? 'Packet Pending' : ((Number(e.bakiAmount) || 0) > 0 ? 'Udhar' : 'Paid');
         csv += [
           formatDisplayDate(e.date), e.customerName, e.customerPhone || '', e.workType, statusTxt,
