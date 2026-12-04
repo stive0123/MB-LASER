@@ -121,6 +121,7 @@
   .btn-dark { background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .btn-green { background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .btn-red { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
@@ -387,6 +388,41 @@
   <button class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
 </nav>
 
+<!-- EDIT ENTRY MODAL (Full Editing of Any Customer Entry!) -->
+<div id="editEntryModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('editEntryModal')">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-size:16px;">✏️ ग्राहक एंट्री एडिट करें</strong>
+      <button class="btn-outline" onclick="closeModal('editEntryModal')">✕</button>
+    </div>
+    <input type="hidden" id="editId">
+    <div class="row-2">
+      <div class="form-group"><label>तारीख (Date)</label><input type="date" id="editDate"></div>
+      <div class="form-group"><label>मोबाइल नंबर</label><input type="tel" id="editPhone"></div>
+    </div>
+    <div class="form-group"><label>ग्राहक का नाम *</label><input type="text" id="editName"></div>
+    <div class="row-2">
+      <div class="form-group"><label>काम / आइटम</label><input type="text" id="editItem"></div>
+      <div class="form-group"><label>वजन (g)</label><input type="number" step="0.01" id="editWeight"></div>
+    </div>
+    <div class="row-2">
+      <div class="form-group"><label>कुल बिल राशि (₹)</label><input type="number" id="editTotal" style="font-weight:900;"></div>
+      <div class="form-group"><label>कुल जमा राशि (₹)</label><input type="number" id="editPaid" style="font-weight:900;"></div>
+    </div>
+    <div class="row-2">
+      <div class="form-group">
+        <label>स्थिति</label>
+        <select id="editStatus">
+          <option value="delivered">✅ सामान ले गया</option>
+          <option value="packet">📦 पैकेट दुकान में पड़ा है</option>
+        </select>
+      </div>
+      <div class="form-group"><label>नोट</label><input type="text" id="editNote"></div>
+    </div>
+    <button class="btn-gold" style="width:100%; font-size:15px; padding:12px;" onclick="saveEditedEntry()">✅ बदलाव सेव करें</button>
+  </div>
+</div>
+
 <!-- BACKUP & DIRECT FILE RESTORE MODAL -->
 <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
   <div class="modal-sheet">
@@ -453,7 +489,7 @@
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💵 राशि जमा करें</strong><button class="btn-outline" onclick="closeModal('jamaModal')">✕</button></div>
     <div id="jamaCustInfo" style="font-size:13px; font-weight:700; margin-bottom:10px;"></div>
     <input type="hidden" id="jamaEntryId">
-    <div class="row-2"><div class="form-group"><label>तारीख</label><input type="date" id="jamaDate"></div><div class="form-group"><label>राशि (₹)</label><input type="number" id="jamaAmt"></div></div>
+    <div class="row-2"><div class="form-group"><label>जमा करने की तारीख</label><input type="date" id="jamaDate"></div><div class="form-group"><label>राशि (₹)</label><input type="number" id="jamaAmt"></div></div>
     <div class="form-group"><label><input type="checkbox" id="jamaDeliverCheck" style="width:auto;"> सामान ले गया मार्क करें</label></div>
     <button class="btn-green" style="width:100%; padding:12px;" onclick="submitJama()">✅ जमा करें</button>
   </div>
@@ -550,16 +586,41 @@
   document.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].screenX-sx, dy=e.changedTouches[0].screenY-sy; if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.4){ if(dx<0 && currentTab<5) switchTab(currentTab+1); else if(dx>0 && currentTab>0) switchTab(currentTab-1); } }, {passive:true});
   function setFilter(f, btn) { currentFilter=f; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('pickDateRow').style.display=f==='date'?'block':'none'; const map={today:'आज का',month:'इस महीने का',date:'चुनी तारीख',all:'अब तक का कुल'}; document.getElementById('periodBadge').textContent=map[f]; renderAll(); }
   function matchesPeriod(d) { if(!d) return false; const t=todayStr(); if(currentFilter==='today') return d===t; if(currentFilter==='month') return d.slice(0,7)===t.slice(0,7); if(currentFilter==='date') return d===(document.getElementById('customFilterDate').value||t); return true; }
+
+  // Accurate date-based cash-in: an entry's initialPaid belongs strictly to entry.date (NOT today if entry is from an older date)
   function getCashInBreakdown() {
-    const out=[];
-    state.entries.forEach(e=>{ const ip=Number(e.initialPaid!==undefined?e.initialPaid:e.paid)||0; if(ip>0 && matchesPeriod(e.date)) out.push({name:e.name||'ग्राहक',item:e.item||'',payDate:e.date,amount:ip,tag:'नकद / बिल के साथ जमा'}); });
-    state.payments.forEach(p=>{ if(Number(p.amount)>0 && matchesPeriod(p.date)){ const parent=state.entries.find(e=>e.id===p.entryId); out.push({name:parent?parent.name:(p.custName||'पुराना ग्राहक'),item:parent?parent.item:(p.note||'उधार जमा'),payDate:p.date,amount:Number(p.amount),tag:parent?`बिल ता. ${parent.date} का जमा`:'पुराना उधार जमा'}); } });
+    const out = [];
+    state.entries.forEach(e => {
+      const ip = Number(e.initialPaid !== undefined ? e.initialPaid : e.paid) || 0;
+      if (ip > 0 && matchesPeriod(e.date)) {
+        out.push({
+          name: e.name || 'ग्राहक',
+          item: e.item || '',
+          payDate: e.date,
+          amount: ip,
+          tag: `बिल ता. ${e.date} का जमा`
+        });
+      }
+    });
+    state.payments.forEach(p => {
+      if (Number(p.amount) > 0 && matchesPeriod(p.date)) {
+        const parent = state.entries.find(e => e.id === p.entryId);
+        out.push({
+          name: parent ? parent.name : (p.custName || 'पुराना ग्राहक'),
+          item: parent ? parent.item : (p.note || 'उधार जमा'),
+          payDate: p.date,
+          amount: Number(p.amount),
+          tag: parent ? `बिल ता. ${parent.date} का उधार/पैकेट जमा` : 'उधार जमा'
+        });
+      }
+    });
     return out;
   }
+
   function toggleCashBreakdown(){ const b=document.getElementById('cashTraceBox'); b.style.display=b.style.display==='none'?'block':'none'; renderCashBreakdown(); }
   function renderCashBreakdown(){
     const list=getCashInBreakdown(), el=document.getElementById('cashTraceList');
-    el.innerHTML = list.length ? list.map(i=>`<div class="trace-item"><div><div style="font-weight:800;font-size:13px;">${i.name}</div><div style="font-size:11px;color:#059669;">${i.tag} • ता.: <b>${i.payDate}</b></div></div><div style="font-weight:900;color:#059669;">+₹${i.amount.toLocaleString('en-IN')}</div></div>`).join('') : '<div style="font-size:12px;">इस तारीख में कोई नकद जमा नहीं है।</div>';
+    el.innerHTML = list.length ? list.map(i=>`<div class="trace-item"><div><div style="font-weight:800;font-size:13px;">${i.name}</div><div style="font-size:11px;color:#059669;">${i.tag} • जमा ता.: <b>${i.payDate}</b></div></div><div style="font-weight:900;color:#059669;">+₹${i.amount.toLocaleString('en-IN')}</div></div>`).join('') : '<div style="font-size:12px;">इस तारीख में कोई नकद जमा नहीं है।</div>';
   }
 
   function renderAll(){
@@ -596,7 +657,7 @@
     document.getElementById('kpiUdharAmt').textContent='₹'+uAmt.toLocaleString('en-IN'); document.getElementById('kpiUdharCount').textContent=uList.length+' ग्राहक →'; document.getElementById('udharTabTotal').textContent='₹'+uAmt.toLocaleString('en-IN'); document.getElementById('udharDot').style.display=uList.length?'block':'none';
     document.getElementById('sumSilverWt').textContent=pe.reduce((s,e)=>s+(Number(e.weight)||0),0).toFixed(2)+' g';
     document.getElementById('sumLabor').textContent='₹'+pe.reduce((s,e)=>s+(Number(e.labor)||0),0).toLocaleString('en-IN');
-    const rec=[...state.entries].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).slice(0,5);
+    const rec=[...state.entries].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id).slice(0,5);
     document.getElementById('recentList').innerHTML=rec.length?rec.map(renderEntryCard).join(''):'<div class="card" style="text-align:center;color:var(--muted);">कोई एंट्री नहीं है</div>';
     renderUdhar(); renderExpenses(); renderHisab();
   }
@@ -604,9 +665,54 @@
   function renderEntryCard(e){
     const custName = e.name || e.customerName || e.custName || e.title || 'नाम दर्ज नहीं';
     const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0));
-    const badge=due>0?`<span class="badge badge-udhar">उधार ₹${due}</span>`:`<span class="badge badge-paid">जमा ₹${e.paid||0}</span>`;
+    const badge=due>0?`<span class="badge badge-udhar">उधार ₹${due}</span>`:`<span class="badge badge-paid">जमा ₹${Number(e.paid||0).toLocaleString('en-IN')}</span>`;
     const pkt=e.status==='packet'?`<span class="badge badge-packet">📦 पैकेट</span>`:'';
-    return `<div class="entry-item"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;">${due>0||e.status==='packet'?`<button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openJamaModal(${e.id})">💵 जमा</button>`:''}${e.phone?`<button class="btn-outline" style="padding:4px 7px;font-size:11px;" onclick="sendCustWhatsApp(${e.id})">💬</button>`:''}<button class="btn-red" onclick="deleteEntry(${e.id})">🗑️</button></div></div></div></div>`;
+    return `<div class="entry-item"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due>0||e.status==='packet'?`<button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openJamaModal(${e.id})">💵 जमा</button>`:''}<button class="btn-blue" onclick="openEditEntryModal(${e.id})">✏️ एडिट</button>${e.phone?`<button class="btn-outline" style="padding:4px 7px;font-size:11px;" onclick="sendCustWhatsApp(${e.id})">💬</button>`:''}<button class="btn-red" onclick="deleteEntry(${e.id})">🗑️</button></div></div></div></div>`;
+  }
+
+  function openEditEntryModal(id) {
+    const e = state.entries.find(x => x.id === id);
+    if (!e) return;
+    document.getElementById('editId').value = e.id;
+    document.getElementById('editDate').value = e.date || todayStr();
+    document.getElementById('editPhone').value = e.phone || '';
+    document.getElementById('editName').value = e.name || '';
+    document.getElementById('editItem').value = e.item || '';
+    document.getElementById('editWeight').value = e.weight ?? '';
+    document.getElementById('editTotal').value = e.total ?? 0;
+    document.getElementById('editPaid').value = e.paid ?? 0;
+    document.getElementById('editStatus').value = e.status || 'delivered';
+    document.getElementById('editNote').value = e.note || '';
+    document.getElementById('editEntryModal').classList.add('open');
+  }
+
+  function saveEditedEntry() {
+    const id = Number(document.getElementById('editId').value);
+    const e = state.entries.find(x => x.id === id);
+    if (!e) return;
+    const nm = document.getElementById('editName').value.trim();
+    if (!nm) return toast('⚠️ ग्राहक का नाम लिखें');
+    const newPaid = Number(document.getElementById('editPaid').value) || 0;
+    const oldPaid = Number(e.paid) || 0;
+    e.date = document.getElementById('editDate').value || e.date || todayStr();
+    e.phone = document.getElementById('editPhone').value.trim();
+    e.name = nm;
+    e.item = document.getElementById('editItem').value.trim();
+    e.weight = parseFloat(document.getElementById('editWeight').value) || 0;
+    e.total = Number(document.getElementById('editTotal').value) || 0;
+    // Keep initialPaid aligned if entry wasn't modified via separate payments
+    if (state.payments.filter(p => p.entryId === e.id).length === 0) {
+      e.initialPaid = newPaid;
+    } else if (newPaid !== oldPaid) {
+      e.initialPaid = Math.max(0, (Number(e.initialPaid) || 0) + (newPaid - oldPaid));
+    }
+    e.paid = newPaid;
+    e.status = document.getElementById('editStatus').value;
+    e.note = document.getElementById('editNote').value.trim();
+    saveState();
+    closeModal('editEntryModal');
+    renderAll();
+    toast('✅ एंट्री एडिट हो गई!');
   }
 
   function renderHisab(){
@@ -627,10 +733,27 @@
   function renderExpenses(){ const l=[...state.expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||'')); document.getElementById('expenseList').innerHTML=l.map(x=>`<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${x.desc}</div><div style="font-size:11px;color:var(--muted);">📅 ${x.date||''}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--red);">-₹${Number(x.amount||0).toLocaleString('en-IN')}</strong><button class="btn-red" onclick="deleteExpense(${x.id})">🗑️</button></div></div>`).join(''); }
   function autoFillRate(){ const v=document.getElementById('eItem').value; if(v.includes('300')) document.getElementById('eLabor').value=300; else if(v.includes('500')) document.getElementById('eLabor').value=500; else if(v.includes('600')) document.getElementById('eLabor').value=600; calcEntryTotal(); }
   function calcEntryTotal(){ const m=document.getElementById('eMetal').value, w=parseFloat(document.getElementById('eWeight').value)||0, r=parseFloat(document.getElementById('eRate').value)||state.rate, l=parseFloat(document.getElementById('eLabor').value)||0, mk=Number(state.markup??30); document.getElementById('eTotal').value=(m==='silver_own'?Math.round(w*(r+mk)):0)+l; }
+
   function saveEntry(){
     const name=document.getElementById('eName').value.trim(); if(!name) return toast('⚠️ नाम लिखें');
+    const dateVal = document.getElementById('eDate').value || todayStr();
     const paid=Number(document.getElementById('ePaid').value)||0, wt=parseFloat(document.getElementById('eWeight').value)||0, metal=document.getElementById('eMetal').value;
-    state.entries.push({ id:Date.now(), date:document.getElementById('eDate').value||todayStr(), name, phone:document.getElementById('ePhone').value.trim(), item:document.getElementById('eItem').value, metal, weight:wt, rate:Number(document.getElementById('eRate').value)||state.rate, labor:Number(document.getElementById('eLabor').value)||0, total:Number(document.getElementById('eTotal').value)||0, initialPaid:paid, paid, status:document.getElementById('eStatus').value, note:document.getElementById('eNote').value.trim() });
+    state.entries.push({
+      id:Date.now(),
+      date: dateVal,
+      name,
+      phone:document.getElementById('ePhone').value.trim(),
+      item:document.getElementById('eItem').value,
+      metal,
+      weight:wt,
+      rate:Number(document.getElementById('eRate').value)||state.rate,
+      labor:Number(document.getElementById('eLabor').value)||0,
+      total:Number(document.getElementById('eTotal').value)||0,
+      initialPaid:paid,
+      paid,
+      status:document.getElementById('eStatus').value,
+      note:document.getElementById('eNote').value.trim()
+    });
     if(metal==='silver_own' && wt>0) state.silverStock=Math.max(0,+(state.silverStock-wt).toFixed(2));
     saveState(); ['eName','ePhone','eWeight','ePaid','eNote'].forEach(id=>document.getElementById(id).value=''); toast('✅ बिल सेव हो गया'); switchTab(0);
   }
@@ -668,7 +791,14 @@
     toast('✅ बैकअप फ़ाइल सेव हो गई!');
   }
 
-  // Normalize any old backup entry fields so customer names are ALWAYS preserved
+  function parseMoneyNum(val) {
+    if (typeof val === 'number') return isNaN(val) ? 0 : val;
+    if (!val) return 0;
+    const cleaned = String(val).replace(/[₹,\s]/g, '');
+    const n = parseFloat(cleaned);
+    return isNaN(n) ? 0 : n;
+  }
+
   function normalizeEntries(arr) {
     if (!Array.isArray(arr)) return [];
     return arr.map((e, idx) => {
@@ -676,15 +806,21 @@
         e.name || e.customerName || e.custName || e.grahakName ||
         e.clientName || e.partyName || e.customer || e.title || ''
       ).toString().trim() || ('ग्राहक #' + (idx + 1));
+      const tot = parseMoneyNum(e.total ?? e.amount ?? e.billTotal ?? e.grandTotal ?? 0);
+      const pd = parseMoneyNum(e.paid ?? e.advance ?? e.jama ?? e.cashPaid ?? e.received ?? 0);
+      const initPd = (e.initialPaid !== undefined && e.initialPaid !== null) ? parseMoneyNum(e.initialPaid) : pd;
       return {
         ...e,
         id: e.id || (Date.now() + idx),
         name: resolvedName,
+        phone: (e.phone || e.mobile || e.contact || '').toString().trim(),
         date: e.date || e.billDate || e.createdAt || todayStr(),
         item: e.item || e.workType || e.work || e.category || 'कस्टम काम',
-        total: Number(e.total ?? e.amount ?? e.billTotal ?? 0) || 0,
-        paid: Number(e.paid ?? e.advance ?? e.jama ?? 0) || 0,
-        initialPaid: Number(e.initialPaid ?? e.paid ?? e.advance ?? 0) || 0,
+        weight: parseMoneyNum(e.weight ?? e.wt ?? e.silverWeight ?? 0),
+        labor: parseMoneyNum(e.labor ?? e.majuri ?? e.making ?? 0),
+        total: tot,
+        initialPaid: initPd,
+        paid: pd,
         status: e.status || (e.isPacket ? 'packet' : 'delivered')
       };
     });
@@ -698,7 +834,7 @@
       try{
         let rawText = e.target.result.trim();
         let d = null;
-        if(rawText.startsWith('{')){
+        if(rawText.startsWith('{') || rawText.startsWith('[')){
           d = JSON.parse(rawText);
         } else {
           const match = rawText.match(/const\s+state\s*=\s*(\{[\s\S]*?\});/);
@@ -709,16 +845,19 @@
         }
         if(!d) return toast('⚠️ यह सही MB Laser बैकअप फ़ाइल नहीं है');
 
-        // Support both { entries: [...] } and raw array [...] backup formats
         const rawEntries = Array.isArray(d) ? d : (d.entries || d.bills || d.records || []);
         const cleanedEntries = normalizeEntries(rawEntries);
-        const cleanedPayments = Array.isArray(d.payments) ? d.payments : (Array.isArray(d.udharPayments) ? d.udharPayments : []);
-        const cleanedExpenses = Array.isArray(d.expenses) ? d.expenses : [];
+        const cleanedPayments = (Array.isArray(d.payments) ? d.payments : (Array.isArray(d.udharPayments) ? d.udharPayments : []))
+          .map((p, idx) => ({ ...p, id: p.id || (Date.now() + idx), amount: parseMoneyNum(p.amount) }));
+        const cleanedExpenses = (Array.isArray(d.expenses) ? d.expenses : [])
+          .map((x, idx) => ({ ...x, id: x.id || (Date.now() + idx), amount: parseMoneyNum(x.amount) }));
 
         delete d._backupAppHtml;
         state = {
           ...state,
           ...(Array.isArray(d) ? {} : d),
+          rate: parseMoneyNum(d.rate) || state.rate || 159,
+          markup: d.markup !== undefined ? parseMoneyNum(d.markup) : (state.markup ?? 30),
           entries: cleanedEntries,
           payments: cleanedPayments,
           expenses: cleanedExpenses,
@@ -727,7 +866,7 @@
         saveState();
         renderAll();
         closeModal('backupModal');
-        toast(`✅ ${cleanedEntries.length} ग्राहकों के नाम व बिल Restore हो गए!`);
+        toast(`✅ ${cleanedEntries.length} ग्राहकों के नाम व पूरे पैसे Restore हो गए!`);
       }catch(err){
         toast('⚠️ फ़ाइल पढ़ने में त्रुटि');
       }
