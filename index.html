@@ -745,7 +745,8 @@
     const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0));
     const badge=due>0?`<span class="badge badge-udhar">उधार ₹${due}</span>`:`<span class="badge badge-paid">जमा ₹${Number(e.paid||0).toLocaleString('en-IN')}</span>`;
     const pkt=e.status==='packet'?`<span class="badge badge-packet">📦 पैकेट</span>`:'';
-    return `<div class="entry-item"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due>0||e.status==='packet'?`<button class="btn-green" style="padding:4px 8px;font-size:11px;" onclick="openJamaModal(${e.id})">💵 जमा</button>`:''}<button class="btn-blue" onclick="startEditEntryInTab(${e.id})">✏️ एडिट</button>${e.phone?`<button class="btn-outline" style="padding:4px 7px;font-size:11px;" onclick="sendCustWhatsApp(${e.id})">💬</button>`:''}<button class="btn-red" onclick="deleteEntry(${e.id})">🗑️</button></div></div></div></div>`;
+    const eidStr = String(e.id);
+    return `<div class="entry-item" data-entry-id="${eidStr}"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due>0||e.status==='packet'?`<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-action="jama" data-id="${eidStr}">💵 जमा</button>`:''}<button type="button" class="btn-blue" data-action="edit" data-id="${eidStr}">✏️ एडिट</button>${e.phone?`<button type="button" class="btn-outline" style="padding:4px 7px;font-size:11px;" data-action="wa" data-id="${eidStr}">💬</button>`:''}<button type="button" class="btn-red" data-action="del" data-id="${eidStr}">🗑️</button></div></div></div></div>`;
   }
 
   // Open Tab 1 directly pre-filled with the selected entry so user can edit in Tab 1
@@ -880,27 +881,42 @@
   function toggleWidgetFromAdmin(k, checked){ state.visibility[k]=checked; saveState(); renderAll(); }
 
   async function saveBackupInMBLaserFolder(){
-    const payload = JSON.stringify({ ...state, _backupAppHtml: document.documentElement.outerHTML }, null, 2);
+    const fileName = `MB_Laser_Backup_${todayStr()}.json`;
+    const payload = JSON.stringify({ ...state, _backupFolderTarget: 'Downloads/mb laser' }, null, 2);
     const info = document.getElementById('backupSaveInfo');
     info.style.display = 'block';
+
     if('showDirectoryPicker' in window){
       try{
-        const root = await window.showDirectoryPicker({mode:'readwrite'});
-        const mb = await root.getDirectoryHandle('mb laser', {create:true});
-        const fh = await mb.getFileHandle('index.html', {create:true});
+        const root = await window.showDirectoryPicker({ id: 'mb_laser_downloads', startIn: 'downloads', mode: 'readwrite' });
+        let targetParent = root;
+        try {
+          const dlSub = await root.getDirectoryHandle('Downloads', { create: false });
+          targetParent = dlSub;
+        } catch (_) {}
+        const mbFolder = await targetParent.getDirectoryHandle('mb laser', { create: true });
+        const fh = await mbFolder.getFileHandle(fileName, { create: true });
         const w = await fh.createWritable();
         await w.write(payload);
         await w.close();
-        info.textContent = `✅ सेव हो गया: ${root.name} / mb laser / index.html`;
-        toast('✅ mb laser फोल्डर में index.html सेव!');
+        info.textContent = `✅ सेव हो गया: ${root.name} / mb laser / ${fileName}`;
+        toast('✅ mb laser फोल्डर में बैकअप सेव!');
         return;
-      }catch(e){}
+      }catch(e){
+        if (e && e.name === 'AbortError') {
+          info.textContent = 'ℹ️ फोल्डर चयन रद्द किया गया — नीचे से सीधे Downloads में भी सेव कर सकते हैं।';
+          return;
+        }
+      }
     }
+
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([payload], {type:'text/html'}));
-    a.download = 'mb_laser_index.html';
+    a.href = URL.createObjectURL(new Blob([payload], {type:'application/json'}));
+    a.download = `mb_laser_${fileName}`;
+    document.body.appendChild(a);
     a.click();
-    info.textContent = '✅ सेव हो गया: Downloads / mb_laser_index.html (सीधे इसी फ़ाइल से Restore कर सकते हैं)';
+    setTimeout(() => { document.body.removeChild(a); }, 400);
+    info.textContent = `✅ Downloads में सेव: mb_laser_${fileName} (यदि Downloads में "mb laser" फोल्डर बना है तो वहाँ मूव कर लें)`;
     toast('✅ बैकअप फ़ाइल सेव हो गई!');
   }
 
@@ -1081,6 +1097,22 @@
   function changeAdminPin(){ const np=document.getElementById('newAdminPin').value.trim(); if(np.length<4) return toast('⚠️ 4 अंक का PIN लिखें'); state.pin=np; saveState(); toast('✅ PIN सेव'); }
   function startVoiceEntry(){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return toast('⚠️ वॉइस सपोर्ट नहीं'); const r=new SR(); r.lang='hi-IN'; r.onresult=e=>{ switchTab(1); document.getElementById('eNote').value=e.results[0][0].transcript; }; r.start(); }
   function printHisab(){ window.print(); }
+
+
+  document.addEventListener('click', function(ev) {
+    const btn = ev.target.closest('button[data-action][data-id]');
+    if (!btn) return;
+    const action = btn.getAttribute('data-action');
+    const rawId = btn.getAttribute('data-id');
+    const found = state.entries.find(x => String(x.id) === String(rawId));
+    if (!found) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    if (action === 'edit') startEditEntryInTab(found.id);
+    else if (action === 'jama') openJamaModal(found.id);
+    else if (action === 'wa') sendCustWhatsApp(found.id);
+    else if (action === 'del') deleteEntry(found.id);
+  });
 
   loadState();
   state.entries = normalizeEntries(state.entries);
