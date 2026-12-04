@@ -185,6 +185,30 @@
   .modal-backdrop.open { display: flex; }
   .modal-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 16px; }
   .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fbbf24; padding: 9px 16px; border-radius: 20px; font-size: 12.5px; font-weight: 700; z-index: 120; display: none; }
+
+  /* 5 DISTINCT VISUAL THEMES FOR LOOK & FEEL SWITCHING */
+  body[data-theme="ocean-sapphire"] {
+    --bg: #eef4fb; --card: #ffffff; --navy: #0b2545; --navy-light: #13315c;
+    --gold: #0284c7; --text: #0b2545; --muted: #475569; --border: #cbd5e1;
+  }
+  body[data-theme="royal-velvet"] {
+    --bg: #fdf4f8; --card: #fffdfd; --navy: #4a0e2e; --navy-light: #6b1442;
+    --gold: #e11d48; --text: #2d071b; --muted: #7c3a5c; --border: #f5d0e3;
+  }
+  body[data-theme="forest-emerald"] {
+    --bg: #ecfdf5; --card: #ffffff; --navy: #064e3b; --navy-light: #065f46;
+    --gold: #059669; --text: #022c22; --muted: #047857; --border: #a7f3d0;
+  }
+  body[data-theme="obsidion-gold"] {
+    --bg: #090d16; --card: #111827; --navy: #030712; --navy-light: #1f2937;
+    --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
+    --green-bg: rgba(5,150,105,0.18); --red-bg: rgba(220,38,38,0.18); --blue-bg: rgba(37,99,235,0.18);
+  }
+  body[data-theme="kesariya-raj"] {
+    --bg: #fff7ed; --card: #ffffff; --navy: #7c2d12; --navy-light: #9a3412;
+    --gold: #ea580c; --text: #431407; --muted: #9a3412; --border: #fed7aa;
+  }
+
 </style>
 </head>
 <body data-theme="classic">
@@ -352,7 +376,13 @@
   <div id="tab-5" class="tab-panel">
     <div class="card">
       <div style="font-weight:900; font-size:15px;">🎨 ऐप थीम चुनें (तुरंत बदलें)</div>
-      <div class="theme-grid">
+      <div class="theme-grid" style="grid-template-columns: repeat(5, 1fr);">
+        <div class="theme-chip" id="th-ocean-sapphire" onclick="setTheme('ocean-sapphire')"><div class="theme-swatch" style="background:#0b2545;"></div>Sapphire</div>
+        <div class="theme-chip" id="th-royal-velvet" onclick="setTheme('royal-velvet')"><div class="theme-swatch" style="background:#4a0e2e;"></div>Velvet</div>
+        <div class="theme-chip" id="th-forest-emerald" onclick="setTheme('forest-emerald')"><div class="theme-swatch" style="background:#064e3b;"></div>Emerald</div>
+        <div class="theme-chip" id="th-obsidion-gold" onclick="setTheme('obsidion-gold')"><div class="theme-swatch" style="background:#f59e0b;"></div>Obsidian</div>
+        <div class="theme-chip" id="th-kesariya-raj" onclick="setTheme('kesariya-raj')"><div class="theme-swatch" style="background:#ea580c;"></div>केसरिया</div>
+
         <div class="theme-chip active" id="th-classic" onclick="setTheme('classic')"><div class="theme-swatch" style="background:#0f172a;"></div>Navy Gold</div>
         <div class="theme-chip" id="th-dark" onclick="setTheme('dark')"><div class="theme-swatch" style="background:#030712;"></div>Dark Mode</div>
         <div class="theme-chip" id="th-royal" onclick="setTheme('royal')"><div class="theme-swatch" style="background:#3b0a2a;"></div>Royal</div>
@@ -806,8 +836,8 @@
         e.name || e.customerName || e.custName || e.grahakName ||
         e.clientName || e.partyName || e.customer || e.title || ''
       ).toString().trim() || ('ग्राहक #' + (idx + 1));
-      const tot = parseMoneyNum(e.total ?? e.amount ?? e.billTotal ?? e.grandTotal ?? 0);
-      const pd = parseMoneyNum(e.paid ?? e.advance ?? e.jama ?? e.cashPaid ?? e.received ?? 0);
+      const tot = extractMoneyVal(e, ['total', 'totalAmount', 'amount', 'billTotal', 'grandTotal', 'netAmount', 'finalAmount']);
+      const pd = extractMoneyVal(e, ['paid', 'paidAmount', 'advance', 'jama', 'cashPaid', 'received', 'deposit']);
       const initPd = (e.initialPaid !== undefined && e.initialPaid !== null) ? parseMoneyNum(e.initialPaid) : pd;
       return {
         ...e,
@@ -824,6 +854,17 @@
         status: e.status || (e.isPacket ? 'packet' : 'delivered')
       };
     });
+  }
+
+  function extractMoneyVal(obj, keysList) {
+    for (const k of keysList) {
+      if (obj && obj[k] !== undefined && obj[k] !== null && String(obj[k]).trim() !== '') {
+        const cleaned = String(obj[k]).replace(/[₹,\s]/g, '');
+        const num = parseFloat(cleaned);
+        if (!isNaN(num)) return num;
+      }
+    }
+    return 0;
   }
 
   function restoreFromFile(ev){
