@@ -23,17 +23,23 @@
     --text: #0f172a;
     --muted: #64748b;
     --border: #e2e8f0;
+    --radius: 16px;
+    --pad: 14px;
   }
 
-  /* 7 DISTINCT VISUAL THEMES */
+  /* 11 DISTINCT VISUAL THEMES FOR COMPLETE LOOK & VIEW CHANGE */
+  body[data-theme="classic"] {
+    --bg: #f1f5f9; --card: #ffffff; --navy: #0f172a; --navy-light: #1e293b;
+    --gold: #d97706; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+  }
   body[data-theme="dark"] {
-    --bg: #090d16; --card: #111827; --navy: #020617; --navy-light: #1e293b;
-    --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
+    --bg: #070b14; --card: #111827; --navy: #020617; --navy-light: #1f2937;
+    --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
     --green-bg: rgba(5,150,105,0.18); --red-bg: rgba(220,38,38,0.18); --blue-bg: rgba(37,99,235,0.18);
   }
   body[data-theme="royal"] {
     --bg: #fdf2f8; --card: #fffdfd; --navy: #4a044e; --navy-light: #701a75;
-    --gold: #e11d48; --text: #2e0233; --muted: #86198f; --border: #f5d0fe;
+    --gold: #db2777; --text: #2e0233; --muted: #86198f; --border: #f5d0fe;
   }
   body[data-theme="emerald"] {
     --bg: #ecfdf5; --card: #ffffff; --navy: #064e3b; --navy-light: #047857;
@@ -52,6 +58,38 @@
     --gold: #f59e0b; --text: #fafaf9; --muted: #a8a29e; --border: #44403c;
     --green-bg: rgba(5,150,105,0.2); --red-bg: rgba(220,38,38,0.2); --blue-bg: rgba(37,99,235,0.2);
   }
+  body[data-theme="sandstone-bahi"] {
+    --bg: #fefce8; --card: #fffef5; --navy: #422006; --navy-light: #713f12;
+    --gold: #ca8a04; --text: #2a1404; --muted: #854d0e; --border: #fef08a;
+  }
+  body[data-theme="cyber-cyan"] {
+    --bg: #04131c; --card: #091e2b; --navy: #031520; --navy-light: #0e2e42;
+    --gold: #06b6d4; --text: #ecfeff; --muted: #67e8f9; --border: #164e63;
+    --green-bg: rgba(6,182,212,0.16); --red-bg: rgba(244,63,94,0.18); --blue-bg: rgba(59,130,246,0.18);
+  }
+  body[data-theme="crimson-raj"] {
+    --bg: #fff1f2; --card: #ffffff; --navy: #881337; --navy-light: #9f1239;
+    --gold: #e11d48; --text: #4c0519; --muted: #9f1239; --border: #fecdd3;
+  }
+  body[data-theme="mint-jade"] {
+    --bg: #f0fdfa; --card: #ffffff; --navy: #134e4a; --navy-light: #115e59;
+    --gold: #0d9488; --text: #042f2e; --muted: #0f766e; --border: #99f6e4;
+  }
+
+  /* VIEW DENSITY MODES */
+  body[data-view="compact"] {
+    --radius: 10px;
+    --pad: 9px;
+  }
+  body[data-view="compact"] .card,
+  body[data-view="compact"] .entry-item { padding: 9px; margin-bottom: 7px; }
+  body[data-view="compact"] .galla-amt { font-size: 26px; }
+  body[data-view="ledger"] {
+    --radius: 6px;
+    --pad: 12px;
+  }
+  body[data-view="ledger"] .card,
+  body[data-view="ledger"] .entry-item { border-width: 1.5px; box-shadow: none; }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -85,7 +123,7 @@
 
   .kuber-banner {
     background: linear-gradient(135deg, #451a03 0%, #78350f 55%, #92400e 100%);
-    border: 1.5px solid #f59e0b; border-radius: 16px; padding: 10px 12px; margin-bottom: 12px;
+    border: 1.5px solid #f59e0b; border-radius: var(--radius); padding: 10px 12px; margin-bottom: 12px;
     display: flex; align-items: center; gap: 12px; color: #fef3c7; box-shadow: 0 4px 12px rgba(180,83,9,0.22);
   }
   .kuber-art {
@@ -98,7 +136,7 @@
 
   .filter-bar {
     display: flex; gap: 6px; background: var(--card); padding: 5px;
-    border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px;
+    border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 12px;
   }
   .filter-btn {
     flex: 1; border: none; background: transparent; padding: 7px 4px;
@@ -106,12 +144,12 @@
   }
   .filter-btn.active { background: var(--navy); color: #fbbf24; }
   .card {
-    background: var(--card); border-radius: 16px; padding: 14px;
+    background: var(--card); border-radius: var(--radius); padding: var(--pad);
     border: 1px solid var(--border); margin-bottom: 12px;
   }
   .galla-card {
     background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-    color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px;
+    color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
     border: 1px solid rgba(251,191,36,0.3); cursor: pointer;
   }
   .galla-top { display: flex; justify-content: space-between; align-items: center; }
@@ -120,7 +158,7 @@
   .galla-amt { font-size: 32px; font-weight: 900; margin: 8px 0 10px; }
   .galla-foot { display: flex; justify-content: space-between; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; }
   .rate-card {
-    background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; color: #78350f;
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; color: #78350f;
   }
   .rate-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .rate-val { font-size: 22px; font-weight: 900; color: #b45309; }
@@ -132,14 +170,14 @@
   .btn-red { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
   .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .kpi-box { background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px; cursor: pointer; }
+  .kpi-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; cursor: pointer; }
   .kpi-box.green { background: var(--green-bg); border-color: #6ee7b7; }
   .kpi-box.amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
   .kpi-box.red { background: var(--red-bg); border-color: #fca5a5; }
   .kpi-title { font-size: 12px; font-weight: 700; color: var(--muted); }
   .kpi-num { font-size: 21px; font-weight: 900; margin: 5px 0 3px; color: var(--text); }
   .kpi-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
-  .cash-trace-box { background: var(--green-bg); border: 1.5px solid #34d399; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+  .cash-trace-box { background: var(--green-bg); border: 1.5px solid #34d399; border-radius: var(--radius); padding: 12px; margin-bottom: 12px; }
   .cash-trace-title { font-size: 13px; font-weight: 800; color: #059669; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
   .trace-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .form-group { margin-bottom: 10px; }
@@ -150,7 +188,7 @@
   }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-  .entry-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 9px; }
+  .entry-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad); margin-bottom: 9px; }
   .entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .breakdown-strip {
     margin-top: 8px; padding: 7px 10px; border-radius: 10px;
@@ -215,7 +253,7 @@
   }
 </style>
 </head>
-<body data-theme="classic">
+<body data-theme="classic" data-view="standard">
 <div class="mantra" id="dispMantra">ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः</div>
 <div class="topbar">
   <div class="brand">
@@ -423,18 +461,31 @@
     <div id="hisabList"></div>
   </div>
 
-  <!-- TAB 5: ⚙️ सेटिंग्स -->
+  <!-- TAB 5: ⚙️ सेटिंग्स (11 THEMES + VIEW STYLE + WIDGET VISIBILITY) -->
   <div id="tab-5" class="tab-panel">
     <div class="card">
-      <div style="font-weight:900; font-size:15px;">🎨 ऐप थीम चुनें (तुरंत लुक बदलें)</div>
+      <div style="font-weight:900; font-size:15px;">🎨 11 ऐप थीम चुनें (तुरंत लुक व व्यू बदलें)</div>
       <div class="theme-grid">
-        <div class="theme-chip active" id="th-classic" data-theme-id="classic"><div class="theme-swatch" style="background:#0f172a;"></div>Navy Gold</div>
-        <div class="theme-chip" id="th-dark" data-theme-id="dark"><div class="theme-swatch" style="background:#030712;"></div>Dark Mode</div>
-        <div class="theme-chip" id="th-royal" data-theme-id="royal"><div class="theme-swatch" style="background:#4a044e;"></div>Royal</div>
-        <div class="theme-chip" id="th-emerald" data-theme-id="emerald"><div class="theme-swatch" style="background:#064e3b;"></div>Emerald</div>
-        <div class="theme-chip" id="th-saffron" data-theme-id="saffron"><div class="theme-swatch" style="background:#7c2d12;"></div>भगवा</div>
-        <div class="theme-chip" id="th-ocean-sapphire" data-theme-id="ocean-sapphire"><div class="theme-swatch" style="background:#0c4a6e;"></div>Sapphire</div>
-        <div class="theme-chip" id="th-midnight-gold" data-theme-id="midnight-gold"><div class="theme-swatch" style="background:#f59e0b;"></div>Black Gold</div>
+        <div class="theme-chip active" id="th-classic" data-theme-id="classic"><div class="theme-swatch" style="background:#0f172a;"></div>1. Navy Gold</div>
+        <div class="theme-chip" id="th-dark" data-theme-id="dark"><div class="theme-swatch" style="background:#030712;"></div>2. Dark Mode</div>
+        <div class="theme-chip" id="th-royal" data-theme-id="royal"><div class="theme-swatch" style="background:#4a044e;"></div>3. Royal</div>
+        <div class="theme-chip" id="th-emerald" data-theme-id="emerald"><div class="theme-swatch" style="background:#064e3b;"></div>4. Emerald</div>
+        <div class="theme-chip" id="th-saffron" data-theme-id="saffron"><div class="theme-swatch" style="background:#7c2d12;"></div>5. भगवा</div>
+        <div class="theme-chip" id="th-ocean-sapphire" data-theme-id="ocean-sapphire"><div class="theme-swatch" style="background:#0c4a6e;"></div>6. Sapphire</div>
+        <div class="theme-chip" id="th-midnight-gold" data-theme-id="midnight-gold"><div class="theme-swatch" style="background:#f59e0b;"></div>7. Black Gold</div>
+        <div class="theme-chip" id="th-sandstone-bahi" data-theme-id="sandstone-bahi"><div class="theme-swatch" style="background:#ca8a04;"></div>8. बही-खाता</div>
+        <div class="theme-chip" id="th-cyber-cyan" data-theme-id="cyber-cyan"><div class="theme-swatch" style="background:#06b6d4;"></div>9. Cyber Cyan</div>
+        <div class="theme-chip" id="th-crimson-raj" data-theme-id="crimson-raj"><div class="theme-swatch" style="background:#881337;"></div>10. Crimson</div>
+        <div class="theme-chip" id="th-mint-jade" data-theme-id="mint-jade"><div class="theme-swatch" style="background:#0d9488;"></div>11. Mint Jade</div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>📐 व्यू स्टाइल (View Layout)</label>
+        <div class="row-3">
+          <button type="button" class="btn-outline view-mode-btn" data-view-mode="standard">सामान्य व्यू</button>
+          <button type="button" class="btn-outline view-mode-btn" data-view-mode="compact">कॉम्पैक्ट व्यू</button>
+          <button type="button" class="btn-outline view-mode-btn" data-view-mode="ledger">खाता व्यू</button>
+        </div>
       </div>
     </div>
 
@@ -643,7 +694,7 @@
   </svg>`;
 
   let state = {
-    rate: 159, markup: 30, pin: '1234', theme: 'classic', silverStock: 0, silverPurchases: [],
+    rate: 159, markup: 30, pin: '1234', theme: 'classic', viewMode: 'standard', silverStock: 0, silverPurchases: [],
     shopTitle: 'MB Laser Creations',
     shopSub: 'सोनी मणिलाल भुदरजी भाई • रायपुर',
     mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः',
@@ -665,6 +716,7 @@
       if (!Array.isArray(state.customTabNotes)) state.customTabNotes = [];
       if (!Array.isArray(state.silverPurchases)) state.silverPurchases = [];
       if (state.markup === undefined || state.markup === null) state.markup = 30;
+      if (!state.viewMode) state.viewMode = 'standard';
     } catch (e) {}
   }
 
@@ -735,6 +787,18 @@
     const el = document.getElementById('th-' + th);
     if (el) el.classList.add('active');
     saveState();
+  }
+
+  function setViewMode(vm) {
+    state.viewMode = vm;
+    document.body.setAttribute('data-view', vm);
+    document.querySelectorAll('.view-mode-btn').forEach(b => {
+      const isAct = b.getAttribute('data-view-mode') === vm;
+      b.style.background = isAct ? 'var(--navy)' : 'var(--card)';
+      b.style.color = isAct ? '#fbbf24' : 'var(--text)';
+    });
+    saveState();
+    toast('📐 व्यू बदल गया: ' + vm);
   }
 
   let currentTab = 0, currentFilter = 'today';
@@ -869,6 +933,7 @@
 
   function renderAll() {
     setTheme(state.theme || 'classic');
+    setViewMode(state.viewMode || 'standard');
     renderKuberArt();
     syncCustomWorkDropdown();
     renderCustomerSuggestChips();
@@ -1653,7 +1718,6 @@
 
   function changeAdminPin() { const np = document.getElementById('newAdminPin').value.trim(); if (np.length < 4) return toast('⚠️ 4 अंक का PIN लिखें'); state.pin = np; saveState(); toast('✅ PIN सेव'); }
 
-  // EXPLICIT EVENT LISTENERS FOR ALL BUTTONS & INPUTS
   function bindAllEvents() {
     document.getElementById('btnTopBackup')?.addEventListener('click', openBackupModal);
     document.getElementById('btnTopAdmin')?.addEventListener('click', openAdminModal);
@@ -1683,7 +1747,6 @@
       });
     });
 
-    // Entry form inputs & save
     document.getElementById('eName')?.addEventListener('input', renderCustomerSuggestChips);
     document.getElementById('eName')?.addEventListener('focus', renderCustomerSuggestChips);
     document.getElementById('eItem')?.addEventListener('change', autoFillRate);
@@ -1695,7 +1758,6 @@
     document.getElementById('eSubmitBtn')?.addEventListener('click', saveEntry);
     document.getElementById('cancelFormEditBtn')?.addEventListener('click', resetEntryForm);
 
-    // Expense & Hisab controls
     document.getElementById('btnSaveExpense')?.addEventListener('click', saveExpense);
     document.getElementById('searchHisab')?.addEventListener('input', renderHisab);
     document.getElementById('hisabSortMode')?.addEventListener('change', renderHisab);
@@ -1704,9 +1766,11 @@
     document.getElementById('a4FromDate')?.addEventListener('change', buildA4Report);
     document.getElementById('a4ToDate')?.addEventListener('change', buildA4Report);
 
-    // Themes & Settings toggles
     document.querySelectorAll('.theme-chip[data-theme-id]').forEach(chip => {
       chip.addEventListener('click', () => setTheme(chip.getAttribute('data-theme-id')));
+    });
+    document.querySelectorAll('.view-mode-btn[data-view-mode]').forEach(btn => {
+      btn.addEventListener('click', () => setViewMode(btn.getAttribute('data-view-mode')));
     });
     document.querySelectorAll('input[type="checkbox"][data-vis-key]').forEach(chk => {
       chk.addEventListener('change', () => toggleWidget(chk.getAttribute('data-vis-key'), chk.checked));
@@ -1715,20 +1779,17 @@
     document.getElementById('btnSettingsAdmin')?.addEventListener('click', openAdminModal);
     document.getElementById('btnSettingsBackup')?.addEventListener('click', openBackupModal);
 
-    // Backup & Restore buttons
     document.getElementById('btnSaveBackupFolder')?.addEventListener('click', saveBackupInMBLaserFolder);
     document.getElementById('btnBackupWhatsApp')?.addEventListener('click', sendBackupWhatsApp);
     document.getElementById('btnPickRestoreFile')?.addEventListener('click', () => document.getElementById('restoreFileInput')?.click());
     document.getElementById('restoreFileInput')?.addEventListener('change', restoreFromFile);
 
-    // Voice Batch buttons
     document.getElementById('micBatchBtn')?.addEventListener('click', toggleBatchVoiceListen);
     document.getElementById('btnParseBatch')?.addEventListener('click', parseBatchVoiceText);
     document.getElementById('voiceBatchDate')?.addEventListener('change', parseBatchVoiceText);
     document.getElementById('voiceBatchRaw')?.addEventListener('input', parseBatchVoiceText);
     document.getElementById('btnSaveBatchVoice')?.addEventListener('click', saveAllParsedVoiceEntries);
 
-    // Admin Studio buttons
     document.getElementById('adminPinForm')?.addEventListener('submit', (e) => { e.preventDefault(); unlockAdmin(); });
     document.getElementById('btnSaveAdminShop')?.addEventListener('click', saveAdminShopEdit);
     document.getElementById('btnAddCustomWork')?.addEventListener('click', addCustomWorkItem);
@@ -1740,7 +1801,6 @@
     document.getElementById('btnSaveNewPin')?.addEventListener('click', changeAdminPin);
     document.getElementById('btnSubmitJama')?.addEventListener('click', submitJama);
 
-    // Modal close buttons & backdrop click
     document.querySelectorAll('button[data-close-modal]').forEach(btn => {
       btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
     });
@@ -1750,7 +1810,6 @@
       });
     });
 
-    // Delegated actions for dynamic entry cards, chips, expenses & notes
     document.addEventListener('click', function (ev) {
       const chip = ev.target.closest('.cust-chip-btn[data-cust]');
       if (chip) {
