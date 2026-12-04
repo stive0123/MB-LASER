@@ -25,7 +25,7 @@
     --border: #e2e8f0;
   }
 
-  /* DISTINCT VISUAL THEMES FOR COMPLETE LOOK & FEEL CHANGE */
+  /* 7 DISTINCT VISUAL THEMES FOR COMPLETE LOOK & FEEL CHANGE */
   body[data-theme="dark"] {
     --bg: #090d16; --card: #111827; --navy: #020617; --navy-light: #1e293b;
     --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
@@ -152,6 +152,11 @@
   .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   .entry-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 9px; }
   .entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .breakdown-strip {
+    margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+    background: rgba(245,158,11,0.09); border: 1px dashed rgba(217,119,6,0.35);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 11.5px; font-weight: 700;
+  }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
   .badge-paid { background: #dcfce7; color: #166534; }
   .badge-udhar { background: #fee2e2; color: #991b1b; }
@@ -191,6 +196,27 @@
   .modal-backdrop.open { display: flex; }
   .modal-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 16px; }
   .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fbbf24; padding: 9px 16px; border-radius: 20px; font-size: 12.5px; font-weight: 700; z-index: 120; display: none; }
+
+  /* A4 REPORT PRINT STYLES */
+  #a4ReportModal .modal-sheet { max-width: 820px; }
+  .a4-preview-box {
+    background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 12px;
+    padding: 14px; margin-top: 10px; overflow-x: auto;
+  }
+  .a4-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .a4-table th, .a4-table td { border: 1px solid #334155; padding: 6px 7px; text-align: left; white-space: nowrap; }
+  .a4-table th { background: #fef3c7; color: #0f172a; font-weight: 800; }
+  .a4-table tfoot td { background: #f1f5f9; font-weight: 900; }
+
+  #printArea { display: none; }
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    body { background: #ffffff !important; color: #000000 !important; padding-bottom: 0 !important; }
+    .mantra, .topbar, .container, .bottom-nav, .modal-backdrop, .toast { display: none !important; }
+    #printArea { display: block !important; width: 100%; color: #000; }
+    .a4-table { font-size: 10.5px; }
+    .a4-table th, .a4-table td { padding: 4px 5px; white-space: normal; }
+  }
 </style>
 </head>
 <body data-theme="classic">
@@ -264,27 +290,39 @@
         <div>
           <div style="font-size:12px; font-weight:800;">● रायपुर सराफा चांदी भाव (Raipur Sarafa)</div>
           <div class="rate-val">₹<span id="dispRate">159</span>/g <span style="font-size:12px; font-weight:600;">(₹<span id="dispKgRate">1,59,000</span>/kg)</span></div>
-          <div style="font-size:11px;">+ ₹<span id="dispMarkup">30</span>/g मेकिंग/मार्कअप अलग जुड़ेगा</div>
+          <div style="font-size:11px;">+ ₹<span id="dispMarkup">30</span>/g चांदी भाव में जुड़कर लगेगा</div>
         </div>
         <button type="button" class="btn-dark" onclick="promptSilverRate()">✏️ भाव बदलें</button>
       </div>
     </div>
 
     <div id="w-quickActions" class="quick-row">
-      <button type="button" class="btn-gold" onclick="startVoiceEntry()">🎤 बोलकर एंट्री</button>
-      <button type="button" class="btn-outline" style="font-weight:800;" onclick="printHisab()">🖨️ रिपोर्ट / PDF</button>
+      <button type="button" class="btn-gold" onclick="openVoiceBatchModal()">🎤 बोलकर एंट्री (Batch)</button>
+      <button type="button" class="btn-outline" style="font-weight:800;" onclick="openA4ReportModal()">📄 A4 रिपोर्ट / PDF</button>
     </div>
 
     <div id="w-kpiCards" class="kpi-grid">
-      <div class="kpi-box" onclick="switchTab(4)"><div class="kpi-title">कुल कमाई (काम)</div><div class="kpi-num" id="kpiWorkTotal">₹0</div><div class="kpi-sub" id="kpiWorkCount">0 बिल</div></div>
+      <div class="kpi-box" onclick="switchTab(4)"><div class="kpi-title">कुल कमाई (चांदी + मजदूरी)</div><div class="kpi-num" id="kpiWorkTotal">₹0</div><div class="kpi-sub" id="kpiWorkCount">0 बिल</div></div>
       <div class="kpi-box green" onclick="toggleCashBreakdown()"><div class="kpi-title" style="color:#065f46;">पैसा आ गया 👆</div><div class="kpi-num" style="color:#059669;" id="kpiCashIn">₹0</div><div class="kpi-sub">नकद + उधार जमा</div></div>
       <div class="kpi-box amber" onclick="switchTab(4)"><div class="kpi-title" style="color:#92400e;">📦 पैकेट पड़ा है</div><div class="kpi-num" style="color:#d97706;" id="kpiPacketAmt">₹0</div><div class="kpi-sub" id="kpiPacketCount">0 पैकेट →</div></div>
       <div class="kpi-box red" onclick="switchTab(2)"><div class="kpi-title" style="color:#991b1b;">⏳ उधार बकाया</div><div class="kpi-num" style="color:#dc2626;" id="kpiUdharAmt">₹0</div><div class="kpi-sub" id="kpiUdharCount">0 ग्राहक →</div></div>
     </div>
 
     <div id="w-silverAvgCard" class="card">
-      <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">🥈 चांदी व मजदूरी सारांश</div>
-      <div class="row-2" style="font-size:12.5px;"><div>कुल चांदी वजन: <b id="sumSilverWt">0.00 g</b></div><div>कुल मजदूरी: <b id="sumLabor">₹0</b></div></div>
+      <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">🥈 चांदी (असली भाव + ₹30/g) व मजदूरी हिसाब</div>
+      <div class="row-2" style="font-size:12px; margin-bottom:6px;">
+        <div style="background:rgba(217,119,6,0.09); padding:8px; border-radius:10px;">
+          <div style="color:var(--muted);">चांदी वजन व कुल चांदी कीमत</div>
+          <b id="sumSilverWt" style="font-size:13px;">0.00 g</b> • <b id="sumSilverAmt" style="color:#b45309; font-size:13.5px;">₹0</b>
+          <div style="font-size:11px; margin-top:2px;">असली भाव: <b id="sumActualSilverAmt">₹0</b> | +₹30/g: <b id="sumExtraSilverAmt" style="color:var(--green);">₹0</b></div>
+        </div>
+        <div style="background:rgba(37,99,235,0.09); padding:8px; border-radius:10px;">
+          <div style="color:var(--muted);">मजदूरी व स्टॉक बचा</div>
+          <div style="margin-top:2px;">मजदूरी: <b id="sumLabor" style="color:var(--blue); font-size:13px;">₹0</b></div>
+          <div style="margin-top:2px;">बचा स्टॉक: <b id="sumStockLeft" style="color:var(--gold); font-size:13px;">0.00 g</b></div>
+        </div>
+      </div>
+      <div style="font-size:12px; text-align:right; font-weight:800;">कुल काम (चांदी + मजदूरी): <span id="sumGrandWork" style="color:var(--green);">₹0</span></div>
     </div>
 
     <div id="w-recentEntries">
@@ -293,7 +331,7 @@
     </div>
   </div>
 
-  <!-- TAB 1: नई एंट्री (WITH LIVE SUGGESTIONS & FULL EDIT MODE) -->
+  <!-- TAB 1: नई एंट्री (ALWAYS ADDS +₹30 TO SILVER RATE) -->
   <div id="tab-1" class="tab-panel">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -329,18 +367,23 @@
           <label>धातु</label>
           <select id="eMetal" onchange="calcEntryTotal()">
             <option value="silver_own">हमारी चांदी (भाव + मार्कअप)</option>
-            <option value="silver_cust">ग्राहक की चांदी (मजदूरी)</option>
-            <option value="gold_cust">ग्राहक का सोना (मजदूरी)</option>
+            <option value="silver_cust">ग्राहक की चांदी (सिर्फ मजदूरी)</option>
+            <option value="gold_cust">ग्राहक का सोना (सिर्फ मजदूरी)</option>
           </select>
         </div>
       </div>
       <div class="row-3">
-        <div class="form-group"><label>वजन (g)</label><input type="number" step="0.01" id="eWeight" placeholder="0.00" oninput="calcEntryTotal()"></div>
-        <div class="form-group"><label>चांदी रेट</label><input type="number" id="eRate" oninput="calcEntryTotal()"></div>
-        <div class="form-group"><label>मजदूरी (₹)</label><input type="number" id="eLabor" value="300" oninput="calcEntryTotal()"></div>
+        <div class="form-group"><label>चांदी वजन (g)</label><input type="number" step="0.01" id="eWeight" placeholder="0.00" oninput="calcEntryTotal()"></div>
+        <div class="form-group"><label>आज का भाव (₹/g)</label><input type="number" id="eRate" oninput="calcEntryTotal()"></div>
+        <div class="form-group"><label>एक्स्ट्रा (+₹/g)</label><input type="number" id="eExtra" value="30" oninput="calcEntryTotal()"></div>
+      </div>
+      <div class="row-3" style="background:rgba(245,158,11,0.09); padding:8px; border-radius:12px; margin-bottom:10px; font-size:12px;">
+        <div>भाव + एक्स्ट्रा: <b id="dispFinalSilverRate">₹189/g</b></div>
+        <div>चांदी की कीमत: <b id="dispSilverCost" style="color:#b45309;">₹0</b></div>
+        <div class="form-group" style="margin:0;"><label style="margin-bottom:2px;">मजदूरी (₹)</label><input type="number" id="eLabor" value="300" style="padding:6px 8px;" oninput="calcEntryTotal()"></div>
       </div>
       <div class="row-2">
-        <div class="form-group"><label>कुल बिल (₹)</label><input type="number" id="eTotal" style="font-weight:900;"></div>
+        <div class="form-group"><label>कुल बिल = चांदी + मजदूरी (₹)</label><input type="number" id="eTotal" style="font-weight:900;"></div>
         <div class="form-group"><label>जमा / एडवांस (₹)</label><input type="number" id="ePaid" placeholder="0"></div>
       </div>
       <div class="row-2">
@@ -374,11 +417,12 @@
     <div id="expenseList"></div>
   </div>
 
-  <!-- TAB 4: हिसाब -->
+  <!-- TAB 4: हिसाब (WITH A4 REPORT BUTTON + SILVER & MAJURI TOTALS) -->
   <div id="tab-4" class="tab-panel">
     <div class="card" style="padding:10px 12px;">
       <div class="row-2" style="margin-bottom:8px;"><input type="text" id="searchHisab" placeholder="🔍 नाम या काम खोजें..." oninput="renderHisab()"><select id="hisabSortMode" onchange="renderHisab()"><option value="date_desc">📅 नई से पुरानी तारीख</option><option value="date_asc">📅 पुरानी से नई तारीख</option><option value="date_group">🗂️ तारीख अनुसार ग्रुप</option></select></div>
-      <div class="row-2"><input type="date" id="hisabFromDate" onchange="renderHisab()"><input type="date" id="hisabToDate" onchange="renderHisab()"></div>
+      <div class="row-2" style="margin-bottom:8px;"><input type="date" id="hisabFromDate" onchange="renderHisab()"><input type="date" id="hisabToDate" onchange="renderHisab()"></div>
+      <button type="button" class="btn-gold" style="width:100%; padding:9px;" onclick="openA4ReportModal()">📄 A4 रिपोर्ट देखें व प्रिंट / PDF करें</button>
     </div>
     <div id="hisabList"></div>
   </div>
@@ -403,9 +447,9 @@
       <div class="toggle-row"><span>🙏 श्री धन कुबेर जी दर्शन पिन करें</span><label class="switch"><input type="checkbox" id="vis-kuberBanner" onchange="toggleWidget('kuberBanner')"><span class="slider"></span></label></div>
       <div class="toggle-row"><span>💰 गल्ले में नकद बॉक्स</span><label class="switch"><input type="checkbox" id="vis-gallaHero" onchange="toggleWidget('gallaHero')"><span class="slider"></span></label></div>
       <div class="toggle-row"><span>🥈 चांदी भाव पट्टी</span><label class="switch"><input type="checkbox" id="vis-silverRateBar" onchange="toggleWidget('silverRateBar')"><span class="slider"></span></label></div>
-      <div class="toggle-row"><span>🎤 बोलकर एंट्री व PDF बटन</span><label class="switch"><input type="checkbox" id="vis-quickActions" onchange="toggleWidget('quickActions')"><span class="slider"></span></label></div>
+      <div class="toggle-row"><span>🎤 बोलकर एंट्री व A4 रिपोर्ट बटन</span><label class="switch"><input type="checkbox" id="vis-quickActions" onchange="toggleWidget('quickActions')"><span class="slider"></span></label></div>
       <div class="toggle-row"><span>📊 4 मुख्य कार्ड</span><label class="switch"><input type="checkbox" id="vis-kpiCards" onchange="toggleWidget('kpiCards')"><span class="slider"></span></label></div>
-      <div class="toggle-row"><span>⚖️ चांदी व मजदूरी सारांश</span><label class="switch"><input type="checkbox" id="vis-silverAvgCard" onchange="toggleWidget('silverAvgCard')"><span class="slider"></span></label></div>
+      <div class="toggle-row"><span>⚖️ चांदी व मजदूरी अलग-अलग सारांश</span><label class="switch"><input type="checkbox" id="vis-silverAvgCard" onchange="toggleWidget('silverAvgCard')"><span class="slider"></span></label></div>
       <div class="toggle-row"><span>📋 हाल की एंट्री</span><label class="switch"><input type="checkbox" id="vis-recentEntries" onchange="toggleWidget('recentEntries')"><span class="slider"></span></label></div>
     </div>
 
@@ -423,6 +467,49 @@
   <button type="button" class="nav-item" onclick="switchTab(4)"><span class="nav-icon">📒</span><span>हिसाब</span></button>
   <button type="button" class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
 </nav>
+
+<!-- ADVANCED BATCH VOICE ENTRY MODAL (4 TO 12 CUSTOMERS / WEIGHTS AT ONCE) -->
+<div id="voiceBatchModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('voiceBatchModal')">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong>🎤 एडवांस बैच वॉइस एंट्री (4–12 ग्राहक एक साथ)</strong>
+      <button type="button" class="btn-outline" onclick="closeModal('voiceBatchModal')">✕</button>
+    </div>
+    <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+      एक साथ कई ग्राहकों का नाम और वजन बोलें या लिखें (जैसे: <i>राहुल 4.5 ग्राम, सुरेश 3 ग्राम मजदूरी 400, रमेश 6.2 ग्राम, महेश 2.5 ग्राम</i>) — चांदी भाव में +₹<span id="voiceExtraLabel">30</span> अपने आप जुड़ जाएगा।
+    </div>
+    <div class="row-2" style="margin-bottom:8px;">
+      <button type="button" id="micBatchBtn" class="btn-gold" onclick="toggleBatchVoiceListen()">🎙️ माइक से बोलें (Stop/Start)</button>
+      <button type="button" class="btn-outline" onclick="parseBatchVoiceText()">🔍 लिस्ट तैयार करें</button>
+    </div>
+    <div class="form-group">
+      <label>तारीख (सभी एंट्री के लिए)</label>
+      <input type="date" id="voiceBatchDate" onchange="parseBatchVoiceText()">
+    </div>
+    <div class="form-group">
+      <label>बोला / लिखा हुआ टेक्स्ट (4 से 12+ ग्राहक):</label>
+      <textarea id="voiceBatchRaw" rows="3" placeholder="जैसे: राहुल 5 ग्राम, अमित 3.2 ग्राम मजदूरी 500, दीपक 4 ग्राम..." oninput="parseBatchVoiceText()"></textarea>
+    </div>
+    <div id="voiceBatchPreviewList" style="margin-bottom:10px; max-height:220px; overflow-y:auto;"></div>
+    <button type="button" class="btn-green" style="width:100%; font-size:14px; padding:12px;" onclick="saveAllParsedVoiceEntries()">✅ सभी पहचानी गई एंट्री एक साथ सेव करें</button>
+  </div>
+</div>
+
+<!-- FULL A4 REPORT PREVIEW & PRINT MODAL -->
+<div id="a4ReportModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('a4ReportModal')">
+  <div class="modal-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong>📄 A4 साइज हिसाब रिपोर्ट (चांदी व मजदूरी अलग-अलग योग)</strong>
+      <button type="button" class="btn-outline" onclick="closeModal('a4ReportModal')">✕</button>
+    </div>
+    <div class="row-2" style="margin-bottom:8px;">
+      <input type="date" id="a4FromDate" onchange="buildA4Report()">
+      <input type="date" id="a4ToDate" onchange="buildA4Report()">
+    </div>
+    <button type="button" class="btn-gold" style="width:100%; padding:10px;" onclick="printA4Sheet()">🖨️ A4 पेज प्रिंट / PDF सेव करें</button>
+    <div id="a4LivePreview" class="a4-preview-box"></div>
+  </div>
+</div>
 
 <!-- BACKUP & DIRECT FILE RESTORE MODAL -->
 <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
@@ -457,7 +544,7 @@
         <div class="form-group"><label>ऊपरी शुभ मंत्र</label><input type="text" id="edMantra"></div>
         <div class="row-2">
           <div class="form-group"><label>चांदी भाव (₹/g)</label><input type="number" id="edRate"></div>
-          <div class="form-group"><label>चांदी मार्कअप (₹/g)</label><input type="number" id="edMarkup"></div>
+          <div class="form-group"><label>एक्स्ट्रा चार्ज (+₹/g)</label><input type="number" id="edMarkup"></div>
         </div>
         <button type="button" class="btn-gold" style="width:100%;" onclick="saveAdminShopEdit()">💾 सभी बदलाव सेव करें</button>
       </div>
@@ -498,9 +585,23 @@
         </div>
       </div>
 
-      <div class="card">
-        <div style="font-weight:800; margin-bottom:6px;">🥈 चांदी स्टॉक: <b id="adminSilverStock">0.00 g</b></div>
-        <div class="row-2"><input type="number" step="0.01" id="stockAddWt" placeholder="+/- ग्राम"><button type="button" class="btn-dark" onclick="updateSilverStock()">अपडेट करें</button></div>
+      <div class="card" style="background:rgba(245,158,11,0.1); border-color:#f59e0b;">
+        <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🥈 चांदी स्टॉक खरीद व घट-बढ़ रजिस्टर</div>
+        <div style="font-size:12px; margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span>बचा हुआ स्टॉक: <b id="adminSilverStock">0.00 g</b></span>
+          <span>औसत खरीद भाव: <b id="adminAvgBuyRate">₹0/g</b></span>
+          <span>+₹30/g कुल मार्जिन: <b id="adminTotalExtraMargin">₹0</b></span>
+        </div>
+        <div class="row-3" style="margin-bottom:6px;">
+          <input type="number" step="0.01" id="stockAddWt" placeholder="ग्राम (जैसे 100)">
+          <input type="number" step="0.01" id="stockBuyRate" placeholder="खरीद भाव ₹/g">
+          <input type="date" id="stockBuyDate">
+        </div>
+        <div class="row-2">
+          <input type="text" id="stockBuyNote" placeholder="नोट (जैसे: सराफा खरीद)">
+          <button type="button" class="btn-dark" onclick="updateSilverStock()">+ स्टॉक जोड़ें / घटाएं</button>
+        </div>
+        <div id="silverPurchaseLogList" style="margin-top:8px; font-size:11.5px; max-height:130px; overflow-y:auto;"></div>
       </div>
       <div class="card"><div style="font-weight:800; margin-bottom:6px;">📦 पेंडिंग पैकेट</div><div id="adminPacketList"></div></div>
       <div class="card"><div style="font-weight:800; margin-bottom:6px;">🔑 नया PIN</div><div class="row-2"><input type="password" id="newAdminPin" inputmode="numeric"><button type="button" class="btn-outline" onclick="changeAdminPin()">सेव</button></div></div>
@@ -519,6 +620,8 @@
     <button type="button" class="btn-green" style="width:100%; padding:12px;" onclick="submitJama()">✅ जमा करें</button>
   </div>
 </div>
+
+<div id="printArea"></div>
 
 <script>
   const STORAGE_KEY = 'mb_laser_hisab_v1';
@@ -544,7 +647,7 @@
   </svg>`;
 
   let state = {
-    rate: 159, markup: 30, pin: '1234', theme: 'classic', silverStock: 0,
+    rate: 159, markup: 30, pin: '1234', theme: 'classic', silverStock: 0, silverPurchases: [],
     shopTitle: 'MB Laser Creations',
     shopSub: 'सोनी मणिलाल भुदरजी भाई • रायपुर',
     mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः',
@@ -564,10 +667,28 @@
       }
       if (!Array.isArray(state.customWorkItems)) state.customWorkItems = [];
       if (!Array.isArray(state.customTabNotes)) state.customTabNotes = [];
+      if (state.markup === undefined || state.markup === null) state.markup = 30;
     } catch (e) {}
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); localStorage.setItem('mb_laser_data', JSON.stringify(state)); }
   function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(window._tt); window._tt = setTimeout(() => t.style.display = 'none', 2800); }
+
+  function getEntrySilverAmount(e) {
+    if (e.metal === 'silver_own') {
+      const wt = parseFloat(e.weight) || 0;
+      const baseR = parseFloat(e.rate) || state.rate || 0;
+      const extraR = e.extra !== undefined ? (parseFloat(e.extra) || 0) : (Number(state.markup) || 30);
+      return Math.round(wt * (baseR + extraR));
+    }
+    return 0;
+  }
+
+  function getEntryMajuriAmount(e) {
+    if (e.labor !== undefined && e.labor !== null && Number(e.labor) > 0) return Math.round(Number(e.labor));
+    const tot = Number(e.total) || 0;
+    const sil = getEntrySilverAmount(e);
+    return Math.max(0, Math.round(tot - sil));
+  }
 
   function renderKuberArt() {
     const box = document.getElementById('kuberArtContainer');
@@ -772,8 +893,30 @@
     document.getElementById('kpiPacketAmt').textContent = '₹' + pAmt.toLocaleString('en-IN'); document.getElementById('kpiPacketCount').textContent = pkts.length + ' पैकेट →';
     const uList = state.entries.filter(e => ((Number(e.total) || 0) - (Number(e.paid) || 0)) > 0), uAmt = uList.reduce((s, e) => s + ((Number(e.total) || 0) - (Number(e.paid) || 0)), 0);
     document.getElementById('kpiUdharAmt').textContent = '₹' + uAmt.toLocaleString('en-IN'); document.getElementById('kpiUdharCount').textContent = uList.length + ' ग्राहक →'; document.getElementById('udharTabTotal').textContent = '₹' + uAmt.toLocaleString('en-IN'); document.getElementById('udharDot').style.display = uList.length ? 'block' : 'none';
-    document.getElementById('sumSilverWt').textContent = pe.reduce((s, e) => s + (Number(e.weight) || 0), 0).toFixed(2) + ' g';
-    document.getElementById('sumLabor').textContent = '₹' + pe.reduce((s, e) => s + (Number(e.labor) || 0), 0).toLocaleString('en-IN');
+
+    const silverWt = pe.reduce((s, e) => s + (e.metal === 'silver_own' ? (Number(e.weight) || 0) : 0), 0);
+    const silverAmt = pe.reduce((s, e) => s + getEntrySilverAmount(e), 0);
+    const actualSilverAmt = pe.reduce((s, e) => {
+      if (e.metal !== 'silver_own') return s;
+      const wt = Number(e.weight) || 0;
+      const r = Number(e.rate) || state.rate || 0;
+      return s + Math.round(wt * r);
+    }, 0);
+    const extraSilverAmt = pe.reduce((s, e) => {
+      if (e.metal !== 'silver_own') return s;
+      const wt = Number(e.weight) || 0;
+      const ex = e.extra !== undefined ? (Number(e.extra) || 0) : (Number(state.markup) || 30);
+      return s + Math.round(wt * ex);
+    }, 0);
+    const laborTot = pe.reduce((s, e) => s + getEntryMajuriAmount(e), 0);
+    document.getElementById('sumSilverWt').textContent = silverWt.toFixed(2) + ' g';
+    document.getElementById('sumSilverAmt').textContent = '₹' + silverAmt.toLocaleString('en-IN');
+    document.getElementById('sumActualSilverAmt').textContent = '₹' + actualSilverAmt.toLocaleString('en-IN');
+    document.getElementById('sumExtraSilverAmt').textContent = '₹' + extraSilverAmt.toLocaleString('en-IN');
+    document.getElementById('sumLabor').textContent = '₹' + laborTot.toLocaleString('en-IN');
+    document.getElementById('sumStockLeft').textContent = (Number(state.silverStock) || 0).toFixed(2) + ' g';
+    document.getElementById('sumGrandWork').textContent = '₹' + tw.toLocaleString('en-IN');
+
     const rec = [...state.entries].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id)).slice(0, 5);
     document.getElementById('recentList').innerHTML = rec.length ? rec.map(renderEntryCard).join('') : '<div class="card" style="text-align:center;color:var(--muted);">कोई एंट्री नहीं है</div>';
     renderUdhar(); renderExpenses(); renderHisab();
@@ -781,11 +924,39 @@
 
   function renderEntryCard(e) {
     const custName = e.name || e.customerName || e.custName || e.title || 'नाम दर्ज नहीं';
+    const silAmt = getEntrySilverAmount(e);
+    const majAmt = getEntryMajuriAmount(e);
     const due = Math.max(0, (Number(e.total) || 0) - (Number(e.paid) || 0));
     const badge = due > 0 ? `<span class="badge badge-udhar">उधार ₹${due}</span>` : `<span class="badge badge-paid">जमा ₹${Number(e.paid || 0).toLocaleString('en-IN')}</span>`;
     const pkt = e.status === 'packet' ? `<span class="badge badge-packet">📦 पैकेट</span>` : '';
     const eidStr = String(e.id);
-    return `<div class="entry-item" data-entry-id="${eidStr}"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date || ''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item || ''} ${e.weight ? '• ' + e.weight + 'g' : ''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total || 0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due > 0 || e.status === 'packet' ? `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-action="jama" data-id="${eidStr}">💵 जमा</button>` : ''}<button type="button" class="btn-blue" data-action="edit" data-id="${eidStr}">✏️ एडिट</button>${e.phone ? `<button type="button" class="btn-outline" style="padding:4px 7px;font-size:11px;" data-action="wa" data-id="${eidStr}">💬</button>` : ''}<button type="button" class="btn-red" data-action="del" data-id="${eidStr}">🗑️</button></div></div></div></div>`;
+    const silLine = e.metal === 'silver_own'
+      ? `🥈 चांदी (${Number(e.weight || 0).toFixed(2)}g): <b style="color:#b45309;">₹${silAmt.toLocaleString('en-IN')}</b>`
+      : `🥈 चांदी: <b>ग्राहक की (₹0)</b>`;
+
+    return `<div class="entry-item" data-entry-id="${eidStr}">
+      <div class="entry-head">
+        <div>
+          <div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date || ''})</span></div>
+          <div style="font-size:12px;color:var(--muted);">${e.item || ''}</div>
+          <div style="margin-top:4px;">${badge} ${pkt}</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:900;font-size:15px;">कुल: ₹${Number(e.total || 0).toLocaleString('en-IN')}</div>
+          <div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">
+            ${due > 0 || e.status === 'packet' ? `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-action="jama" data-id="${eidStr}">💵 जमा</button>` : ''}
+            <button type="button" class="btn-blue" data-action="edit" data-id="${eidStr}">✏️ एडिट</button>
+            ${e.phone ? `<button type="button" class="btn-outline" style="padding:4px 7px;font-size:11px;" data-action="wa" data-id="${eidStr}">💬</button>` : ''}
+            <button type="button" class="btn-red" data-action="del" data-id="${eidStr}">🗑️</button>
+          </div>
+        </div>
+      </div>
+      <div class="breakdown-strip">
+        <span>${silLine}</span>
+        <span>🛠️ मजदूरी: <b style="color:var(--blue);">₹${majAmt.toLocaleString('en-IN')}</b></span>
+        <span>🧾 कुल: <b>₹${Number(e.total || 0).toLocaleString('en-IN')}</b></span>
+      </div>
+    </div>`;
   }
 
   function startEditEntryInTab(id) {
@@ -819,11 +990,13 @@
     document.getElementById('eMetal').value = e.metal || 'silver_own';
     document.getElementById('eWeight').value = e.weight ?? '';
     document.getElementById('eRate').value = e.rate ?? state.rate;
-    document.getElementById('eLabor').value = e.labor ?? 0;
+    document.getElementById('eExtra').value = e.extra ?? (state.markup ?? 30);
+    document.getElementById('eLabor').value = getEntryMajuriAmount(e);
     document.getElementById('eTotal').value = e.total ?? 0;
     document.getElementById('ePaid').value = e.paid ?? 0;
     document.getElementById('eStatus').value = e.status || 'delivered';
     document.getElementById('eNote').value = e.note || '';
+    calcEntryTotal();
     renderCustomerSuggestChips();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     toast('✏️ ' + (e.name || 'एंट्री') + ' एडिट के लिए खुल गई');
@@ -837,7 +1010,9 @@
     ['eName', 'ePhone', 'eWeight', 'ePaid', 'eTotal', 'eNote'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('eDate').value = todayStr();
     document.getElementById('eRate').value = state.rate;
+    document.getElementById('eExtra').value = state.markup ?? 30;
     document.getElementById('eLabor').value = 300;
+    calcEntryTotal();
     renderCustomerSuggestChips();
   }
 
@@ -858,13 +1033,35 @@
   function renderUdhar() { const l = state.entries.filter(e => ((Number(e.total) || 0) - (Number(e.paid) || 0)) > 0).sort((a, b) => (b.date || '').localeCompare(a.date || '')); document.getElementById('udharList').innerHTML = l.length ? l.map(renderEntryCard).join('') : '<div class="card" style="text-align:center;color:var(--muted);">कोई उधार नहीं है</div>'; }
   function renderExpenses() { const l = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '')); document.getElementById('expenseList').innerHTML = l.map(x => `<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${x.desc}</div><div style="font-size:11px;color:var(--muted);">📅 ${x.date || ''}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--red);">-₹${Number(x.amount || 0).toLocaleString('en-IN')}</strong><button type="button" class="btn-red" onclick="deleteExpense(${x.id})">🗑️</button></div></div>`).join(''); }
   function autoFillRate() { const v = document.getElementById('eItem').value; if (v.includes('300')) document.getElementById('eLabor').value = 300; else if (v.includes('500')) document.getElementById('eLabor').value = 500; else if (v.includes('600')) document.getElementById('eLabor').value = 600; calcEntryTotal(); }
-  function calcEntryTotal() { const m = document.getElementById('eMetal').value, w = parseFloat(document.getElementById('eWeight').value) || 0, r = parseFloat(document.getElementById('eRate').value) || state.rate, l = parseFloat(document.getElementById('eLabor').value) || 0, mk = Number(state.markup ?? 30); document.getElementById('eTotal').value = (m === 'silver_own' ? Math.round(w * (r + mk)) : 0) + l; }
+
+  function calcEntryTotal() {
+    const m = document.getElementById('eMetal').value;
+    const w = parseFloat(document.getElementById('eWeight').value) || 0;
+    const r = parseFloat(document.getElementById('eRate').value) || state.rate || 0;
+    const ex = parseFloat(document.getElementById('eExtra').value);
+    const extraCharge = isNaN(ex) ? (Number(state.markup) || 30) : ex;
+    const l = parseFloat(document.getElementById('eLabor').value) || 0;
+
+    const finalSilverRate = r + extraCharge;
+    const silverCost = m === 'silver_own' ? Math.round(w * finalSilverRate) : 0;
+
+    document.getElementById('dispFinalSilverRate').textContent = `₹${finalSilverRate}/g`;
+    document.getElementById('dispSilverCost').textContent = `₹${silverCost.toLocaleString('en-IN')}`;
+    document.getElementById('eTotal').value = silverCost + Math.round(l);
+  }
 
   function saveEntry() {
     const name = document.getElementById('eName').value.trim(); if (!name) return toast('⚠️ नाम लिखें');
     const dateVal = document.getElementById('eDate').value || todayStr();
-    const paid = Number(document.getElementById('ePaid').value) || 0, wt = parseFloat(document.getElementById('eWeight').value) || 0, metal = document.getElementById('eMetal').value;
-    const totalVal = Number(document.getElementById('eTotal').value) || 0;
+    const paid = Number(document.getElementById('ePaid').value) || 0;
+    const wt = parseFloat(document.getElementById('eWeight').value) || 0;
+    const metal = document.getElementById('eMetal').value;
+    const baseRateVal = Number(document.getElementById('eRate').value) || state.rate || 0;
+    const exInput = parseFloat(document.getElementById('eExtra').value);
+    const extraVal = isNaN(exInput) ? (Number(state.markup) || 30) : exInput;
+    const laborVal = Number(document.getElementById('eLabor').value) || 0;
+    const silverCost = metal === 'silver_own' ? Math.round(wt * (baseRateVal + extraVal)) : 0;
+    const totalVal = Number(document.getElementById('eTotal').value) || (silverCost + Math.round(laborVal));
     const editIdVal = document.getElementById('eEditId').value;
 
     if (editIdVal) {
@@ -877,8 +1074,10 @@
         target.item = document.getElementById('eItem').value;
         target.metal = metal;
         target.weight = wt;
-        target.rate = Number(document.getElementById('eRate').value) || state.rate;
-        target.labor = Number(document.getElementById('eLabor').value) || 0;
+        target.rate = baseRateVal;
+        target.extra = extraVal;
+        target.silverAmount = silverCost;
+        target.labor = laborVal;
         target.total = totalVal;
         if (state.payments.filter(p => String(p.entryId) === String(target.id)).length === 0) {
           target.initialPaid = paid;
@@ -905,8 +1104,10 @@
       item: document.getElementById('eItem').value,
       metal,
       weight: wt,
-      rate: Number(document.getElementById('eRate').value) || state.rate,
-      labor: Number(document.getElementById('eLabor').value) || 0,
+      rate: baseRateVal,
+      extra: extraVal,
+      silverAmount: silverCost,
+      labor: laborVal,
       total: totalVal,
       initialPaid: paid,
       paid,
@@ -915,6 +1116,264 @@
     });
     if (metal === 'silver_own' && wt > 0) state.silverStock = Math.max(0, +(state.silverStock - wt).toFixed(2));
     saveState(); resetEntryForm(); toast('✅ बिल सेव हो गया'); switchTab(0);
+  }
+
+  // ==================== ADVANCED MULTI-ENTRY VOICE PARSER (4-12 CUSTOMERS/WEIGHTS) ====================
+  let batchParsedItems = [];
+  let batchRecognizer = null;
+  let batchListening = false;
+
+  function openVoiceBatchModal() {
+    document.getElementById('voiceBatchDate').value = todayStr();
+    document.getElementById('voiceExtraLabel').textContent = state.markup ?? 30;
+    document.getElementById('voiceBatchRaw').value = '';
+    batchParsedItems = [];
+    document.getElementById('voiceBatchPreviewList').innerHTML = '<div style="font-size:12px;color:var(--muted);">ऊपर बोलें या लिखें (जैसे: राहुल 4 ग्राम, सुरेश 3.5 ग्राम मजदूरी 400, दिनेश 2.2 ग्राम)</div>';
+    document.getElementById('voiceBatchModal').classList.add('open');
+  }
+
+  function toggleBatchVoiceListen() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) return toast('⚠️ इस ब्राउज़र में वॉइस माइक सपोर्ट नहीं है — बॉक्स में लिखें');
+    if (batchListening && batchRecognizer) {
+      try { batchRecognizer.stop(); } catch (_) {}
+      batchListening = false;
+      document.getElementById('micBatchBtn').textContent = '🎙️ माइक से बोलें';
+      return;
+    }
+    batchRecognizer = new SR();
+    batchRecognizer.lang = 'hi-IN';
+    batchRecognizer.continuous = true;
+    batchRecognizer.interimResults = true;
+    batchListening = true;
+    document.getElementById('micBatchBtn').textContent = '⏹️ सुनना रोकें';
+    toast('🎙️ बोलना शुरू करें (4 से 12 ग्राहक व वजन बोल सकते हैं)...');
+
+    batchRecognizer.onresult = (event) => {
+      let fullTxt = '';
+      for (let i = 0; i < event.results.length; i++) {
+        fullTxt += event.results[i][0].transcript + ' ';
+      }
+      document.getElementById('voiceBatchRaw').value = fullTxt.trim();
+      parseBatchVoiceText();
+    };
+    batchRecognizer.onerror = () => {
+      batchListening = false;
+      document.getElementById('micBatchBtn').textContent = '🎙️ माइक से बोलें';
+    };
+    batchRecognizer.onend = () => {
+      batchListening = false;
+      document.getElementById('micBatchBtn').textContent = '🎙️ माइक से बोलें';
+    };
+    batchRecognizer.start();
+  }
+
+  function parseBatchVoiceText() {
+    const raw = (document.getElementById('voiceBatchRaw').value || '').trim();
+    const previewEl = document.getElementById('voiceBatchPreviewList');
+    if (!raw) {
+      batchParsedItems = [];
+      previewEl.innerHTML = '';
+      return;
+    }
+
+    // Split by newline, comma, semicolon, pipe, or Hindi "और" / "अगला"
+    const chunks = raw
+      .split(/[
+,;|]+|\s+(?:और|अगला|next)\s+/i)
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    const baseRate = Number(state.rate) || 159;
+    const extraRate = Number(state.markup ?? 30);
+    const effectiveRate = baseRate + extraRate;
+    const dateVal = document.getElementById('voiceBatchDate').value || todayStr();
+
+    const parsed = [];
+    chunks.forEach((seg, idx) => {
+      // Extract weight (e.g. "5 ग्राम", "3.25g", "4 gm")
+      const wtMatch = seg.match(/(\d+(?:\.\d+)?)\s*(?:ग्राम|gram|grams|gm|g)/i);
+      const majMatch = seg.match(/(?:मजदूरी|majuri|चार्ज|charge)\s*(\d+(?:\.\d+)?)/i);
+      const allNums = [...seg.matchAll(/(\d+(?:\.\d+)?)/g)].map(m => ({ val: parseFloat(m[1]), index: m.index }));
+
+      let wt = wtMatch ? parseFloat(wtMatch[1]) : 0;
+      let maj = majMatch ? parseFloat(majMatch[1]) : 0;
+
+      if (!wtMatch && allNums.length > 0) {
+        wt = allNums[0].val;
+      }
+      if (!majMatch && allNums.length > 1) {
+        maj = allNums[allNums.length - 1].val;
+      }
+
+      // Clean customer name by removing weight/majuri numbers and keywords
+      let nm = seg
+        .replace(/(?:मजदूरी|majuri|चार्ज|charge)\s*\d+(?:\.\d+)?/gi, '')
+        .replace(/\d+(?:\.\d+)?\s*(?:ग्राम|gram|grams|gm|g|रुपये|रु|rs|₹)?/gi, '')
+        .replace(/(का|की|के|वजन|रेट|भाव|बिल)/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!nm) nm = `ग्राहक #${idx + 1}`;
+      if (!maj && majMatch === null) maj = 300;
+
+      const silverAmt = wt > 0 ? Math.round(wt * effectiveRate) : 0;
+      const totalAmt = silverAmt + Math.round(maj);
+
+      parsed.push({
+        id: Date.now() + idx,
+        date: dateVal,
+        name: nm,
+        phone: '',
+        item: wt > 0 ? 'Silver + Laser Work' : 'Laser Work',
+        metal: wt > 0 ? 'silver_own' : 'silver_cust',
+        weight: wt,
+        rate: baseRate,
+        extra: extraRate,
+        silverAmount: silverAmt,
+        labor: Math.round(maj),
+        total: totalAmt,
+        initialPaid: 0,
+        paid: 0,
+        status: 'delivered',
+        note: 'Batch Voice Entry'
+      });
+    });
+
+    batchParsedItems = parsed;
+    previewEl.innerHTML = parsed.map((p, i) => `
+      <div class="trace-item" style="font-size:12px;">
+        <div>
+          <b>${i + 1}. ${p.name}</b> • चांदी: <b>${p.weight}g</b> (₹${p.silverAmount.toLocaleString('en-IN')}) • मजदूरी: <b>₹${p.labor}</b>
+        </div>
+        <div style="font-weight:900;color:var(--green);">कुल ₹${p.total.toLocaleString('en-IN')}</div>
+      </div>
+    `).join('');
+  }
+
+  function saveAllParsedVoiceEntries() {
+    if (!batchParsedItems.length) {
+      parseBatchVoiceText();
+    }
+    if (!batchParsedItems.length) return toast('⚠️ पहले नाम व वजन बोलें या लिखें');
+
+    batchParsedItems.forEach((item, idx) => {
+      state.entries.push({ ...item, id: Date.now() + idx });
+      if (item.metal === 'silver_own' && item.weight > 0) {
+        state.silverStock = Math.max(0, +(state.silverStock - item.weight).toFixed(2));
+      }
+    });
+
+    const count = batchParsedItems.length;
+    saveState();
+    closeModal('voiceBatchModal');
+    renderAll();
+    toast(`✅ ${count} ग्राहकों की एंट्री एक साथ सेव हो गई!`);
+  }
+
+  // ==================== FULL A4 REPORT (SEPARATE SILVER & MAJURI TOTALS) ====================
+  function openA4ReportModal() {
+    document.getElementById('a4FromDate').value = '';
+    document.getElementById('a4ToDate').value = '';
+    buildA4Report();
+    document.getElementById('a4ReportModal').classList.add('open');
+  }
+
+  function buildA4Report() {
+    const fD = document.getElementById('a4FromDate')?.value || '';
+    const tD = document.getElementById('a4ToDate')?.value || '';
+
+    const rowsList = state.entries
+      .filter(e => (!fD || (e.date || '') >= fD) && (!tD || (e.date || '') <= tD))
+      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id));
+
+    let totWt = 0, totSilver = 0, totLabor = 0, totBill = 0, totPaid = 0, totDue = 0;
+
+    const bodyRows = rowsList.map((e, idx) => {
+      const custName = e.name || e.customerName || e.custName || 'ग्राहक';
+      const wt = e.metal === 'silver_own' ? (Number(e.weight) || 0) : 0;
+      const baseR = Number(e.rate) || state.rate || 0;
+      const exR = e.extra !== undefined ? (Number(e.extra) || 0) : (Number(state.markup) || 30);
+      const effR = e.metal === 'silver_own' ? (baseR + exR) : 0;
+      const silAmt = getEntrySilverAmount(e);
+      const majAmt = getEntryMajuriAmount(e);
+      const billAmt = Number(e.total) || (silAmt + majAmt);
+      const paidAmt = Number(e.paid) || 0;
+      const dueAmt = Math.max(0, billAmt - paidAmt);
+
+      totWt += wt;
+      totSilver += silAmt;
+      totLabor += majAmt;
+      totBill += billAmt;
+      totPaid += paidAmt;
+      totDue += dueAmt;
+
+      return `<tr>
+        <td>${idx + 1}</td>
+        <td>${e.date || ''}</td>
+        <td><b>${custName}</b></td>
+        <td>${e.item || ''}</td>
+        <td>${wt > 0 ? wt.toFixed(2) + ' g' : '-'}</td>
+        <td>${effR > 0 ? '₹' + effR + '/g' : '-'}</td>
+        <td>₹${silAmt.toLocaleString('en-IN')}</td>
+        <td>₹${majAmt.toLocaleString('en-IN')}</td>
+        <td><b>₹${billAmt.toLocaleString('en-IN')}</b></td>
+        <td>₹${paidAmt.toLocaleString('en-IN')}</td>
+        <td>₹${dueAmt.toLocaleString('en-IN')}</td>
+      </tr>`;
+    }).join('');
+
+    const htmlTable = `
+      <div style="text-align:center; margin-bottom:8px;">
+        <div style="font-size:16px; font-weight:900;">${state.shopTitle || 'MB Laser Creations'}</div>
+        <div style="font-size:11px;">${state.shopSub || 'सोनी मणिलाल भुदरजी भाई • रायपुर'} • A4 हिसाब रिपोर्ट (${todayStr()})</div>
+      </div>
+      <table class="a4-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>तारीख</th>
+            <th>ग्राहक का नाम</th>
+            <th>काम</th>
+            <th>चांदी (g)</th>
+            <th>चांदी भाव</th>
+            <th>चांदी कीमत</th>
+            <th>मजदूरी</th>
+            <th>कुल राशि</th>
+            <th>जमा</th>
+            <th>बाकी</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${bodyRows || '<tr><td colspan="11" style="text-align:center;">कोई एंट्री नहीं मिली</td></tr>'}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4"><b>कुल योग (GRAND TOTAL)</b></td>
+            <td><b>${totWt.toFixed(2)} g</b></td>
+            <td>-</td>
+            <td><b>₹${totSilver.toLocaleString('en-IN')}</b></td>
+            <td><b>₹${totLabor.toLocaleString('en-IN')}</b></td>
+            <td><b>₹${totBill.toLocaleString('en-IN')}</b></td>
+            <td><b>₹${totPaid.toLocaleString('en-IN')}</b></td>
+            <td><b>₹${totDue.toLocaleString('en-IN')}</b></td>
+          </tr>
+        </tfoot>
+      </table>
+      <div style="margin-top:8px; font-size:12px; font-weight:800; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+        <span>🥈 कुल चांदी: ${totWt.toFixed(2)} g = ₹${totSilver.toLocaleString('en-IN')}</span>
+        <span>🛠️ कुल मजदूरी: ₹${totLabor.toLocaleString('en-IN')}</span>
+        <span>🧾 कुल हिसाब: ₹${totBill.toLocaleString('en-IN')}</span>
+      </div>
+    `;
+
+    document.getElementById('a4LivePreview').innerHTML = htmlTable;
+    document.getElementById('printArea').innerHTML = htmlTable;
+  }
+
+  function printA4Sheet() {
+    buildA4Report();
+    window.print();
   }
 
   function deleteEntry(id) {
@@ -953,7 +1412,7 @@
 
   function saveExpense() { const amt = Number(document.getElementById('expAmt').value) || 0, desc = document.getElementById('expDesc').value.trim(); if (!amt || !desc) return toast('⚠️ विवरण लिखें'); state.expenses.push({ id: Date.now(), date: document.getElementById('expDate').value || todayStr(), amount: amt, desc }); saveState(); document.getElementById('expAmt').value = ''; document.getElementById('expDesc').value = ''; renderAll(); }
   function deleteExpense(id) { state.expenses = state.expenses.filter(x => String(x.id) !== String(id)); saveState(); renderAll(); }
-  function promptSilverRate() { const r = prompt('चांदी भाव (₹/g):', state.rate); if (r && !isNaN(r)) { state.rate = Number(r); document.getElementById('eRate').value = state.rate; saveState(); renderAll(); } }
+  function promptSilverRate() { const r = prompt('चांदी भाव (₹/g):', state.rate); if (r && !isNaN(r)) { state.rate = Number(r); document.getElementById('eRate').value = state.rate; calcEntryTotal(); saveState(); renderAll(); } }
   function toggleWidget(k) { state.visibility[k] = document.getElementById('vis-' + k).checked; saveState(); renderAll(); }
   function toggleWidgetFromAdmin(k, checked) { state.visibility[k] = checked; saveState(); renderAll(); }
 
@@ -1163,7 +1622,8 @@
       document.getElementById('edRate').value = state.rate ?? 159;
       document.getElementById('edMarkup').value = state.markup ?? 30;
       document.getElementById('admKuberPin').checked = !!state.visibility.kuberBanner;
-      document.getElementById('adminSilverStock').textContent = state.silverStock + ' g';
+      if (document.getElementById('stockBuyDate')) document.getElementById('stockBuyDate').value = todayStr();
+      renderSilverStockAdminSummary();
       renderAdminCustomNotes();
       const pk = state.entries.filter(e => e.status === 'packet');
       document.getElementById('adminPacketList').innerHTML = pk.length ? pk.map(p => `<div>📦 <b>${p.name || 'ग्राहक'}</b> - ${p.item}</div>`).join('') : 'कोई पैकेट नहीं';
@@ -1178,15 +1638,75 @@
     state.rate = Number(document.getElementById('edRate').value) || 159;
     state.markup = Number(document.getElementById('edMarkup').value) ?? 30;
     document.getElementById('eRate').value = state.rate;
+    document.getElementById('eExtra').value = state.markup;
+    calcEntryTotal();
     saveState();
     renderAll();
     toast('✅ दुकान व होम स्क्रीन के सारे बदलाव सेव!');
   }
 
-  function updateSilverStock() { const v = parseFloat(document.getElementById('stockAddWt').value) || 0; state.silverStock = +(state.silverStock + v).toFixed(2); saveState(); document.getElementById('adminSilverStock').textContent = state.silverStock + ' g'; document.getElementById('stockAddWt').value = ''; toast('✅ चांदी स्टॉक अपडेट'); }
+  function getAvgSilverPurchaseRate() {
+    const logs = (state.silverPurchases || []).filter(p => Number(p.grams) > 0 && Number(p.buyRate) > 0);
+    if (!logs.length) return Number(state.rate) || 0;
+    const sumG = logs.reduce((s, p) => s + Number(p.grams), 0);
+    const sumCost = logs.reduce((s, p) => s + (Number(p.grams) * Number(p.buyRate)), 0);
+    return sumG > 0 ? Math.round(sumCost / sumG) : (Number(state.rate) || 0);
+  }
+
+  function renderSilverStockAdminSummary() {
+    const stEl = document.getElementById('adminSilverStock');
+    if (!stEl) return;
+    stEl.textContent = (Number(state.silverStock) || 0).toFixed(2) + ' g';
+    const avgR = getAvgSilverPurchaseRate();
+    const avgEl = document.getElementById('adminAvgBuyRate');
+    if (avgEl) avgEl.textContent = '₹' + avgR + '/g';
+
+    const totExtra = state.entries.reduce((s, e) => {
+      if (e.metal !== 'silver_own') return s;
+      const wt = Number(e.weight) || 0;
+      const ex = e.extra !== undefined ? (Number(e.extra) || 0) : (Number(state.markup) || 30);
+      return s + Math.round(wt * ex);
+    }, 0);
+    const exEl = document.getElementById('adminTotalExtraMargin');
+    if (exEl) exEl.textContent = '₹' + totExtra.toLocaleString('en-IN');
+
+    const logBox = document.getElementById('silverPurchaseLogList');
+    if (logBox) {
+      const logs = [...(state.silverPurchases || [])].reverse();
+      logBox.innerHTML = logs.length
+        ? logs.map(l => `<div style="display:flex;justify-content:space-between;padding:4px 6px;border-bottom:1px solid var(--border);"><span><b>${Number(l.grams) > 0 ? '+' : ''}${Number(l.grams).toFixed(2)}g</b> @ ₹${l.buyRate || 0}/g (${l.date || ''})</span><span>${l.note || ''}</span></div>`).join('')
+        : '<div style="color:var(--muted);">अभी कोई स्टॉक खरीद लॉग नहीं है।</div>';
+    }
+  }
+
+  function updateSilverStock() {
+    const v = parseFloat(document.getElementById('stockAddWt').value) || 0;
+    if (!v) return toast('⚠️ ग्राम वजन लिखें');
+    const buyRateInput = parseFloat(document.getElementById('stockBuyRate')?.value);
+    const buyRate = (!isNaN(buyRateInput) && buyRateInput > 0) ? buyRateInput : (Number(state.rate) || 0);
+    const buyDate = document.getElementById('stockBuyDate')?.value || todayStr();
+    const buyNote = (document.getElementById('stockBuyNote')?.value || '').trim();
+
+    state.silverStock = Math.max(0, +((Number(state.silverStock) || 0) + v).toFixed(2));
+    if (!Array.isArray(state.silverPurchases)) state.silverPurchases = [];
+    state.silverPurchases.push({ id: Date.now(), grams: v, buyRate, date: buyDate, note: buyNote });
+
+    if (v > 0 && buyRate > 0) {
+      state.rate = buyRate;
+      document.getElementById('eRate').value = state.rate;
+      calcEntryTotal();
+    }
+
+    document.getElementById('stockAddWt').value = '';
+    if (document.getElementById('stockBuyRate')) document.getElementById('stockBuyRate').value = '';
+    if (document.getElementById('stockBuyNote')) document.getElementById('stockBuyNote').value = '';
+    saveState();
+    renderSilverStockAdminSummary();
+    renderAll();
+    toast('✅ चांदी स्टॉक व रेट अपडेट हो गया');
+  }
   function changeAdminPin() { const np = document.getElementById('newAdminPin').value.trim(); if (np.length < 4) return toast('⚠️ 4 अंक का PIN लिखें'); state.pin = np; saveState(); toast('✅ PIN सेव'); }
-  function startVoiceEntry() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return toast('⚠️ वॉइस सपोर्ट नहीं'); const r = new SR(); r.lang = 'hi-IN'; r.onresult = e => { switchTab(1); document.getElementById('eNote').value = e.results[0][0].transcript; }; r.start(); }
-  function printHisab() { window.print(); }
+  function printHisab() { openA4ReportModal(); }
 
   document.addEventListener('click', function (ev) {
     const chip = ev.target.closest('.cust-chip-btn[data-cust]');
@@ -1220,6 +1740,8 @@
   document.getElementById('expDate').value = todayStr();
   document.getElementById('customFilterDate').value = todayStr();
   document.getElementById('eRate').value = state.rate;
+  document.getElementById('eExtra').value = state.markup ?? 30;
+  calcEntryTotal();
   renderAll();
 </script>
 </body>
