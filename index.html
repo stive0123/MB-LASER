@@ -77,7 +77,6 @@
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0.4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-  /* KUBER JI CARD */
   .kuber-banner {
     background: linear-gradient(135deg, #451a03 0%, #78350f 55%, #92400e 100%);
     border: 1.5px solid #f59e0b; border-radius: 16px; padding: 10px 12px; margin-bottom: 12px;
@@ -388,19 +387,19 @@
   <button class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
 </nav>
 
-<!-- BACKUP & DIRECT FILE RESTORE MODAL (No Key/Code Copy-Paste!) -->
+<!-- BACKUP & DIRECT FILE RESTORE MODAL (Opens File Manager Directly, No Key!) -->
 <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
   <div class="modal-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💾 बैकअप और सीधा फाइल Restore</strong><button class="btn-outline" onclick="closeModal('backupModal')">✕</button></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💾 बैकअप और सीधा Restore</strong><button class="btn-outline" onclick="closeModal('backupModal')">✕</button></div>
     <div class="card" style="background:var(--green-bg); border-color:#6ee7b7;">
-      <div style="font-weight:900; font-size:14px; color:#065f46; margin-bottom:6px;">1️⃣ MB_Laser फोल्डर में बैकअप सेव करें</div>
-      <div class="row-2"><button class="btn-green" onclick="saveBackupInMBLaserFolder()">📥 MB_Laser में सेव करें</button><button class="btn-dark" onclick="sendBackupWhatsApp()">💬 WhatsApp पर भेजें</button></div>
+      <div style="font-weight:900; font-size:14px; color:#065f46; margin-bottom:6px;">1️⃣ डाउनलोड में mb laser फोल्डर के अंदर index.html सेव करें</div>
+      <div class="row-2"><button class="btn-green" onclick="saveBackupInMBLaserFolder()">📥 mb laser में index.html सेव करें</button><button class="btn-dark" onclick="sendBackupWhatsApp()">💬 WhatsApp पर भेजें</button></div>
       <div id="backupSaveInfo" style="font-size:11.5px; color:#065f46; margin-top:7px; font-weight:700; display:none;"></div>
     </div>
     <div class="card" style="background:var(--blue-bg); border-color:#93c5fd;">
-      <div style="font-weight:900; font-size:14px; color:#1e40af; margin-bottom:6px;">2️⃣ बैकअप फाइल सीधा अपलोड करके Restore करें</div>
-      <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="restoreFromFile(event)">
-      <button class="btn-gold" style="width:100%; font-size:14px; padding:12px;" onclick="document.getElementById('restoreFileInput').click()">📂 बैकअप फाइल अपलोड करें (सीधा Restore)</button>
+      <div style="font-weight:900; font-size:14px; color:#1e40af; margin-bottom:6px;">2️⃣ सीधा Restore करें (फ़ाइल मैनेजर खुलेगा — कोई Key नहीं)</div>
+      <input type="file" id="restoreFileInput" accept=".json,.html,application/json,text/html" style="display:none;" onchange="restoreFromFile(event)">
+      <button class="btn-gold" style="width:100%; font-size:14px; padding:12px;" onclick="document.getElementById('restoreFileInput').click()">📂 सीधा Restore करें (फ़ाइल मैनेजर खोलें)</button>
     </div>
   </div>
 </div>
@@ -414,7 +413,6 @@
       <form onsubmit="event.preventDefault(); unlockAdmin();"><div class="row-2"><input type="password" id="adminPinInput" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockAdmin();}"><button type="submit" class="btn-gold">🔓 खोलें</button></div></form>
     </div>
     <div id="adminContent" style="display:none;">
-      <!-- Full Shop & Home Screen Editor -->
       <div class="card">
         <div style="font-weight:900; font-size:14px; margin-bottom:8px;">✏️ दुकान नाम, मंत्र व रेट एडिट करें</div>
         <div class="form-group"><label>दुकान का नाम</label><input type="text" id="edShopTitle"></div>
@@ -427,7 +425,6 @@
         <button class="btn-gold" style="width:100%;" onclick="saveAdminShopEdit()">💾 सभी बदलाव सेव करें</button>
       </div>
 
-      <!-- Kuber Ji Pin & Custom Photo Upload -->
       <div class="card" style="background:#fffbeb; color:#78350f;">
         <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🙏 श्री धन कुबेर जी पिन व फोटो सेटिंग</div>
         <div class="toggle-row"><span>होम स्क्रीन पर कुबेर जी पिन रखें</span><label class="switch"><input type="checkbox" id="admKuberPin" onchange="toggleWidgetFromAdmin('kuberBanner', this.checked)"><span class="slider"></span></label></div>
@@ -440,7 +437,6 @@
         </div>
       </div>
 
-      <!-- Silver Stock & Packets -->
       <div class="card">
         <div style="font-weight:800; margin-bottom:6px;">🥈 चांदी स्टॉक: <b id="adminSilverStock">0.00 g</b></div>
         <div class="row-2"><input type="number" step="0.01" id="stockAddWt" placeholder="+/- ग्राम"><button class="btn-dark" onclick="updateSilverStock()">अपडेट करें</button></div>
@@ -642,26 +638,58 @@
   function toggleWidget(k){ state.visibility[k]=document.getElementById('vis-'+k).checked; saveState(); renderAll(); }
   function toggleWidgetFromAdmin(k, checked){ state.visibility[k]=checked; saveState(); renderAll(); }
 
-  // SAVE BACKUP INTO MB_Laser FOLDER IN DOWNLOADS (Or User Chosen Folder)
+  // SAVE BACKUP AS index.html INSIDE "mb laser" FOLDER
   async function saveBackupInMBLaserFolder(){
-    const fn=`MB_Laser_Backup_${todayStr()}.json`, txt=JSON.stringify(state,null,2), info=document.getElementById('backupSaveInfo'); info.style.display='block';
-    if('showDirectoryPicker' in window){ try{ const root=await window.showDirectoryPicker({mode:'readwrite'}), mb=await root.getDirectoryHandle('MB_Laser',{create:true}), fh=await mb.getFileHandle(fn,{create:true}), w=await fh.createWritable(); await w.write(txt); await w.close(); info.textContent=`✅ सेव: ${root.name}/MB_Laser/${fn}`; toast('✅ MB_Laser फोल्डर में सेव!'); return; }catch(e){} }
-    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'})); a.download=`MB_Laser_${todayStr()}.json`; a.click(); info.textContent=`✅ Downloads में सेव: MB_Laser_${todayStr()}.json`; toast('✅ बैकअप फाइल डाउनलोड हो गई!');
+    const payload = JSON.stringify({ ...state, _backupAppHtml: document.documentElement.outerHTML }, null, 2);
+    const info = document.getElementById('backupSaveInfo');
+    info.style.display = 'block';
+    if('showDirectoryPicker' in window){
+      try{
+        const root = await window.showDirectoryPicker({mode:'readwrite'});
+        const mb = await root.getDirectoryHandle('mb laser', {create:true});
+        const fh = await mb.getFileHandle('index.html', {create:true});
+        const w = await fh.createWritable();
+        await w.write(payload);
+        await w.close();
+        info.textContent = `✅ सेव हो गया: ${root.name} / mb laser / index.html`;
+        toast('✅ mb laser फोल्डर में index.html सेव!');
+        return;
+      }catch(e){}
+    }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([payload], {type:'text/html'}));
+    a.download = 'mb_laser_index.html';
+    a.click();
+    info.textContent = '✅ सेव हो गया: Downloads / mb_laser_index.html (सीधे इसी फ़ाइल से Restore कर सकते हैं)';
+    toast('✅ बैकअप फ़ाइल सेव हो गई!');
   }
 
-  // DIRECT FILE UPLOAD RESTORE (No Code/Key Copy-Paste)
+  // DIRECT RESTORE FROM FILE MANAGER (Supports both JSON backup & embedded index.html backup)
   function restoreFromFile(ev){
-    const f=ev.target.files[0]; if(!f) return;
-    const r=new FileReader();
-    r.onload=e=>{
+    const f = ev.target.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = e => {
       try{
-        const d=JSON.parse(e.target.result);
-        if(!d||!Array.isArray(d.entries)) return toast('⚠️ यह सही बैकअप फाइल नहीं है');
-        state={...state,...d,visibility:{...state.visibility,...(d.visibility||{})}};
-        saveState(); renderAll(); closeModal('backupModal');
+        let rawText = e.target.result.trim();
+        let d = null;
+        if(rawText.startsWith('{')){
+          d = JSON.parse(rawText);
+        } else {
+          const match = rawText.match(/const\s+state\s*=\s*(\{[\s\S]*?\});/);
+          if(match) d = JSON.parse(match[1]);
+        }
+        if(!d || !Array.isArray(d.entries)) return toast('⚠️ यह सही MB Laser बैकअप फ़ाइल नहीं है');
+        delete d._backupAppHtml;
+        state = { ...state, ...d, visibility: { ...state.visibility, ...(d.visibility || {}) } };
+        saveState();
+        renderAll();
+        closeModal('backupModal');
         toast(`✅ ${state.entries.length} बिल सफलतापूर्वक Restore हो गए!`);
-      }catch(err){ toast('⚠️ फाइल पढ़ने में त्रुटि'); }
-      ev.target.value='';
+      }catch(err){
+        toast('⚠️ फ़ाइल पढ़ने में त्रुटि');
+      }
+      ev.target.value = '';
     };
     r.readAsText(f);
   }
