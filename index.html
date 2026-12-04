@@ -25,18 +25,18 @@
     --border: #e2e8f0;
   }
 
-  /* 6 DISTINCT VISUAL THEMES FOR COMPLETE LOOK & FEEL SWITCHING */
+  /* DISTINCT VISUAL THEMES FOR COMPLETE LOOK & FEEL CHANGE */
   body[data-theme="dark"] {
-    --bg: #090d16; --card: #111827; --navy: #030712; --navy-light: #1f2937;
+    --bg: #090d16; --card: #111827; --navy: #020617; --navy-light: #1e293b;
     --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
     --green-bg: rgba(5,150,105,0.18); --red-bg: rgba(220,38,38,0.18); --blue-bg: rgba(37,99,235,0.18);
   }
   body[data-theme="royal"] {
-    --bg: #fdf8ee; --card: #fffdf9; --navy: #3b0a2a; --navy-light: #58113f;
-    --gold: #b45309; --text: #29071d; --muted: #7c4d6b; --border: #f3d8e8;
+    --bg: #fdf2f8; --card: #fffdfd; --navy: #4a044e; --navy-light: #701a75;
+    --gold: #e11d48; --text: #2e0233; --muted: #86198f; --border: #f5d0fe;
   }
   body[data-theme="emerald"] {
-    --bg: #ecfdf5; --card: #ffffff; --navy: #064e3b; --navy-light: #065f46;
+    --bg: #ecfdf5; --card: #ffffff; --navy: #064e3b; --navy-light: #047857;
     --gold: #059669; --text: #022c22; --muted: #047857; --border: #a7f3d0;
   }
   body[data-theme="saffron"] {
@@ -44,12 +44,12 @@
     --gold: #ea580c; --text: #431407; --muted: #9a3412; --border: #fed7aa;
   }
   body[data-theme="ocean-sapphire"] {
-    --bg: #eef4fb; --card: #ffffff; --navy: #0b2545; --navy-light: #13315c;
-    --gold: #0284c7; --text: #0b2545; --muted: #475569; --border: #cbd5e1;
+    --bg: #e0f2fe; --card: #ffffff; --navy: #0c4a6e; --navy-light: #0369a1;
+    --gold: #0284c7; --text: #082f49; --muted: #0369a1; --border: #bae6fd;
   }
   body[data-theme="midnight-gold"] {
     --bg: #0c0a09; --card: #1c1917; --navy: #1c1917; --navy-light: #292524;
-    --gold: #f59e0b; --text: #fafaf9; --muted: #a8a29e; --border: #292524;
+    --gold: #f59e0b; --text: #fafaf9; --muted: #a8a29e; --border: #44403c;
     --green-bg: rgba(5,150,105,0.2); --red-bg: rgba(220,38,38,0.2); --blue-bg: rgba(37,99,235,0.2);
   }
 
@@ -159,7 +159,7 @@
   .date-group-header { background: var(--navy); color: #fbbf24; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 8px; margin: 12px 0 8px; display: flex; justify-content: space-between; }
   .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
   .theme-chip { border: 2px solid var(--border); border-radius: 12px; padding: 8px 6px; text-align: center; font-size: 11.5px; font-weight: 800; cursor: pointer; background: var(--card); color: var(--text); display: flex; align-items: center; gap: 6px; }
-  .theme-chip.active { border-color: #f59e0b; background: rgba(245,158,11,0.12); }
+  .theme-chip.active { border-color: #f59e0b; background: rgba(245,158,11,0.16); }
   .theme-swatch { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(128,128,128,0.3); }
   .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
   .toggle-row:last-child { border-bottom: none; }
@@ -204,8 +204,8 @@
     </div>
   </div>
   <div class="top-actions">
-    <button class="pill-btn live" onclick="openBackupModal()"><span class="dot"></span> 💾 बैकअप</button>
-    <button class="pill-btn" onclick="openAdminModal()">🔐 Admin</button>
+    <button type="button" class="pill-btn live" onclick="openBackupModal()"><span class="dot"></span> 💾 बैकअप</button>
+    <button type="button" class="pill-btn" onclick="openAdminModal()">🔐 Admin</button>
   </div>
 </div>
 <div id="toast" class="toast"></div>
@@ -241,10 +241,10 @@
     </div>
 
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="setFilter('today', this)">Today</button>
-      <button class="filter-btn" onclick="setFilter('month', this)">Month</button>
-      <button class="filter-btn" onclick="setFilter('date', this)">Pick Date</button>
-      <button class="filter-btn" onclick="setFilter('all', this)">All Time</button>
+      <button type="button" class="filter-btn active" onclick="setFilter('today', this)">Today</button>
+      <button type="button" class="filter-btn" onclick="setFilter('month', this)">Month</button>
+      <button type="button" class="filter-btn" onclick="setFilter('date', this)">Pick Date</button>
+      <button type="button" class="filter-btn" onclick="setFilter('all', this)">All Time</button>
     </div>
     <div id="pickDateRow" style="display:none; margin-bottom:10px;"><input type="date" id="customFilterDate" onchange="renderAll()"></div>
 
@@ -255,7 +255,7 @@
     </div>
 
     <div id="cashTraceBox" class="cash-trace-box" style="display:none;">
-      <div class="cash-trace-title"><span>💵 पैसा आ गया — पूरा विवरण</span><button class="btn-outline" style="padding:3px 8px; font-size:11px;" onclick="toggleCashBreakdown()">बंद करें ✕</button></div>
+      <div class="cash-trace-title"><span>💵 पैसा आ गया — पूरा विवरण</span><button type="button" class="btn-outline" style="padding:3px 8px; font-size:11px;" onclick="toggleCashBreakdown()">बंद करें ✕</button></div>
       <div id="cashTraceList"></div>
     </div>
 
@@ -266,13 +266,13 @@
           <div class="rate-val">₹<span id="dispRate">159</span>/g <span style="font-size:12px; font-weight:600;">(₹<span id="dispKgRate">1,59,000</span>/kg)</span></div>
           <div style="font-size:11px;">+ ₹<span id="dispMarkup">30</span>/g मेकिंग/मार्कअप अलग जुड़ेगा</div>
         </div>
-        <button class="btn-dark" onclick="promptSilverRate()">✏️ भाव बदलें</button>
+        <button type="button" class="btn-dark" onclick="promptSilverRate()">✏️ भाव बदलें</button>
       </div>
     </div>
 
     <div id="w-quickActions" class="quick-row">
-      <button class="btn-gold" onclick="startVoiceEntry()">🎤 बोलकर एंट्री</button>
-      <button class="btn-outline" style="font-weight:800;" onclick="printHisab()">🖨️ रिपोर्ट / PDF</button>
+      <button type="button" class="btn-gold" onclick="startVoiceEntry()">🎤 बोलकर एंट्री</button>
+      <button type="button" class="btn-outline" style="font-weight:800;" onclick="printHisab()">🖨️ रिपोर्ट / PDF</button>
     </div>
 
     <div id="w-kpiCards" class="kpi-grid">
@@ -353,7 +353,7 @@
         </div>
         <div class="form-group"><label>नोट</label><input type="text" id="eNote" placeholder="विवरण..."></div>
       </div>
-      <button id="eSubmitBtn" class="btn-gold" style="width:100%; font-size:15px; padding:13px;" onclick="saveEntry()">💾 बिल सेव करें</button>
+      <button type="button" id="eSubmitBtn" class="btn-gold" style="width:100%; font-size:15px; padding:13px;" onclick="saveEntry()">💾 बिल सेव करें</button>
     </div>
   </div>
 
@@ -369,7 +369,7 @@
       <div style="font-weight:900; font-size:15px; margin-bottom:8px;">💸 नया खर्चा लिखें</div>
       <div class="row-2"><div class="form-group"><label>तारीख</label><input type="date" id="expDate"></div><div class="form-group"><label>राशि (₹)</label><input type="number" id="expAmt" placeholder="0"></div></div>
       <div class="form-group"><label>विवरण</label><input type="text" id="expDesc" placeholder="खर्चे का विवरण..."></div>
-      <button class="btn-dark" style="width:100%; padding:11px;" onclick="saveExpense()">➕ खर्चा जोड़ें</button>
+      <button type="button" class="btn-dark" style="width:100%; padding:11px;" onclick="saveExpense()">➕ खर्चा जोड़ें</button>
     </div>
     <div id="expenseList"></div>
   </div>
@@ -383,17 +383,17 @@
     <div id="hisabList"></div>
   </div>
 
-  <!-- TAB 5: ⚙️ सेटिंग्स (ADJUST HOME & EVERY TAB) -->
+  <!-- TAB 5: ⚙️ सेटिंग्स -->
   <div id="tab-5" class="tab-panel">
     <div class="card">
       <div style="font-weight:900; font-size:15px;">🎨 ऐप थीम चुनें (तुरंत लुक बदलें)</div>
       <div class="theme-grid">
         <div class="theme-chip active" id="th-classic" onclick="setTheme('classic')"><div class="theme-swatch" style="background:#0f172a;"></div>Navy Gold</div>
         <div class="theme-chip" id="th-dark" onclick="setTheme('dark')"><div class="theme-swatch" style="background:#030712;"></div>Dark Mode</div>
-        <div class="theme-chip" id="th-royal" onclick="setTheme('royal')"><div class="theme-swatch" style="background:#3b0a2a;"></div>Royal</div>
+        <div class="theme-chip" id="th-royal" onclick="setTheme('royal')"><div class="theme-swatch" style="background:#4a044e;"></div>Royal</div>
         <div class="theme-chip" id="th-emerald" onclick="setTheme('emerald')"><div class="theme-swatch" style="background:#064e3b;"></div>Emerald</div>
         <div class="theme-chip" id="th-saffron" onclick="setTheme('saffron')"><div class="theme-swatch" style="background:#7c2d12;"></div>भगवा</div>
-        <div class="theme-chip" id="th-ocean-sapphire" onclick="setTheme('ocean-sapphire')"><div class="theme-swatch" style="background:#0b2545;"></div>Sapphire</div>
+        <div class="theme-chip" id="th-ocean-sapphire" onclick="setTheme('ocean-sapphire')"><div class="theme-swatch" style="background:#0c4a6e;"></div>Sapphire</div>
         <div class="theme-chip" id="th-midnight-gold" onclick="setTheme('midnight-gold')"><div class="theme-swatch" style="background:#f59e0b;"></div>Black Gold</div>
       </div>
     </div>
@@ -410,33 +410,33 @@
     </div>
 
     <div class="card">
-      <div class="row-2"><button class="btn-dark" onclick="openAdminModal()">🔐 Admin Panel (पूरा एडिट)</button><button class="btn-green" onclick="openBackupModal()">💾 बैकअप / Restore</button></div>
+      <div class="row-2"><button type="button" class="btn-dark" onclick="openAdminModal()">🔐 Admin Panel (पूरा एडिट)</button><button type="button" class="btn-green" onclick="openBackupModal()">💾 बैकअप / Restore</button></div>
     </div>
   </div>
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="switchTab(0)"><span class="nav-icon">🏠</span><span>सारांश</span></button>
-  <button class="nav-item plus-btn" onclick="openNewEntryTab()"><span class="nav-icon">+</span><span>नई एंट्री</span></button>
-  <button class="nav-item" onclick="switchTab(2)"><span class="nav-dot" id="udharDot" style="display:none;"></span><span class="nav-icon">⏳</span><span>उधार</span></button>
-  <button class="nav-item" onclick="switchTab(3)"><span class="nav-icon">💸</span><span>खर्चा</span></button>
-  <button class="nav-item" onclick="switchTab(4)"><span class="nav-icon">📒</span><span>हिसाब</span></button>
-  <button class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
+  <button type="button" class="nav-item active" onclick="switchTab(0)"><span class="nav-icon">🏠</span><span>सारांश</span></button>
+  <button type="button" class="nav-item plus-btn" onclick="openNewEntryTab()"><span class="nav-icon">+</span><span>नई एंट्री</span></button>
+  <button type="button" class="nav-item" onclick="switchTab(2)"><span class="nav-dot" id="udharDot" style="display:none;"></span><span class="nav-icon">⏳</span><span>उधार</span></button>
+  <button type="button" class="nav-item" onclick="switchTab(3)"><span class="nav-icon">💸</span><span>खर्चा</span></button>
+  <button type="button" class="nav-item" onclick="switchTab(4)"><span class="nav-icon">📒</span><span>हिसाब</span></button>
+  <button type="button" class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
 </nav>
 
 <!-- BACKUP & DIRECT FILE RESTORE MODAL -->
 <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
   <div class="modal-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💾 बैकअप और सीधा Restore</strong><button class="btn-outline" onclick="closeModal('backupModal')">✕</button></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💾 बैकअप और सीधा Restore</strong><button type="button" class="btn-outline" onclick="closeModal('backupModal')">✕</button></div>
     <div class="card" style="background:var(--green-bg); border-color:#6ee7b7;">
-      <div style="font-weight:900; font-size:14px; color:#065f46; margin-bottom:6px;">1️⃣ डाउनलोड में mb laser फोल्डर के अंदर index.html सेव करें</div>
-      <div class="row-2"><button class="btn-green" onclick="saveBackupInMBLaserFolder()">📥 mb laser में index.html सेव करें</button><button class="btn-dark" onclick="sendBackupWhatsApp()">💬 WhatsApp पर भेजें</button></div>
+      <div style="font-weight:900; font-size:14px; color:#065f46; margin-bottom:6px;">1️⃣ Downloads में mb laser फोल्डर के अंदर बैकअप सेव करें</div>
+      <div class="row-2"><button type="button" class="btn-green" onclick="saveBackupInMBLaserFolder()">📥 mb laser में बैकअप सेव करें</button><button type="button" class="btn-dark" onclick="sendBackupWhatsApp()">💬 WhatsApp पर भेजें</button></div>
       <div id="backupSaveInfo" style="font-size:11.5px; color:#065f46; margin-top:7px; font-weight:700; display:none;"></div>
     </div>
     <div class="card" style="background:var(--blue-bg); border-color:#93c5fd;">
       <div style="font-weight:900; font-size:14px; color:#1e40af; margin-bottom:6px;">2️⃣ सीधा Restore करें (फ़ाइल मैनेजर खुलेगा — कोई Key नहीं)</div>
       <input type="file" id="restoreFileInput" accept=".json,.html,.txt,*/*" style="display:none;" onchange="restoreFromFile(event)">
-      <button class="btn-gold" style="width:100%; font-size:14px; padding:12px;" onclick="document.getElementById('restoreFileInput').click()">📂 सीधा Restore करें (फ़ाइल मैनेजर खोलें)</button>
+      <button type="button" class="btn-gold" style="width:100%; font-size:14px; padding:12px;" onclick="document.getElementById('restoreFileInput').click()">📂 सीधा Restore करें (फ़ाइल मैनेजर खोलें)</button>
     </div>
   </div>
 </div>
@@ -444,13 +444,12 @@
 <!-- FULL EDITABLE & CUSTOMIZABLE ADMIN STUDIO MODAL -->
 <div id="adminModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('adminModal')">
   <div class="modal-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>🔐 Owner / Admin Studio (पूरा एडिट व कस्टमाइज़)</strong><button class="btn-outline" onclick="closeModal('adminModal')">✕</button></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>🔐 Owner / Admin Studio (पूरा एडिट व कस्टमाइज़)</strong><button type="button" class="btn-outline" onclick="closeModal('adminModal')">✕</button></div>
     <div id="adminLockScreen">
       <p style="font-size:12.5px; color:var(--muted);">PIN डालकर <b>Enter</b> दबाएं (डिफ़ॉल्ट: <b>1234</b>):</p>
       <form onsubmit="event.preventDefault(); unlockAdmin();"><div class="row-2"><input type="password" id="adminPinInput" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockAdmin();}"><button type="submit" class="btn-gold">🔓 खोलें</button></div></form>
     </div>
     <div id="adminContent" style="display:none;">
-      <!-- Shop & Home Screen Editor -->
       <div class="card">
         <div style="font-weight:900; font-size:14px; margin-bottom:8px;">✏️ होम स्क्रीन, दुकान नाम, मंत्र व रेट एडिट करें</div>
         <div class="form-group"><label>दुकान का नाम</label><input type="text" id="edShopTitle"></div>
@@ -460,10 +459,9 @@
           <div class="form-group"><label>चांदी भाव (₹/g)</label><input type="number" id="edRate"></div>
           <div class="form-group"><label>चांदी मार्कअप (₹/g)</label><input type="number" id="edMarkup"></div>
         </div>
-        <button class="btn-gold" style="width:100%;" onclick="saveAdminShopEdit()">💾 सभी बदलाव सेव करें</button>
+        <button type="button" class="btn-gold" style="width:100%;" onclick="saveAdminShopEdit()">💾 सभी बदलाव सेव करें</button>
       </div>
 
-      <!-- Add New Custom Work Preset (For Entry Tab) -->
       <div class="card">
         <div style="font-weight:900; font-size:14px; margin-bottom:6px;">➕ नया काम / आइटम ऑप्शन जोड़ें (नई एंट्री टैब के लिए)</div>
         <div class="row-2">
@@ -472,7 +470,6 @@
         </div>
       </div>
 
-      <!-- Add Quick Note / Custom Field for Any Tab -->
       <div class="card">
         <div style="font-weight:900; font-size:14px; margin-bottom:6px;">📝 नया कस्टम नियम / नोट जोड़ें</div>
         <div class="row-2">
@@ -489,25 +486,24 @@
         <div id="customTabNotesList" style="margin-top:8px; font-size:12px;"></div>
       </div>
 
-      <!-- Kuber Ji Pin & Custom Photo Upload -->
       <div class="card" style="background:#fffbeb; color:#78350f;">
         <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🙏 श्री धन कुबेर जी पिन व फोटो सेटिंग</div>
         <div class="toggle-row"><span>होम स्क्रीन पर कुबेर जी पिन रखें</span><label class="switch"><input type="checkbox" id="admKuberPin" onchange="toggleWidgetFromAdmin('kuberBanner', this.checked)"><span class="slider"></span></label></div>
         <div style="margin-top:8px;">
           <input type="file" id="kuberPhotoInput" accept="image/*" style="display:none;" onchange="uploadCustomKuberPhoto(event)">
           <div class="row-2">
-            <button class="btn-dark" onclick="document.getElementById('kuberPhotoInput').click()">🖼️ अपनी कुबेर फोटो लगाएं</button>
-            <button class="btn-outline" onclick="resetKuberPhoto()">🔄 डिफ़ॉल्ट फोटो</button>
+            <button type="button" class="btn-dark" onclick="document.getElementById('kuberPhotoInput').click()">🖼️ अपनी कुबेर फोटो लगाएं</button>
+            <button type="button" class="btn-outline" onclick="resetKuberPhoto()">🔄 डिफ़ॉल्ट फोटो</button>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div style="font-weight:800; margin-bottom:6px;">🥈 चांदी स्टॉक: <b id="adminSilverStock">0.00 g</b></div>
-        <div class="row-2"><input type="number" step="0.01" id="stockAddWt" placeholder="+/- ग्राम"><button class="btn-dark" onclick="updateSilverStock()">अपडेट करें</button></div>
+        <div class="row-2"><input type="number" step="0.01" id="stockAddWt" placeholder="+/- ग्राम"><button type="button" class="btn-dark" onclick="updateSilverStock()">अपडेट करें</button></div>
       </div>
       <div class="card"><div style="font-weight:800; margin-bottom:6px;">📦 पेंडिंग पैकेट</div><div id="adminPacketList"></div></div>
-      <div class="card"><div style="font-weight:800; margin-bottom:6px;">🔑 नया PIN</div><div class="row-2"><input type="password" id="newAdminPin" inputmode="numeric"><button class="btn-outline" onclick="changeAdminPin()">सेव</button></div></div>
+      <div class="card"><div style="font-weight:800; margin-bottom:6px;">🔑 नया PIN</div><div class="row-2"><input type="password" id="newAdminPin" inputmode="numeric"><button type="button" class="btn-outline" onclick="changeAdminPin()">सेव</button></div></div>
     </div>
   </div>
 </div>
@@ -515,12 +511,12 @@
 <!-- UDHAR JAMA MODAL -->
 <div id="jamaModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('jamaModal')">
   <div class="modal-sheet">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💵 राशि जमा करें</strong><button class="btn-outline" onclick="closeModal('jamaModal')">✕</button></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong>💵 राशि जमा करें</strong><button type="button" class="btn-outline" onclick="closeModal('jamaModal')">✕</button></div>
     <div id="jamaCustInfo" style="font-size:13px; font-weight:700; margin-bottom:10px;"></div>
     <input type="hidden" id="jamaEntryId">
     <div class="row-2"><div class="form-group"><label>जमा करने की तारीख</label><input type="date" id="jamaDate"></div><div class="form-group"><label>राशि (₹)</label><input type="number" id="jamaAmt"></div></div>
     <div class="form-group"><label><input type="checkbox" id="jamaDeliverCheck" style="width:auto;"> सामान ले गया मार्क करें</label></div>
-    <button class="btn-green" style="width:100%; padding:12px;" onclick="submitJama()">✅ जमा करें</button>
+    <button type="button" class="btn-green" style="width:100%; padding:12px;" onclick="submitJama()">✅ जमा करें</button>
   </div>
 </div>
 
@@ -613,7 +609,13 @@
   }
 
   let currentTab = 0, currentFilter = 'today';
-  function switchTab(i) { if (i<0||i>5) return; currentTab=i; document.querySelectorAll('.tab-panel').forEach((p,idx)=>p.classList.toggle('active',idx===i)); document.querySelectorAll('.nav-item').forEach((n,idx)=>n.classList.toggle('active',idx===i)); renderAll(); }
+  function switchTab(i) {
+    if (i < 0 || i > 5) return;
+    currentTab = i;
+    document.querySelectorAll('.tab-panel').forEach((p, idx) => p.classList.toggle('active', idx === i));
+    document.querySelectorAll('.nav-item').forEach((n, idx) => n.classList.toggle('active', idx === i));
+    renderAll();
+  }
 
   function openNewEntryTab() {
     resetEntryForm();
@@ -621,13 +623,45 @@
     renderCustomerSuggestChips();
   }
 
-  let sx=0, sy=0;
-  document.addEventListener('touchstart', e=>{ sx=e.changedTouches[0].screenX; sy=e.changedTouches[0].screenY; }, {passive:true});
-  document.addEventListener('touchend', e=>{ const dx=e.changedTouches[0].screenX-sx, dy=e.changedTouches[0].screenY-sy; if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.4){ if(dx<0 && currentTab<5) switchTab(currentTab+1); else if(dx>0 && currentTab>0) switchTab(currentTab-1); } }, {passive:true});
-  function setFilter(f, btn) { currentFilter=f; document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); document.getElementById('pickDateRow').style.display=f==='date'?'block':'none'; const map={today:'आज का',month:'इस महीने का',date:'चुनी तारीख',all:'अब तक का कुल'}; document.getElementById('periodBadge').textContent=map[f]; renderAll(); }
-  function matchesPeriod(d) { if(!d) return false; const t=todayStr(); if(currentFilter==='today') return d===t; if(currentFilter==='month') return d.slice(0,7)===t.slice(0,7); if(currentFilter==='date') return d===(document.getElementById('customFilterDate').value||t); return true; }
+  let sx = 0, sy = 0, swipeIgnore = false;
+  document.addEventListener('touchstart', e => {
+    const t = e.target;
+    swipeIgnore = Boolean(t.closest('button, input, select, textarea, .modal-sheet, .entry-item'));
+    if (!swipeIgnore) {
+      sx = e.changedTouches[0].screenX;
+      sy = e.changedTouches[0].screenY;
+    }
+  }, { passive: true });
 
-  // Accurate date-based cash-in: an entry's initialPaid belongs strictly to entry.date
+  document.addEventListener('touchend', e => {
+    if (swipeIgnore) return;
+    const dx = e.changedTouches[0].screenX - sx;
+    const dy = e.changedTouches[0].screenY - sy;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0 && currentTab < 5) switchTab(currentTab + 1);
+      else if (dx > 0 && currentTab > 0) switchTab(currentTab - 1);
+    }
+  }, { passive: true });
+
+  function setFilter(f, btn) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('pickDateRow').style.display = f === 'date' ? 'block' : 'none';
+    const map = { today: 'आज का', month: 'इस महीने का', date: 'चुनी तारीख', all: 'अब तक का कुल' };
+    document.getElementById('periodBadge').textContent = map[f];
+    renderAll();
+  }
+
+  function matchesPeriod(d) {
+    if (!d) return false;
+    const t = todayStr();
+    if (currentFilter === 'today') return d === t;
+    if (currentFilter === 'month') return d.slice(0, 7) === t.slice(0, 7);
+    if (currentFilter === 'date') return d === (document.getElementById('customFilterDate').value || t);
+    return true;
+  }
+
   function getCashInBreakdown() {
     const out = [];
     state.entries.forEach(e => {
@@ -657,10 +691,17 @@
     return out;
   }
 
-  function toggleCashBreakdown(){ const b=document.getElementById('cashTraceBox'); b.style.display=b.style.display==='none'?'block':'none'; renderCashBreakdown(); }
-  function renderCashBreakdown(){
-    const list=getCashInBreakdown(), el=document.getElementById('cashTraceList');
-    el.innerHTML = list.length ? list.map(i=>`<div class="trace-item"><div><div style="font-weight:800;font-size:13px;">${i.name}</div><div style="font-size:11px;color:#059669;">${i.tag} • ता.: <b>${i.payDate}</b></div></div><div style="font-weight:900;color:#059669;">+₹${i.amount.toLocaleString('en-IN')}</div></div>`).join('') : '<div style="font-size:12px;">इस तारीख में कोई नकद जमा नहीं है।</div>';
+  function toggleCashBreakdown() {
+    const b = document.getElementById('cashTraceBox');
+    b.style.display = b.style.display === 'none' ? 'block' : 'none';
+    renderCashBreakdown();
+  }
+
+  function renderCashBreakdown() {
+    const list = getCashInBreakdown(), el = document.getElementById('cashTraceList');
+    el.innerHTML = list.length
+      ? list.map(i => `<div class="trace-item"><div><div style="font-weight:800;font-size:13px;">${i.name}</div><div style="font-size:11px;color:#059669;">${i.tag} • ता.: <b>${i.payDate}</b></div></div><div style="font-weight:900;color:#059669;">+₹${i.amount.toLocaleString('en-IN')}</div></div>`).join('')
+      : '<div style="font-size:12px;">इस तारीख में कोई नकद जमा नहीं है।</div>';
   }
 
   function syncCustomWorkDropdown() {
@@ -691,16 +732,14 @@
     const uniqueNames = [...new Set(state.entries.map(e => (e.name || '').trim()).filter(Boolean))];
     dl.innerHTML = uniqueNames.map(n => `<option value="${n}"></option>`).join('');
     const filtered = (q ? uniqueNames.filter(n => n.toLowerCase().includes(q) && n.toLowerCase() !== q) : uniqueNames).slice(0, 6);
-    chips.innerHTML = filtered.map(n => `<button type="button" class="btn-outline" style="padding:3px 9px; font-size:11px; border-radius:14px;" onclick="selectCustSuggestion('${n.replace(/'/g, "\'")}')">👤 ${n}</button>`).join('');
+    chips.innerHTML = filtered.map(n => {
+      const safe = n.replace(/"/g, '&quot;');
+      return `<button type="button" class="btn-outline cust-chip-btn" data-cust="${safe}" style="padding:3px 9px; font-size:11px; border-radius:14px;">👤 ${n}</button>`;
+    }).join('');
   }
 
-  function selectCustSuggestion(nm) {
-    document.getElementById('eName').value = nm;
-    document.getElementById('custSuggestChips').innerHTML = '';
-  }
-
-  function renderAll(){
-    setTheme(state.theme||'classic');
+  function renderAll() {
+    setTheme(state.theme || 'classic');
     renderKuberArt();
     syncCustomWorkDropdown();
     renderCustomerSuggestChips();
@@ -709,53 +748,58 @@
     document.getElementById('dispMantra').textContent = state.mantra || '';
     document.getElementById('dispMarkup').textContent = state.markup ?? 30;
 
-    Object.keys(state.visibility).forEach(k=>{
-      const el=document.getElementById('w-'+k), chk=document.getElementById('vis-'+k);
-      if(el) el.style.display=state.visibility[k]?'':'none';
-      if(chk) chk.checked=!!state.visibility[k];
+    Object.keys(state.visibility).forEach(k => {
+      const el = document.getElementById('w-' + k), chk = document.getElementById('vis-' + k);
+      if (el) el.style.display = state.visibility[k] ? '' : 'none';
+      if (chk) chk.checked = !!state.visibility[k];
     });
     const admKuber = document.getElementById('admKuberPin');
     if (admKuber) admKuber.checked = !!state.visibility.kuberBanner;
 
-    document.getElementById('dispRate').textContent=state.rate;
-    document.getElementById('dispKgRate').textContent=(state.rate*1000).toLocaleString('en-IN');
-    const pe=state.entries.filter(e=>matchesPeriod(e.date)), px=state.expenses.filter(x=>matchesPeriod(x.date)), cb=getCashInBreakdown();
-    const tw=pe.reduce((s,e)=>s+(Number(e.total)||0),0), tin=cb.reduce((s,c)=>s+c.amount,0), tout=px.reduce((s,x)=>s+(Number(x.amount)||0),0);
-    document.getElementById('gallaNet').textContent='₹'+(tin-tout).toLocaleString('en-IN');
-    document.getElementById('gallaIn').textContent='₹'+tin.toLocaleString('en-IN');
-    document.getElementById('gallaOut').textContent='₹'+tout.toLocaleString('en-IN');
-    document.getElementById('kpiWorkTotal').textContent='₹'+tw.toLocaleString('en-IN');
-    document.getElementById('kpiWorkCount').textContent=pe.length+' बिल';
-    document.getElementById('kpiCashIn').textContent='₹'+tin.toLocaleString('en-IN');
-    if(currentFilter==='today' && pe.length===0 && tin>0) document.getElementById('cashTraceBox').style.display='block';
+    document.getElementById('dispRate').textContent = state.rate;
+    document.getElementById('dispKgRate').textContent = (state.rate * 1000).toLocaleString('en-IN');
+    const pe = state.entries.filter(e => matchesPeriod(e.date)), px = state.expenses.filter(x => matchesPeriod(x.date)), cb = getCashInBreakdown();
+    const tw = pe.reduce((s, e) => s + (Number(e.total) || 0), 0), tin = cb.reduce((s, c) => s + c.amount, 0), tout = px.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    document.getElementById('gallaNet').textContent = '₹' + (tin - tout).toLocaleString('en-IN');
+    document.getElementById('gallaIn').textContent = '₹' + tin.toLocaleString('en-IN');
+    document.getElementById('gallaOut').textContent = '₹' + tout.toLocaleString('en-IN');
+    document.getElementById('kpiWorkTotal').textContent = '₹' + tw.toLocaleString('en-IN');
+    document.getElementById('kpiWorkCount').textContent = pe.length + ' बिल';
+    document.getElementById('kpiCashIn').textContent = '₹' + tin.toLocaleString('en-IN');
+    if (currentFilter === 'today' && pe.length === 0 && tin > 0) document.getElementById('cashTraceBox').style.display = 'block';
     renderCashBreakdown();
-    const pkts=state.entries.filter(e=>e.status==='packet'), pAmt=pkts.reduce((s,e)=>s+Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0)),0);
-    document.getElementById('kpiPacketAmt').textContent='₹'+pAmt.toLocaleString('en-IN'); document.getElementById('kpiPacketCount').textContent=pkts.length+' पैकेट →';
-    const uList=state.entries.filter(e=>((Number(e.total)||0)-(Number(e.paid)||0))>0), uAmt=uList.reduce((s,e)=>s+((Number(e.total)||0)-(Number(e.paid)||0)),0);
-    document.getElementById('kpiUdharAmt').textContent='₹'+uAmt.toLocaleString('en-IN'); document.getElementById('kpiUdharCount').textContent=uList.length+' ग्राहक →'; document.getElementById('udharTabTotal').textContent='₹'+uAmt.toLocaleString('en-IN'); document.getElementById('udharDot').style.display=uList.length?'block':'none';
-    document.getElementById('sumSilverWt').textContent=pe.reduce((s,e)=>s+(Number(e.weight)||0),0).toFixed(2)+' g';
-    document.getElementById('sumLabor').textContent='₹'+pe.reduce((s,e)=>s+(Number(e.labor)||0),0).toLocaleString('en-IN');
-    const rec=[...state.entries].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||b.id-a.id).slice(0,5);
-    document.getElementById('recentList').innerHTML=rec.length?rec.map(renderEntryCard).join(''):'<div class="card" style="text-align:center;color:var(--muted);">कोई एंट्री नहीं है</div>';
+    const pkts = state.entries.filter(e => e.status === 'packet'), pAmt = pkts.reduce((s, e) => s + Math.max(0, (Number(e.total) || 0) - (Number(e.paid) || 0)), 0);
+    document.getElementById('kpiPacketAmt').textContent = '₹' + pAmt.toLocaleString('en-IN'); document.getElementById('kpiPacketCount').textContent = pkts.length + ' पैकेट →';
+    const uList = state.entries.filter(e => ((Number(e.total) || 0) - (Number(e.paid) || 0)) > 0), uAmt = uList.reduce((s, e) => s + ((Number(e.total) || 0) - (Number(e.paid) || 0)), 0);
+    document.getElementById('kpiUdharAmt').textContent = '₹' + uAmt.toLocaleString('en-IN'); document.getElementById('kpiUdharCount').textContent = uList.length + ' ग्राहक →'; document.getElementById('udharTabTotal').textContent = '₹' + uAmt.toLocaleString('en-IN'); document.getElementById('udharDot').style.display = uList.length ? 'block' : 'none';
+    document.getElementById('sumSilverWt').textContent = pe.reduce((s, e) => s + (Number(e.weight) || 0), 0).toFixed(2) + ' g';
+    document.getElementById('sumLabor').textContent = '₹' + pe.reduce((s, e) => s + (Number(e.labor) || 0), 0).toLocaleString('en-IN');
+    const rec = [...state.entries].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id)).slice(0, 5);
+    document.getElementById('recentList').innerHTML = rec.length ? rec.map(renderEntryCard).join('') : '<div class="card" style="text-align:center;color:var(--muted);">कोई एंट्री नहीं है</div>';
     renderUdhar(); renderExpenses(); renderHisab();
   }
 
-  function renderEntryCard(e){
+  function renderEntryCard(e) {
     const custName = e.name || e.customerName || e.custName || e.title || 'नाम दर्ज नहीं';
-    const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0));
-    const badge=due>0?`<span class="badge badge-udhar">उधार ₹${due}</span>`:`<span class="badge badge-paid">जमा ₹${Number(e.paid||0).toLocaleString('en-IN')}</span>`;
-    const pkt=e.status==='packet'?`<span class="badge badge-packet">📦 पैकेट</span>`:'';
+    const due = Math.max(0, (Number(e.total) || 0) - (Number(e.paid) || 0));
+    const badge = due > 0 ? `<span class="badge badge-udhar">उधार ₹${due}</span>` : `<span class="badge badge-paid">जमा ₹${Number(e.paid || 0).toLocaleString('en-IN')}</span>`;
+    const pkt = e.status === 'packet' ? `<span class="badge badge-packet">📦 पैकेट</span>` : '';
     const eidStr = String(e.id);
-    return `<div class="entry-item" data-entry-id="${eidStr}"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date||''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item||''} ${e.weight?'• '+e.weight+'g':''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total||0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due>0||e.status==='packet'?`<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-action="jama" data-id="${eidStr}">💵 जमा</button>`:''}<button type="button" class="btn-blue" data-action="edit" data-id="${eidStr}">✏️ एडिट</button>${e.phone?`<button type="button" class="btn-outline" style="padding:4px 7px;font-size:11px;" data-action="wa" data-id="${eidStr}">💬</button>`:''}<button type="button" class="btn-red" data-action="del" data-id="${eidStr}">🗑️</button></div></div></div></div>`;
+    return `<div class="entry-item" data-entry-id="${eidStr}"><div class="entry-head"><div><div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${e.date || ''})</span></div><div style="font-size:12px;color:var(--muted);">${e.item || ''} ${e.weight ? '• ' + e.weight + 'g' : ''}</div><div style="margin-top:4px;">${badge} ${pkt}</div></div><div style="text-align:right;"><div style="font-weight:900;font-size:15px;">₹${Number(e.total || 0).toLocaleString('en-IN')}</div><div style="display:flex;gap:4px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap;">${due > 0 || e.status === 'packet' ? `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-action="jama" data-id="${eidStr}">💵 जमा</button>` : ''}<button type="button" class="btn-blue" data-action="edit" data-id="${eidStr}">✏️ एडिट</button>${e.phone ? `<button type="button" class="btn-outline" style="padding:4px 7px;font-size:11px;" data-action="wa" data-id="${eidStr}">💬</button>` : ''}<button type="button" class="btn-red" data-action="del" data-id="${eidStr}">🗑️</button></div></div></div></div>`;
   }
 
-  // Open Tab 1 directly pre-filled with the selected entry so user can edit in Tab 1
   function startEditEntryInTab(id) {
-    const e = state.entries.find(x => x.id === id);
-    if (!e) return;
-    switchTab(1);
-    document.getElementById('eEditId').value = e.id;
-    document.getElementById('formHeading').textContent = '✏️ एंट्री एडिट करें (Tab 1)';
+    const e = state.entries.find(x => String(x.id) === String(id));
+    if (!e) {
+      toast('⚠️ एंट्री नहीं मिली');
+      return;
+    }
+    currentTab = 1;
+    document.querySelectorAll('.tab-panel').forEach((p, idx) => p.classList.toggle('active', idx === 1));
+    document.querySelectorAll('.nav-item').forEach((n, idx) => n.classList.toggle('active', idx === 1));
+
+    document.getElementById('eEditId').value = String(e.id);
+    document.getElementById('formHeading').textContent = '✏️ एंट्री एडिट करें';
     document.getElementById('cancelFormEditBtn').style.display = 'inline-block';
     document.getElementById('eSubmitBtn').textContent = '✅ बदलाव सेव करें';
 
@@ -780,7 +824,9 @@
     document.getElementById('ePaid').value = e.paid ?? 0;
     document.getElementById('eStatus').value = e.status || 'delivered';
     document.getElementById('eNote').value = e.note || '';
+    renderCustomerSuggestChips();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast('✏️ ' + (e.name || 'एंट्री') + ' एडिट के लिए खुल गई');
   }
 
   function resetEntryForm() {
@@ -788,37 +834,37 @@
     document.getElementById('formHeading').textContent = '➕ नया काम / बिल एंट्री';
     document.getElementById('cancelFormEditBtn').style.display = 'none';
     document.getElementById('eSubmitBtn').textContent = '💾 बिल सेव करें';
-    ['eName','ePhone','eWeight','ePaid','eTotal','eNote'].forEach(id => document.getElementById(id).value = '');
+    ['eName', 'ePhone', 'eWeight', 'ePaid', 'eTotal', 'eNote'].forEach(id => document.getElementById(id).value = '');
     document.getElementById('eDate').value = todayStr();
     document.getElementById('eRate').value = state.rate;
     document.getElementById('eLabor').value = 300;
     renderCustomerSuggestChips();
   }
 
-  function renderHisab(){
-    const q=(document.getElementById('searchHisab').value||'').toLowerCase(), mode=document.getElementById('hisabSortMode').value, fD=document.getElementById('hisabFromDate').value, tD=document.getElementById('hisabToDate').value;
-    let list=state.entries.filter(e=>{
+  function renderHisab() {
+    const q = (document.getElementById('searchHisab').value || '').toLowerCase(), mode = document.getElementById('hisabSortMode').value, fD = document.getElementById('hisabFromDate').value, tD = document.getElementById('hisabToDate').value;
+    let list = state.entries.filter(e => {
       const nm = e.name || e.customerName || e.custName || '';
-      return (!q||(nm+' '+(e.item||'')+' '+(e.date||'')).toLowerCase().includes(q))&&(!fD||(e.date||'')>=fD)&&(!tD||(e.date||'')<=tD);
+      return (!q || (nm + ' ' + (e.item || '') + ' ' + (e.date || '')).toLowerCase().includes(q)) && (!fD || (e.date || '') >= fD) && (!tD || (e.date || '') <= tD);
     });
-    list.sort((a,b)=>mode==='date_asc'?((a.date||'').localeCompare(b.date||'')||a.id-b.id):((b.date||'').localeCompare(a.date||'')||b.id-a.id));
-    const c=document.getElementById('hisabList');
-    if(!list.length){ c.innerHTML='<div class="card" style="text-align:center;color:var(--muted);">कोई रिकॉर्ड नहीं</div>'; return; }
-    if(mode==='date_group'){
-      const g={}; list.forEach(e=>{ const dk=e.date||'अज्ञात तारीख'; (g[dk]=g[dk]||[]).push(e); });
-      c.innerHTML=Object.keys(g).sort((a,b)=>b.localeCompare(a)).map(d=>`<div class="date-group-header"><span>📅 ${d}</span><span>₹${g[d].reduce((s,x)=>s+(Number(x.total)||0),0).toLocaleString('en-IN')}</span></div>${g[d].map(renderEntryCard).join('')}`).join('');
-    } else c.innerHTML=list.map(renderEntryCard).join('');
+    list.sort((a, b) => mode === 'date_asc' ? ((a.date || '').localeCompare(b.date || '') || Number(a.id) - Number(b.id)) : ((b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id)));
+    const c = document.getElementById('hisabList');
+    if (!list.length) { c.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">कोई रिकॉर्ड नहीं</div>'; return; }
+    if (mode === 'date_group') {
+      const g = {}; list.forEach(e => { const dk = e.date || 'अज्ञात तारीख'; (g[dk] = g[dk] || []).push(e); });
+      c.innerHTML = Object.keys(g).sort((a, b) => b.localeCompare(a)).map(d => `<div class="date-group-header"><span>📅 ${d}</span><span>₹${g[d].reduce((s, x) => s + (Number(x.total) || 0), 0).toLocaleString('en-IN')}</span></div>${g[d].map(renderEntryCard).join('')}`).join('');
+    } else c.innerHTML = list.map(renderEntryCard).join('');
   }
-  function renderUdhar(){ const l=state.entries.filter(e=>((Number(e.total)||0)-(Number(e.paid)||0))>0).sort((a,b)=>(b.date||'').localeCompare(a.date||'')); document.getElementById('udharList').innerHTML=l.length?l.map(renderEntryCard).join(''):'<div class="card" style="text-align:center;color:var(--muted);">कोई उधार नहीं है</div>'; }
-  function renderExpenses(){ const l=[...state.expenses].sort((a,b)=>(b.date||'').localeCompare(a.date||'')); document.getElementById('expenseList').innerHTML=l.map(x=>`<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${x.desc}</div><div style="font-size:11px;color:var(--muted);">📅 ${x.date||''}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--red);">-₹${Number(x.amount||0).toLocaleString('en-IN')}</strong><button class="btn-red" onclick="deleteExpense(${x.id})">🗑️</button></div></div>`).join(''); }
-  function autoFillRate(){ const v=document.getElementById('eItem').value; if(v.includes('300')) document.getElementById('eLabor').value=300; else if(v.includes('500')) document.getElementById('eLabor').value=500; else if(v.includes('600')) document.getElementById('eLabor').value=600; calcEntryTotal(); }
-  function calcEntryTotal(){ const m=document.getElementById('eMetal').value, w=parseFloat(document.getElementById('eWeight').value)||0, r=parseFloat(document.getElementById('eRate').value)||state.rate, l=parseFloat(document.getElementById('eLabor').value)||0, mk=Number(state.markup??30); document.getElementById('eTotal').value=(m==='silver_own'?Math.round(w*(r+mk)):0)+l; }
+  function renderUdhar() { const l = state.entries.filter(e => ((Number(e.total) || 0) - (Number(e.paid) || 0)) > 0).sort((a, b) => (b.date || '').localeCompare(a.date || '')); document.getElementById('udharList').innerHTML = l.length ? l.map(renderEntryCard).join('') : '<div class="card" style="text-align:center;color:var(--muted);">कोई उधार नहीं है</div>'; }
+  function renderExpenses() { const l = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '')); document.getElementById('expenseList').innerHTML = l.map(x => `<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-weight:800;">${x.desc}</div><div style="font-size:11px;color:var(--muted);">📅 ${x.date || ''}</div></div><div style="display:flex;align-items:center;gap:8px;"><strong style="color:var(--red);">-₹${Number(x.amount || 0).toLocaleString('en-IN')}</strong><button type="button" class="btn-red" onclick="deleteExpense(${x.id})">🗑️</button></div></div>`).join(''); }
+  function autoFillRate() { const v = document.getElementById('eItem').value; if (v.includes('300')) document.getElementById('eLabor').value = 300; else if (v.includes('500')) document.getElementById('eLabor').value = 500; else if (v.includes('600')) document.getElementById('eLabor').value = 600; calcEntryTotal(); }
+  function calcEntryTotal() { const m = document.getElementById('eMetal').value, w = parseFloat(document.getElementById('eWeight').value) || 0, r = parseFloat(document.getElementById('eRate').value) || state.rate, l = parseFloat(document.getElementById('eLabor').value) || 0, mk = Number(state.markup ?? 30); document.getElementById('eTotal').value = (m === 'silver_own' ? Math.round(w * (r + mk)) : 0) + l; }
 
-  function saveEntry(){
-    const name=document.getElementById('eName').value.trim(); if(!name) return toast('⚠️ नाम लिखें');
+  function saveEntry() {
+    const name = document.getElementById('eName').value.trim(); if (!name) return toast('⚠️ नाम लिखें');
     const dateVal = document.getElementById('eDate').value || todayStr();
-    const paid=Number(document.getElementById('ePaid').value)||0, wt=parseFloat(document.getElementById('eWeight').value)||0, metal=document.getElementById('eMetal').value;
-    const totalVal = Number(document.getElementById('eTotal').value)||0;
+    const paid = Number(document.getElementById('ePaid').value) || 0, wt = parseFloat(document.getElementById('eWeight').value) || 0, metal = document.getElementById('eMetal').value;
+    const totalVal = Number(document.getElementById('eTotal').value) || 0;
     const editIdVal = document.getElementById('eEditId').value;
 
     if (editIdVal) {
@@ -831,10 +877,10 @@
         target.item = document.getElementById('eItem').value;
         target.metal = metal;
         target.weight = wt;
-        target.rate = Number(document.getElementById('eRate').value)||state.rate;
-        target.labor = Number(document.getElementById('eLabor').value)||0;
+        target.rate = Number(document.getElementById('eRate').value) || state.rate;
+        target.labor = Number(document.getElementById('eLabor').value) || 0;
         target.total = totalVal;
-        if (state.payments.filter(p => p.entryId === target.id).length === 0) {
+        if (state.payments.filter(p => String(p.entryId) === String(target.id)).length === 0) {
           target.initialPaid = paid;
         } else if (paid !== prevPaid) {
           target.initialPaid = Math.max(0, (Number(target.initialPaid) || 0) + (paid - prevPaid));
@@ -852,57 +898,91 @@
     }
 
     state.entries.push({
-      id:Date.now(),
+      id: Date.now(),
       date: dateVal,
       name,
-      phone:document.getElementById('ePhone').value.trim(),
-      item:document.getElementById('eItem').value,
+      phone: document.getElementById('ePhone').value.trim(),
+      item: document.getElementById('eItem').value,
       metal,
-      weight:wt,
-      rate:Number(document.getElementById('eRate').value)||state.rate,
-      labor:Number(document.getElementById('eLabor').value)||0,
-      total:totalVal,
-      initialPaid:paid,
+      weight: wt,
+      rate: Number(document.getElementById('eRate').value) || state.rate,
+      labor: Number(document.getElementById('eLabor').value) || 0,
+      total: totalVal,
+      initialPaid: paid,
       paid,
-      status:document.getElementById('eStatus').value,
-      note:document.getElementById('eNote').value.trim()
+      status: document.getElementById('eStatus').value,
+      note: document.getElementById('eNote').value.trim()
     });
-    if(metal==='silver_own' && wt>0) state.silverStock=Math.max(0,+(state.silverStock-wt).toFixed(2));
+    if (metal === 'silver_own' && wt > 0) state.silverStock = Math.max(0, +(state.silverStock - wt).toFixed(2));
     saveState(); resetEntryForm(); toast('✅ बिल सेव हो गया'); switchTab(0);
   }
 
-  function deleteEntry(id){ if(!confirm('डिलीट करें?')) return; state.entries=state.entries.filter(e=>e.id!==id); state.payments=state.payments.filter(p=>p.entryId!==id); saveState(); renderAll(); }
-  function openJamaModal(id){ const e=state.entries.find(x=>x.id===id); if(!e) return; const custName = e.name || e.customerName || e.custName || 'ग्राहक'; const due=Math.max(0,(Number(e.total)||0)-(Number(e.paid)||0)); document.getElementById('jamaEntryId').value=id; document.getElementById('jamaCustInfo').textContent=`${custName} • बकाया: ₹${due}`; document.getElementById('jamaDate').value=todayStr(); document.getElementById('jamaAmt').value=due; document.getElementById('jamaDeliverCheck').checked=e.status==='packet'; document.getElementById('jamaModal').classList.add('open'); }
-  function submitJama(){ const id=Number(document.getElementById('jamaEntryId').value), e=state.entries.find(x=>x.id===id); if(!e) return; const amt=Number(document.getElementById('jamaAmt').value)||0, d=document.getElementById('jamaDate').value||todayStr(); const custName = e.name || e.customerName || e.custName || 'ग्राहक'; if(amt>0){ e.paid=(Number(e.paid)||0)+amt; state.payments.push({id:Date.now(),entryId:e.id,custName,date:d,amount:amt,note:e.item}); } if(document.getElementById('jamaDeliverCheck').checked) e.status='delivered'; saveState(); closeModal('jamaModal'); renderAll(); toast('✅ जमा हो गया'); }
-  function saveExpense(){ const amt=Number(document.getElementById('expAmt').value)||0, desc=document.getElementById('expDesc').value.trim(); if(!amt||!desc) return toast('⚠️ विवरण लिखें'); state.expenses.push({id:Date.now(),date:document.getElementById('expDate').value||todayStr(),amount:amt,desc}); saveState(); document.getElementById('expAmt').value=''; document.getElementById('expDesc').value=''; renderAll(); }
-  function deleteExpense(id){ state.expenses=state.expenses.filter(x=>x.id!==id); saveState(); renderAll(); }
-  function promptSilverRate(){ const r=prompt('चांदी भाव (₹/g):', state.rate); if(r && !isNaN(r)){ state.rate=Number(r); document.getElementById('eRate').value=state.rate; saveState(); renderAll(); } }
-  function toggleWidget(k){ state.visibility[k]=document.getElementById('vis-'+k).checked; saveState(); renderAll(); }
-  function toggleWidgetFromAdmin(k, checked){ state.visibility[k]=checked; saveState(); renderAll(); }
+  function deleteEntry(id) {
+    if (!confirm('डिलीट करें?')) return;
+    state.entries = state.entries.filter(e => String(e.id) !== String(id));
+    state.payments = state.payments.filter(p => String(p.entryId) !== String(id));
+    saveState();
+    renderAll();
+  }
 
-  async function saveBackupInMBLaserFolder(){
+  function openJamaModal(id) {
+    const e = state.entries.find(x => String(x.id) === String(id));
+    if (!e) return;
+    const custName = e.name || e.customerName || e.custName || 'ग्राहक';
+    const due = Math.max(0, (Number(e.total) || 0) - (Number(e.paid) || 0));
+    document.getElementById('jamaEntryId').value = e.id;
+    document.getElementById('jamaCustInfo').textContent = `${custName} • बकाया: ₹${due}`;
+    document.getElementById('jamaDate').value = todayStr();
+    document.getElementById('jamaAmt').value = due;
+    document.getElementById('jamaDeliverCheck').checked = e.status === 'packet';
+    document.getElementById('jamaModal').classList.add('open');
+  }
+
+  function submitJama() {
+    const id = document.getElementById('jamaEntryId').value, e = state.entries.find(x => String(x.id) === String(id));
+    if (!e) return;
+    const amt = Number(document.getElementById('jamaAmt').value) || 0, d = document.getElementById('jamaDate').value || todayStr();
+    const custName = e.name || e.customerName || e.custName || 'ग्राहक';
+    if (amt > 0) {
+      e.paid = (Number(e.paid) || 0) + amt;
+      state.payments.push({ id: Date.now(), entryId: e.id, custName, date: d, amount: amt, note: e.item });
+    }
+    if (document.getElementById('jamaDeliverCheck').checked) e.status = 'delivered';
+    saveState(); closeModal('jamaModal'); renderAll(); toast('✅ जमा हो गया');
+  }
+
+  function saveExpense() { const amt = Number(document.getElementById('expAmt').value) || 0, desc = document.getElementById('expDesc').value.trim(); if (!amt || !desc) return toast('⚠️ विवरण लिखें'); state.expenses.push({ id: Date.now(), date: document.getElementById('expDate').value || todayStr(), amount: amt, desc }); saveState(); document.getElementById('expAmt').value = ''; document.getElementById('expDesc').value = ''; renderAll(); }
+  function deleteExpense(id) { state.expenses = state.expenses.filter(x => String(x.id) !== String(id)); saveState(); renderAll(); }
+  function promptSilverRate() { const r = prompt('चांदी भाव (₹/g):', state.rate); if (r && !isNaN(r)) { state.rate = Number(r); document.getElementById('eRate').value = state.rate; saveState(); renderAll(); } }
+  function toggleWidget(k) { state.visibility[k] = document.getElementById('vis-' + k).checked; saveState(); renderAll(); }
+  function toggleWidgetFromAdmin(k, checked) { state.visibility[k] = checked; saveState(); renderAll(); }
+
+  async function saveBackupInMBLaserFolder() {
     const fileName = `MB_Laser_Backup_${todayStr()}.json`;
-    const payload = JSON.stringify({ ...state, _backupFolderTarget: 'Downloads/mb laser' }, null, 2);
+    const payload = JSON.stringify({ ...state, _backupFolder: 'Downloads/mb laser' }, null, 2);
     const info = document.getElementById('backupSaveInfo');
     info.style.display = 'block';
 
-    if('showDirectoryPicker' in window){
-      try{
-        const root = await window.showDirectoryPicker({ id: 'mb_laser_downloads', startIn: 'downloads', mode: 'readwrite' });
-        let targetParent = root;
-        try {
-          const dlSub = await root.getDirectoryHandle('Downloads', { create: false });
-          targetParent = dlSub;
-        } catch (_) {}
-        const mbFolder = await targetParent.getDirectoryHandle('mb laser', { create: true });
-        const fh = await mbFolder.getFileHandle(fileName, { create: true });
+    if ('showDirectoryPicker' in window) {
+      try {
+        const root = await window.showDirectoryPicker({ id: 'mb_laser_downloads_root', startIn: 'downloads', mode: 'readwrite' });
+        let parentDir = root;
+        if (root.name.toLowerCase() !== 'downloads') {
+          try {
+            parentDir = await root.getDirectoryHandle('Downloads', { create: false });
+          } catch (_) {
+            parentDir = root;
+          }
+        }
+        const mbLaserDir = await parentDir.getDirectoryHandle('mb laser', { create: true });
+        const fh = await mbLaserDir.getFileHandle(fileName, { create: true });
         const w = await fh.createWritable();
         await w.write(payload);
         await w.close();
-        info.textContent = `✅ सेव हो गया: ${root.name} / mb laser / ${fileName}`;
-        toast('✅ mb laser फोल्डर में बैकअप सेव!');
+        info.textContent = `✅ सेव हो गया: Downloads / mb laser / ${fileName}`;
+        toast('✅ Downloads के अंदर mb laser फोल्डर में बैकअप सेव!');
         return;
-      }catch(e){
+      } catch (e) {
         if (e && e.name === 'AbortError') {
           info.textContent = 'ℹ️ फोल्डर चयन रद्द किया गया — नीचे से सीधे Downloads में भी सेव कर सकते हैं।';
           return;
@@ -911,12 +991,12 @@
     }
 
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([payload], {type:'application/json'}));
+    a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
     a.download = `mb_laser_${fileName}`;
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { document.body.removeChild(a); }, 400);
-    info.textContent = `✅ Downloads में सेव: mb_laser_${fileName} (यदि Downloads में "mb laser" फोल्डर बना है तो वहाँ मूव कर लें)`;
+    info.textContent = `✅ Downloads में सेव: mb_laser_${fileName} (Downloads के "mb laser" फोल्डर में रख लें)`;
     toast('✅ बैकअप फ़ाइल सेव हो गई!');
   }
 
@@ -966,24 +1046,24 @@
     });
   }
 
-  function restoreFromFile(ev){
+  function restoreFromFile(ev) {
     const f = ev.target.files[0];
-    if(!f) return;
+    if (!f) return;
     const r = new FileReader();
     r.onload = e => {
-      try{
+      try {
         let rawText = e.target.result.trim();
         let d = null;
-        if(rawText.startsWith('{') || rawText.startsWith('[')){
+        if (rawText.startsWith('{') || rawText.startsWith('[')) {
           d = JSON.parse(rawText);
         } else {
           const match = rawText.match(/const\s+state\s*=\s*(\{[\s\S]*?\});/);
-          if(match) {
+          if (match) {
             try { d = JSON.parse(match[1]); }
-            catch(_) { d = (new Function('return ' + match[1]))(); }
+            catch (_) { d = (new Function('return ' + match[1]))(); }
           }
         }
-        if(!d) return toast('⚠️ यह सही MB Laser बैकअप फ़ाइल नहीं है');
+        if (!d) return toast('⚠️ यह सही MB Laser बैकअप फ़ाइल नहीं है');
 
         const rawEntries = Array.isArray(d) ? d : (d.entries || d.bills || d.records || []);
         const cleanedEntries = normalizeEntries(rawEntries);
@@ -1007,7 +1087,7 @@
         renderAll();
         closeModal('backupModal');
         toast(`✅ ${cleanedEntries.length} ग्राहकों के नाम व पूरे पैसे Restore हो गए!`);
-      }catch(err){
+      } catch (err) {
         toast('⚠️ फ़ाइल पढ़ने में त्रुटि');
       }
       ev.target.value = '';
@@ -1015,17 +1095,27 @@
     r.readAsText(f);
   }
 
-  function sendBackupWhatsApp(){ window.location.href=`whatsapp://send?text=${encodeURIComponent(`*${state.shopTitle}*
+  function sendBackupWhatsApp() {
+    window.location.href = `whatsapp://send?text=${encodeURIComponent(`*${state.shopTitle}*
 कुल बिल: ${state.entries.length}
-चांदी भाव: ₹${state.rate}/g`)}`; }
-  function sendCustWhatsApp(id){ const e=state.entries.find(x=>x.id===id); if(!e) return; const p=(e.phone||'').replace(/\D/g,''), fp=p.length===10?'91'+p:p; const custName = e.name || e.customerName || e.custName || 'ग्राहक'; window.location.href=`whatsapp://send?phone=${fp}&text=${encodeURIComponent(`नमस्ते ${custName} जी, ${state.shopTitle} से ऑर्डर (${e.item}) कुल ₹${e.total}, जमा ₹${e.paid}, बकाया ₹${Math.max(0,e.total-e.paid)}`)}`; }
-  function openBackupModal(){ document.getElementById('backupModal').classList.add('open'); }
-
-  function openAdminModal(){
-    document.getElementById('adminModal').classList.add('open');
-    setTimeout(()=>document.getElementById('adminPinInput').focus(),150);
+चांदी भाव: ₹${state.rate}/g`)}`;
   }
-  function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+  function sendCustWhatsApp(id) {
+    const e = state.entries.find(x => String(x.id) === String(id));
+    if (!e) return;
+    const p = (e.phone || '').replace(/\D/g, ''), fp = p.length === 10 ? '91' + p : p;
+    const custName = e.name || e.customerName || e.custName || 'ग्राहक';
+    window.location.href = `whatsapp://send?phone=${fp}&text=${encodeURIComponent(`नमस्ते ${custName} जी, ${state.shopTitle} से ऑर्डर (${e.item}) कुल ₹${e.total}, जमा ₹${e.paid}, बकाया ₹${Math.max(0, e.total - e.paid)}`)}`;
+  }
+
+  function openBackupModal() { document.getElementById('backupModal').classList.add('open'); }
+
+  function openAdminModal() {
+    document.getElementById('adminModal').classList.add('open');
+    setTimeout(() => document.getElementById('adminPinInput').focus(), 150);
+  }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
   function renderAdminCustomNotes() {
     const el = document.getElementById('customTabNotesList');
@@ -1063,25 +1153,25 @@
     renderAdminCustomNotes();
   }
 
-  function unlockAdmin(){
-    if(document.getElementById('adminPinInput').value.trim()===state.pin){
-      document.getElementById('adminLockScreen').style.display='none';
-      document.getElementById('adminContent').style.display='block';
+  function unlockAdmin() {
+    if (document.getElementById('adminPinInput').value.trim() === state.pin) {
+      document.getElementById('adminLockScreen').style.display = 'none';
+      document.getElementById('adminContent').style.display = 'block';
       document.getElementById('edShopTitle').value = state.shopTitle || '';
       document.getElementById('edShopSub').value = state.shopSub || '';
       document.getElementById('edMantra').value = state.mantra || '';
       document.getElementById('edRate').value = state.rate ?? 159;
       document.getElementById('edMarkup').value = state.markup ?? 30;
       document.getElementById('admKuberPin').checked = !!state.visibility.kuberBanner;
-      document.getElementById('adminSilverStock').textContent=state.silverStock+' g';
+      document.getElementById('adminSilverStock').textContent = state.silverStock + ' g';
       renderAdminCustomNotes();
-      const pk=state.entries.filter(e=>e.status==='packet');
-      document.getElementById('adminPacketList').innerHTML=pk.length?pk.map(p=>`<div>📦 <b>${p.name||'ग्राहक'}</b> - ${p.item}</div>`).join(''):'कोई पैकेट नहीं';
+      const pk = state.entries.filter(e => e.status === 'packet');
+      document.getElementById('adminPacketList').innerHTML = pk.length ? pk.map(p => `<div>📦 <b>${p.name || 'ग्राहक'}</b> - ${p.item}</div>`).join('') : 'कोई पैकेट नहीं';
       toast('🔓 Admin Studio खुल गया');
     } else toast('❌ गलत PIN');
   }
 
-  function saveAdminShopEdit(){
+  function saveAdminShopEdit() {
     state.shopTitle = document.getElementById('edShopTitle').value.trim() || 'MB Laser Creations';
     state.shopSub = document.getElementById('edShopSub').value.trim();
     state.mantra = document.getElementById('edMantra').value.trim();
@@ -1093,19 +1183,29 @@
     toast('✅ दुकान व होम स्क्रीन के सारे बदलाव सेव!');
   }
 
-  function updateSilverStock(){ const v=parseFloat(document.getElementById('stockAddWt').value)||0; state.silverStock=+(state.silverStock+v).toFixed(2); saveState(); document.getElementById('adminSilverStock').textContent=state.silverStock+' g'; document.getElementById('stockAddWt').value=''; toast('✅ चांदी स्टॉक अपडेट'); }
-  function changeAdminPin(){ const np=document.getElementById('newAdminPin').value.trim(); if(np.length<4) return toast('⚠️ 4 अंक का PIN लिखें'); state.pin=np; saveState(); toast('✅ PIN सेव'); }
-  function startVoiceEntry(){ const SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR) return toast('⚠️ वॉइस सपोर्ट नहीं'); const r=new SR(); r.lang='hi-IN'; r.onresult=e=>{ switchTab(1); document.getElementById('eNote').value=e.results[0][0].transcript; }; r.start(); }
-  function printHisab(){ window.print(); }
+  function updateSilverStock() { const v = parseFloat(document.getElementById('stockAddWt').value) || 0; state.silverStock = +(state.silverStock + v).toFixed(2); saveState(); document.getElementById('adminSilverStock').textContent = state.silverStock + ' g'; document.getElementById('stockAddWt').value = ''; toast('✅ चांदी स्टॉक अपडेट'); }
+  function changeAdminPin() { const np = document.getElementById('newAdminPin').value.trim(); if (np.length < 4) return toast('⚠️ 4 अंक का PIN लिखें'); state.pin = np; saveState(); toast('✅ PIN सेव'); }
+  function startVoiceEntry() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return toast('⚠️ वॉइस सपोर्ट नहीं'); const r = new SR(); r.lang = 'hi-IN'; r.onresult = e => { switchTab(1); document.getElementById('eNote').value = e.results[0][0].transcript; }; r.start(); }
+  function printHisab() { window.print(); }
 
+  document.addEventListener('click', function (ev) {
+    const chip = ev.target.closest('.cust-chip-btn[data-cust]');
+    if (chip) {
+      ev.preventDefault();
+      document.getElementById('eName').value = chip.getAttribute('data-cust') || '';
+      document.getElementById('custSuggestChips').innerHTML = '';
+      return;
+    }
 
-  document.addEventListener('click', function(ev) {
     const btn = ev.target.closest('button[data-action][data-id]');
     if (!btn) return;
     const action = btn.getAttribute('data-action');
     const rawId = btn.getAttribute('data-id');
     const found = state.entries.find(x => String(x.id) === String(rawId));
-    if (!found) return;
+    if (!found) {
+      toast('⚠️ एंट्री का रिकॉर्ड नहीं मिला');
+      return;
+    }
     ev.preventDefault();
     ev.stopPropagation();
     if (action === 'edit') startEditEntryInTab(found.id);
@@ -1116,10 +1216,10 @@
 
   loadState();
   state.entries = normalizeEntries(state.entries);
-  document.getElementById('eDate').value=todayStr();
-  document.getElementById('expDate').value=todayStr();
-  document.getElementById('customFilterDate').value=todayStr();
-  document.getElementById('eRate').value=state.rate;
+  document.getElementById('eDate').value = todayStr();
+  document.getElementById('expDate').value = todayStr();
+  document.getElementById('customFilterDate').value = todayStr();
+  document.getElementById('eRate').value = state.rate;
   renderAll();
 </script>
 </body>
