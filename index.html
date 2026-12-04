@@ -26,14 +26,60 @@
     --muted: #64748b;
     --border: #e2e8f0;
   }
+
+  /* THEMES */
+  body[data-theme="dark"] {
+    --bg: #090d16;
+    --card: #111827;
+    --navy: #030712;
+    --navy-light: #1f2937;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #1f2937;
+    --green-bg: rgba(5,150,105,0.18);
+    --red-bg: rgba(220,38,38,0.18);
+    --blue-bg: rgba(37,99,235,0.18);
+  }
+  body[data-theme="royal"] {
+    --bg: #fdf8ee;
+    --card: #fffdf9;
+    --navy: #3b0a2a;
+    --navy-light: #58113f;
+    --gold: #b45309;
+    --text: #29071d;
+    --muted: #7c4d6b;
+    --border: #f3d8e8;
+  }
+  body[data-theme="emerald"] {
+    --bg: #ecfdf5;
+    --card: #ffffff;
+    --navy: #064e3b;
+    --navy-light: #065f46;
+    --gold: #d97706;
+    --text: #022c22;
+    --muted: #047857;
+    --border: #a7f3d0;
+  }
+  body[data-theme="saffron"] {
+    --bg: #fff7ed;
+    --card: #ffffff;
+    --navy: #7c2d12;
+    --navy-light: #9a3412;
+    --gold: #ea580c;
+    --text: #431407;
+    --muted: #9a3412;
+    --border: #fed7aa;
+  }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding-bottom: 86px;
+    padding-bottom: 88px;
     overflow-x: hidden;
+    transition: background 0.25s, color 0.25s;
   }
   .mantra {
     background: #090d16;
@@ -54,7 +100,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
   }
   .brand { display: flex; align-items: center; gap: 9px; }
   .logo-badge {
@@ -85,8 +131,31 @@
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0.4; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
+  /* KUBER JI BLESSING BANNER */
+  .kuber-banner {
+    background: linear-gradient(135deg, #451a03 0%, #78350f 55%, #92400e 100%);
+    border: 1.5px solid #f59e0b;
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fef3c7;
+    box-shadow: 0 4px 12px rgba(180,83,9,0.22);
+  }
+  .kuber-art {
+    width: 62px; height: 62px; flex-shrink: 0; border-radius: 14px;
+    background: radial-gradient(circle at 50% 35%, #fde68a, #d97706 75%, #78350f);
+    border: 2px solid #fbbf24;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(251,191,36,0.45);
+  }
+  .kuber-title { font-weight: 900; font-size: 14px; color: #fbbf24; }
+  .kuber-mantra { font-size: 11px; color: #fde68a; line-height: 1.35; margin-top: 2px; }
+
   .filter-bar {
-    display: flex; gap: 6px; background: #fff; padding: 5px;
+    display: flex; gap: 6px; background: var(--card); padding: 5px;
     border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px;
   }
   .filter-btn {
@@ -101,60 +170,60 @@
     box-shadow: 0 1px 4px rgba(15,23,42,0.04);
   }
   .galla-card {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
     color: #fff; border-radius: 18px; padding: 16px; margin-bottom: 12px;
-    border: 1px solid #334155; cursor: pointer; position: relative;
+    border: 1px solid rgba(251,191,36,0.3); cursor: pointer; position: relative;
   }
   .galla-top { display: flex; justify-content: space-between; align-items: center; }
   .galla-label { color: #fbbf24; font-size: 13px; font-weight: 700; }
-  .galla-tag { background: rgba(255,255,255,0.1); padding: 3px 10px; border-radius: 12px; font-size: 11px; color: #e2e8f0; }
+  .galla-tag { background: rgba(255,255,255,0.12); padding: 3px 10px; border-radius: 12px; font-size: 11px; color: #e2e8f0; }
   .galla-amt { font-size: 32px; font-weight: 900; margin: 8px 0 10px; letter-spacing: -0.5px; }
-  .galla-foot { display: flex; justify-content: space-between; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 8px; }
+  .galla-foot { display: flex; justify-content: space-between; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; }
 
   .rate-card {
-    background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
+    background: #fffbeb; border: 1px solid #fde68a; border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; color: #78350f;
   }
   .rate-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .rate-val { font-size: 22px; font-weight: 900; color: #b45309; }
   .btn-dark { background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
-  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .btn-green { background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .btn-red { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; border-radius: 8px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
 
   .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
   .kpi-box {
-    background: #fff; border: 1px solid var(--border); border-radius: 15px; padding: 12px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--border); border-radius: 15px; padding: 12px; cursor: pointer;
   }
-  .kpi-box.green { background: #ecfdf5; border-color: #a7f3d0; }
-  .kpi-box.amber { background: #fffbeb; border-color: #fde68a; }
-  .kpi-box.red { background: #fef2f2; border-color: #fecaca; }
+  .kpi-box.green { background: var(--green-bg); border-color: #6ee7b7; }
+  .kpi-box.amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+  .kpi-box.red { background: var(--red-bg); border-color: #fca5a5; }
   .kpi-title { font-size: 12px; font-weight: 700; color: var(--muted); }
   .kpi-num { font-size: 21px; font-weight: 900; margin: 5px 0 3px; color: var(--text); }
   .kpi-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
 
   .cash-trace-box {
-    background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 14px; padding: 12px; margin-bottom: 12px;
+    background: var(--green-bg); border: 1.5px solid #34d399; border-radius: 14px; padding: 12px; margin-bottom: 12px;
   }
-  .cash-trace-title { font-size: 13px; font-weight: 800; color: #166534; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .cash-trace-title { font-size: 13px; font-weight: 800; color: #059669; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
   .trace-item {
-    background: #fff; border: 1px solid #dcfce7; border-radius: 10px; padding: 9px 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px;
     margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
 
   .form-group { margin-bottom: 10px; }
-  label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+  label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
   input, select, textarea {
-    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
-    font-size: 14px; font-family: inherit; background: #fff; color: var(--text);
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    font-size: 14px; font-family: inherit; background: var(--card); color: var(--text);
   }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,158,11,0.15); }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
   .entry-item {
-    background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 9px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 9px;
   }
   .entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
@@ -162,9 +231,17 @@
   .badge-udhar { background: #fee2e2; color: #991b1b; }
   .badge-packet { background: #fef3c7; color: #92400e; }
   .date-group-header {
-    background: #e2e8f0; color: #1e293b; font-weight: 800; font-size: 12px;
+    background: var(--navy); color: #fbbf24; font-weight: 800; font-size: 12px;
     padding: 6px 12px; border-radius: 8px; margin: 12px 0 8px; display: flex; justify-content: space-between;
   }
+
+  .theme-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  .theme-chip {
+    border: 2px solid var(--border); border-radius: 12px; padding: 8px 4px; text-align: center;
+    font-size: 11px; font-weight: 800; cursor: pointer; background: var(--card); color: var(--text);
+  }
+  .theme-chip.active { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,0.3); }
+  .theme-swatch { width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 4px; border: 1px solid rgba(0,0,0,0.15); }
 
   .toggle-row {
     display: flex; justify-content: space-between; align-items: center;
@@ -185,16 +262,16 @@
   input:checked + .slider:before { transform: translateX(21px); }
 
   .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
     border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr);
-    padding: 6px 2px 8px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    padding: 6px 2px 8px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
   }
   .nav-item {
     border: none; background: transparent; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: 3px; font-size: 10.5px;
     font-weight: 700; color: var(--muted); cursor: pointer; padding: 2px; position: relative;
   }
-  .nav-item.active { color: #b45309; }
+  .nav-item.active { color: #d97706; }
   .nav-icon { font-size: 18px; line-height: 1; }
   .nav-item.plus-btn .nav-icon {
     background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a;
@@ -204,23 +281,23 @@
   .nav-dot { position: absolute; top: 1px; right: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
 
   .modal-backdrop {
-    position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 90;
+    position: fixed; inset: 0; background: rgba(15,23,42,0.7); z-index: 90;
     display: none; align-items: flex-end; justify-content: center;
   }
   .modal-backdrop.open { display: flex; }
   .modal-sheet {
-    background: #fff; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+    background: var(--card); color: var(--text); width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
     border-radius: 20px 20px 0 0; padding: 16px; animation: slideUp 0.2s ease;
   }
   @keyframes slideUp { from { transform: translateY(40px); } to { transform: translateY(0); } }
   .toast {
     position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fbbf24; padding: 9px 16px; border-radius: 20px;
-    font-size: 12.5px; font-weight: 700; z-index: 120; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    font-size: 12.5px; font-weight: 700; z-index: 120; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
   }
 </style>
 </head>
-<body>
+<body data-theme="classic">
 
 <div class="mantra">ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः</div>
 
@@ -233,7 +310,7 @@
     </div>
   </div>
   <div class="top-actions">
-    <button class="pill-btn live" onclick="openBackupModal()"><span class="dot"></span> 💾 लोकल</button>
+    <button class="pill-btn live" onclick="openBackupModal()"><span class="dot"></span> 💾 बैकअप</button>
     <button class="pill-btn" onclick="openAdminModal()">🔐 Admin</button>
   </div>
 </div>
@@ -242,8 +319,49 @@
 
 <div class="container" id="swipeArea">
 
-  <!-- TAB 0: सान्श (HOME) -->
+  <!-- TAB 0: सारांश (HOME) -->
   <div id="tab-0" class="tab-panel active">
+
+    <!-- OPTIONAL SHRI KUBER JI BLESSING CARD -->
+    <div id="w-kuberBanner" class="kuber-banner">
+      <div class="kuber-art" title="श्री धन कुबेर जी">
+        <!-- Custom Artistic SVG Emblem of Shri Dhan Kuber Ji with Kalash & Gold Coins -->
+        <svg viewBox="0 0 100 100" width="54" height="54">
+          <defs>
+            <radialGradient id="halo" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="70%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="46" r="36" fill="url(#halo)" opacity="0.45"/>
+          <!-- Mukut (Golden Crown) -->
+          <polygon points="34,30 50,10 66,30" fill="#fbbf24" stroke="#78350f" stroke-width="2"/>
+          <circle cx="50" cy="18" r="3.5" fill="#dc2626"/>
+          <!-- Face -->
+          <circle cx="50" cy="39" r="13" fill="#fde68a" stroke="#92400e" stroke-width="1.8"/>
+          <!-- Tilak & Eyes -->
+          <path d="M48,31 L52,31 L50,36 Z" fill="#dc2626"/>
+          <circle cx="45" cy="38" r="1.5" fill="#451a03"/>
+          <circle cx="55" cy="38" r="1.5" fill="#451a03"/>
+          <path d="M46,44 Q50,47 54,44" stroke="#92400e" stroke-width="1.6" fill="none"/>
+          <!-- Royal Body & Garland -->
+          <path d="M28,74 Q50,52 72,74 Z" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+          <path d="M38,56 Q50,68 62,56" stroke="#fef08a" stroke-width="3" fill="none"/>
+          <!-- Dhan Kalash (Pot of Gold) -->
+          <ellipse cx="50" cy="80" rx="16" ry="11" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
+          <circle cx="44" cy="70" r="3" fill="#fde047"/>
+          <circle cx="50" cy="68" r="3.5" fill="#fde047"/>
+          <circle cx="56" cy="70" r="3" fill="#fde047"/>
+          <text x="50" y="84" font-size="10" font-weight="bold" fill="#fef08a" text-anchor="middle">ॐ</text>
+        </svg>
+      </div>
+      <div>
+        <div class="kuber-title">🙏 श्री धन कुबेर जी महाराज • शुभ लाभ</div>
+        <div class="kuber-mantra">ॐ यक्षाय कुबेराय वैश्रवणाय धनधान्याधिपतये नमः</div>
+      </div>
+    </div>
+
     <div class="filter-bar">
       <button class="filter-btn active" onclick="setFilter('today', this)">Today</button>
       <button class="filter-btn" onclick="setFilter('month', this)">Month</button>
@@ -267,7 +385,7 @@
       </div>
     </div>
 
-    <!-- CASH RECEIVED TRACEABILITY BOX (Shows exact origin of today's cash-in) -->
+    <!-- CASH RECEIVED TRACEABILITY BOX -->
     <div id="cashTraceBox" class="cash-trace-box" style="display:none;">
       <div class="cash-trace-title">
         <span>💵 पैसा आ गया — पूरा विवरण (किस ग्राहक से आया)</span>
@@ -290,7 +408,7 @@
       </div>
     </div>
 
-    <!-- WIDGET: Quick Actions (Duplicate New Entry Removed) -->
+    <!-- WIDGET: Quick Actions -->
     <div id="w-quickActions" class="quick-row">
       <button class="btn-gold" onclick="startVoiceEntry()">🎤 बोलकर एंट्री</button>
       <button class="btn-outline" style="font-weight:800;" onclick="printHisab()">🖨️ रिपोर्ट / PDF</button>
@@ -342,7 +460,7 @@
   <!-- TAB 1: नई एंट्री (NEW ENTRY) -->
   <div id="tab-1" class="tab-panel">
     <div class="card">
-      <div style="font-weight:900; font-size:16px; margin-bottom:10px; color:var(--navy);">➕ नया काम / बिल एंट्री</div>
+      <div style="font-weight:900; font-size:16px; margin-bottom:10px;">➕ नया काम / बिल एंट्री</div>
       <div class="row-2">
         <div class="form-group">
           <label>तारीख (Date)</label>
@@ -397,7 +515,7 @@
       <div class="row-2">
         <div class="form-group">
           <label>कुल बिल राशि (₹)</label>
-          <input type="number" id="eTotal" style="font-weight:900; background:#f8fafc;">
+          <input type="number" id="eTotal" style="font-weight:900;">
         </div>
         <div class="form-group">
           <label>जमा / एडवांस (₹)</label>
@@ -423,13 +541,13 @@
 
   <!-- TAB 2: उधार (UDHAR) -->
   <div id="tab-2" class="tab-panel">
-    <div class="card" style="background:#fef2f2; border-color:#fecaca;">
+    <div class="card" style="background:var(--red-bg); border-color:#fecaca;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <div>
-          <div style="font-size:12px; font-weight:700; color:#991b1b;">कुल उधार बकाया</div>
-          <div style="font-size:24px; font-weight:900; color:#dc2626;" id="udharTabTotal">₹0</div>
+          <div style="font-size:12px; font-weight:700; color:var(--red);">कुल उधार बकाया</div>
+          <div style="font-size:24px; font-weight:900; color:var(--red);" id="udharTabTotal">₹0</div>
         </div>
-        <span style="font-size:12px; font-weight:700; color:#7f1d1d;">नीचे "जमा करें" दबाकर तारीख चुनें</span>
+        <span style="font-size:12px; font-weight:700; color:var(--muted);">नीचे "जमा" दबाकर तारीख चुनें</span>
       </div>
     </div>
     <div id="udharList"></div>
@@ -458,7 +576,7 @@
     <div id="expenseList"></div>
   </div>
 
-  <!-- TAB 4: हिसाब (HISAB - Date-to-Date Sort & Group) -->
+  <!-- TAB 4: हिसाब (HISAB) -->
   <div id="tab-4" class="tab-panel">
     <div class="card" style="padding:10px 12px;">
       <div class="row-2" style="margin-bottom:8px;">
@@ -477,12 +595,41 @@
     <div id="hisabList"></div>
   </div>
 
-  <!-- TAB 5: ⚙️ सेटिंग्स (SETTINGS & HOME VISIBILITY) -->
+  <!-- TAB 5: ⚙️ सेटिंग्स (SETTINGS, THEMES & KUBER JI TOGGLE) -->
   <div id="tab-5" class="tab-panel">
+
+    <!-- THEME SELECTOR -->
+    <div class="card">
+      <div style="font-weight:900; font-size:15px; margin-bottom:2px;">🎨 ऐप थीम चुनें (App Theme)</div>
+      <div style="font-size:11.5px; color:var(--muted);">अपनी पसंद का रंग और स्टाइल एक क्लिक में बदलें:</div>
+      <div class="theme-grid">
+        <div class="theme-chip active" id="th-classic" onclick="setTheme('classic')">
+          <div class="theme-swatch" style="background:#0f172a;"></div>Navy Gold
+        </div>
+        <div class="theme-chip" id="th-dark" onclick="setTheme('dark')">
+          <div class="theme-swatch" style="background:#030712;"></div>Dark Mode
+        </div>
+        <div class="theme-chip" id="th-royal" onclick="setTheme('royal')">
+          <div class="theme-swatch" style="background:#3b0a2a;"></div>Royal Maroon
+        </div>
+        <div class="theme-chip" id="th-emerald" onclick="setTheme('emerald')">
+          <div class="theme-swatch" style="background:#064e3b;"></div>Emerald
+        </div>
+        <div class="theme-chip" id="th-saffron" onclick="setTheme('saffron')">
+          <div class="theme-swatch" style="background:#7c2d12;"></div>भगवा (Saffron)
+        </div>
+      </div>
+    </div>
+
+    <!-- HOME SCREEN WIDGET VISIBILITY (Including Shri Kuber Ji) -->
     <div class="card">
       <div style="font-weight:900; font-size:15px; margin-bottom:4px;">👁️ होम स्क्रीन कार्ड दिखाएं / छुपाएं</div>
       <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">अपनी पसंद से होम स्क्रीन के किसी भी बॉक्स को चालू या बंद करें:</div>
 
+      <div class="toggle-row">
+        <span>🙏 श्री धन कुबेर जी महाराज दर्शन (Optional)</span>
+        <label class="switch"><input type="checkbox" id="vis-kuberBanner" onchange="toggleWidget('kuberBanner')"><span class="slider"></span></label>
+      </div>
       <div class="toggle-row">
         <span>💰 गल्ले में नकद बॉक्स</span>
         <label class="switch"><input type="checkbox" id="vis-gallaHero" onchange="toggleWidget('gallaHero')"><span class="slider"></span></label>
@@ -510,11 +657,10 @@
     </div>
 
     <div class="card">
-      <div style="font-weight:900; font-size:15px; margin-bottom:6px;">📌 Extra Settings (पिन / अनपिन व डेटा)</div>
-      <div style="font-size:12px; color:var(--muted); margin-bottom:10px;">चांदी स्टॉक, कोटेशन मेकर, पैकेट फॉलो-अप और कारीगर टास्क को सुरक्षित रखने के लिए उन्हें <b>Admin Panel</b> में रखा गया है।</div>
+      <div style="font-weight:900; font-size:15px; margin-bottom:6px;">📌 Extra Settings व बैकअप</div>
       <div class="row-2">
         <button class="btn-dark" onclick="openAdminModal()">🔐 Admin Panel खोलें</button>
-        <button class="btn-green" onclick="openBackupModal()">💾 बैकअप / WhatsApp</button>
+        <button class="btn-green" onclick="openBackupModal()">💾 बैकअप / फाइल रीस्टोर</button>
       </div>
     </div>
   </div>
@@ -531,30 +677,31 @@
   <button class="nav-item" onclick="switchTab(5)"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
 </nav>
 
-<!-- BACKUP & WHATSAPP MODAL -->
+<!-- DIRECT FILE BACKUP & DIRECT FILE RESTORE MODAL (No Key Needed!) -->
 <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong style="font-size:16px;">💾 डेटा बैकअप, फोल्डर व WhatsApp</strong>
+      <strong style="font-size:16px;">💾 सीधा फाइल बैकअप और रीस्टोर</strong>
       <button class="btn-outline" onclick="closeModal('backupModal')">✕</button>
     </div>
-    <p style="font-size:12px; color:var(--muted); margin-top:0;">आपका सारा डेटा ब्राउज़र की सुरक्षित मेमोरी में सेव है। दूसरे फोन/PC में ले जाने के लिए नीचे दिए विकल्प चुनें:</p>
 
-    <div class="row-2" style="margin-bottom:10px;">
-      <button class="btn-green" onclick="sendBackupWhatsApp()">💬 सीधे WhatsApp ऐप में भेजें</button>
-      <button class="btn-dark" onclick="pickFolderOnly()">📁 फोल्डर चुनें (Folder)</button>
+    <!-- STEP 1: SAVE BACKUP IN MB LASER FOLDER -->
+    <div class="card" style="background:var(--green-bg); border-color:#6ee7b7;">
+      <div style="font-weight:900; font-size:14px; color:#065f46; margin-bottom:4px;">1️⃣ बैकअप सेव करें (MB Laser फोल्डर में)</div>
+      <div style="font-size:11.5px; color:#047857; margin-bottom:8px;">नीचे बटन दबाते ही आपके Downloads के अंदर <b>MB_Laser</b> फोल्डर में पूरी बैकअप फाइल सेव हो जाएगी (या आप अपना फोल्डर चुनकर भी सीधे सेव कर सकते हैं):</div>
+      <div class="row-2">
+        <button class="btn-green" onclick="saveBackupInMBLaserFolder()">📥 MB_Laser में बैकअप सेव करें</button>
+        <button class="btn-dark" onclick="sendBackupWhatsApp()">💬 WhatsApp पर भेजें</button>
+      </div>
+      <div id="backupSaveInfo" style="font-size:11.5px; color:#065f46; margin-top:7px; font-weight:700; display:none;"></div>
     </div>
-    <div id="folderStatus" style="font-size:11.5px; color:#0369a1; background:#e0f2fe; padding:8px 10px; border-radius:8px; margin-bottom:10px; display:none;"></div>
 
-    <div class="row-2" style="margin-bottom:10px;">
-      <button class="btn-outline" onclick="downloadJsonBackup()">⬇️ .JSON फाइल डाउनलोड</button>
-      <button class="btn-outline" onclick="copyBackupCode()">📋 रीस्टोर कोड कॉपी करें</button>
-    </div>
-
-    <div class="form-group">
-      <label>📥 दूसरे फोन से डेटा रीस्टोर करें (कोड पेस्ट करें):</label>
-      <textarea id="restoreBox" rows="3" placeholder="यहाँ बैकअप कोड पेस्ट करें..."></textarea>
-      <button class="btn-gold" style="width:100%; margin-top:6px;" onclick="restoreFromCode()">✅ कोड से डेटा रीस्टोर करें</button>
+    <!-- STEP 2: DIRECT RESTORE FROM FILE (NO CODE/KEY NEEDED!) -->
+    <div class="card" style="background:var(--blue-bg); border-color:#93c5fd;">
+      <div style="font-weight:900; font-size:14px; color:#1e40af; margin-bottom:4px;">2️⃣ बैकअप फाइल से सीधा डेटा वापस लाएं (Restore)</div>
+      <div style="font-size:11.5px; color:#1d4ed8; margin-bottom:8px;"><b>किसी कोड या चाबी (Key) की ज़रूरत नहीं!</b> बस अपनी सेव की हुई बैकअप फाइल चुनें और पूरा डेटा तुरंत वापस आ जाएगा:</div>
+      <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;" onchange="restoreFromFile(event)">
+      <button class="btn-gold" style="width:100%; font-size:14px; padding:12px;" onclick="document.getElementById('restoreFileInput').click()">📂 बैकअप फाइल चुनें और सीधा Restore करें</button>
     </div>
   </div>
 </div>
@@ -578,7 +725,7 @@
     </div>
 
     <div id="adminContent" style="display:none;">
-      <div class="card" style="background:#fffbeb;">
+      <div class="card" style="background:#fffbeb; color:#78350f;">
         <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">🥈 दुकान चांदी स्टॉक रजिस्टर</div>
         <div style="font-size:13px; margin-bottom:8px;">वर्तमान शुद्ध चांदी स्टॉक: <b id="adminSilverStock">0.00 g</b></div>
         <div class="row-2">
@@ -615,14 +762,14 @@
   </div>
 </div>
 
-<!-- UDHAR JAMA MODAL (Explicit Date Selection) -->
+<!-- UDHAR JAMA MODAL -->
 <div id="jamaModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('jamaModal')">
   <div class="modal-sheet">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:16px;">💵 उधार / पैकेट राशि जमा करें</strong>
       <button class="btn-outline" onclick="closeModal('jamaModal')">✕</button>
     </div>
-    <div id="jamaCustInfo" style="font-size:13px; font-weight:700; margin-bottom:10px; color:#1e293b;"></div>
+    <div id="jamaCustInfo" style="font-size:13px; font-weight:700; margin-bottom:10px;"></div>
     <input type="hidden" id="jamaEntryId">
     <div class="row-2">
       <div class="form-group">
@@ -648,11 +795,13 @@
   let state = {
     rate: 159,
     pin: '1234',
+    theme: 'classic',
     silverStock: 0,
     entries: [],
     expenses: [],
-    payments: [], // {id, entryId, date, amount, note}
+    payments: [],
     visibility: {
+      kuberBanner: true,
       gallaHero: true,
       silverRateBar: true,
       quickActions: true,
@@ -668,10 +817,20 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         state = { ...state, ...parsed };
-        if (!state.visibility) state.visibility = { gallaHero:true, silverRateBar:true, quickActions:true, kpiCards:true, silverAvgCard:true, recentEntries:true };
+        state.visibility = {
+          kuberBanner: true,
+          gallaHero: true,
+          silverRateBar: true,
+          quickActions: true,
+          kpiCards: true,
+          silverAvgCard: true,
+          recentEntries: true,
+          ...(parsed.visibility || {})
+        };
         if (!state.payments) state.payments = [];
         if (!state.entries) state.entries = [];
         if (!state.expenses) state.expenses = [];
+        if (!state.theme) state.theme = 'classic';
       }
     } catch (e) { console.error(e); }
   }
@@ -686,7 +845,17 @@
     t.textContent = msg;
     t.style.display = 'block';
     clearTimeout(window._tt);
-    window._tt = setTimeout(() => t.style.display = 'none', 2600);
+    window._tt = setTimeout(() => t.style.display = 'none', 2800);
+  }
+
+  function setTheme(themeName) {
+    state.theme = themeName;
+    document.body.setAttribute('data-theme', themeName);
+    document.querySelectorAll('.theme-chip').forEach(c => c.classList.remove('active'));
+    const activeChip = document.getElementById('th-' + themeName);
+    if (activeChip) activeChip.classList.add('active');
+    saveState();
+    toast('🎨 थीम बदल गई!');
   }
 
   let currentTab = 0;
@@ -700,7 +869,7 @@
     renderAll();
   }
 
-  // Swipe / Scroll navigation between the 6 tabs
+  // Swipe navigation between the 6 tabs
   let touchStartX = 0, touchStartY = 0;
   document.addEventListener('touchstart', e => {
     touchStartX = e.changedTouches[0].screenX;
@@ -739,33 +908,24 @@
 
   function getCashInBreakdown() {
     const list = [];
-    // 1. Initial paid amount on entries created in selected period
     state.entries.forEach(e => {
       const initPaid = Number(e.initialPaid !== undefined ? e.initialPaid : e.paid) || 0;
       if (initPaid > 0 && matchesPeriod(e.date)) {
         list.push({
-          type: 'entry',
-          entryId: e.id,
           name: e.name,
           item: e.item,
-          billDate: e.date,
           payDate: e.date,
           amount: initPaid,
           tag: 'नकद / बिल के साथ जमा'
         });
       }
     });
-    // 2. Subsequent Udhar / Packet payments recorded on dates in selected period
     state.payments.forEach(p => {
       if (Number(p.amount) > 0 && matchesPeriod(p.date)) {
         const parent = state.entries.find(e => e.id === p.entryId);
         list.push({
-          type: 'payment',
-          payId: p.id,
-          entryId: p.entryId,
           name: parent ? parent.name : (p.custName || 'पुराना ग्राहक'),
           item: parent ? parent.item : (p.note || 'उधार / पैकेट जमा'),
-          billDate: parent ? parent.date : 'पुराना बिल',
           payDate: p.date,
           amount: Number(p.amount),
           tag: parent ? `बिल ता. ${parent.date} का उधार/पैकेट जमा` : 'पुराना उधार जमा'
@@ -785,24 +945,26 @@
     const list = getCashInBreakdown();
     const el = document.getElementById('cashTraceList');
     if (!list.length) {
-      el.innerHTML = '<div style="font-size:12px; color:#166534;">इस तारीख में कोई नकद या उधार जमा नहीं आया है।</div>';
+      el.innerHTML = '<div style="font-size:12px; color:#059669;">इस तारीख में कोई नकद या उधार जमा नहीं आया है।</div>';
       return;
     }
     el.innerHTML = list.map(item => `
       <div class="trace-item">
         <div>
-          <div style="font-weight:800; font-size:13px;">${item.name} <span style="font-weight:600; color:#64748b;">(${item.item})</span></div>
-          <div style="font-size:11px; color:#15803d;">${item.tag} • जमा ता.: <b>${item.payDate}</b></div>
+          <div style="font-weight:800; font-size:13px;">${item.name} <span style="font-weight:600; color:var(--muted);">(${item.item})</span></div>
+          <div style="font-size:11px; color:#059669;">${item.tag} • जमा ता.: <b>${item.payDate}</b></div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-weight:900; color:#059669; font-size:14px;">+₹${item.amount.toLocaleString('en-IN')}</div>
-        </div>
+        <div style="font-weight:900; color:#059669; font-size:14px;">+₹${item.amount.toLocaleString('en-IN')}</div>
       </div>
     `).join('');
   }
 
   function renderAll() {
-    // Apply home widget visibility
+    document.body.setAttribute('data-theme', state.theme || 'classic');
+    document.querySelectorAll('.theme-chip').forEach(c => c.classList.remove('active'));
+    const activeChip = document.getElementById('th-' + (state.theme || 'classic'));
+    if (activeChip) activeChip.classList.add('active');
+
     Object.keys(state.visibility).forEach(k => {
       const el = document.getElementById('w-' + k);
       const chk = document.getElementById('vis-' + k);
@@ -829,13 +991,11 @@
     document.getElementById('kpiWorkCount').textContent = periodEntries.length + ' बिल';
     document.getElementById('kpiCashIn').textContent = '₹' + totalCashIn.toLocaleString('en-IN');
 
-    // Auto-show cash breakdown banner if Today has 0 new bills but >0 cash-in so user immediately sees why!
     if (currentFilter === 'today' && periodEntries.length === 0 && totalCashIn > 0) {
       document.getElementById('cashTraceBox').style.display = 'block';
     }
     renderCashBreakdown();
 
-    // Packets & Udhar across all active entries
     const packets = state.entries.filter(e => e.status === 'packet');
     const packetAmt = packets.reduce((s, e) => s + Math.max(0, (Number(e.total) || 0) - (Number(e.paid) || 0)), 0);
     document.getElementById('kpiPacketAmt').textContent = '₹' + packetAmt.toLocaleString('en-IN');
@@ -853,7 +1013,6 @@
     document.getElementById('sumSilverWt').textContent = silverWt.toFixed(2) + ' g';
     document.getElementById('sumLabor').textContent = '₹' + laborTot.toLocaleString('en-IN');
 
-    // Recent 5 sorted strictly by date descending
     const sortedRecent = [...state.entries].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, 5);
     document.getElementById('recentList').innerHTML = sortedRecent.length
       ? sortedRecent.map(renderEntryCard).join('')
@@ -875,7 +1034,7 @@
         <div class="entry-head">
           <div>
             <div style="font-weight:800; font-size:14px;">${e.name} <span style="font-size:11px; color:var(--muted); font-weight:600;">(${e.date})</span></div>
-            <div style="font-size:12px; color:#475569; margin:2px 0;">${e.item} ${e.weight ? '• ' + e.weight + 'g' : ''}</div>
+            <div style="font-size:12px; color:var(--muted); margin:2px 0;">${e.item} ${e.weight ? '• ' + e.weight + 'g' : ''}</div>
             <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;">${badge} ${pktBadge}</div>
           </div>
           <div style="text-align:right;">
@@ -904,7 +1063,6 @@
       return matchText && matchFrom && matchTo;
     });
 
-    // Strict chronological sorting by date string YYYY-MM-DD
     if (mode === 'date_asc') {
       list.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
     } else {
@@ -1099,12 +1257,72 @@
     renderAll();
   }
 
-  // Direct WhatsApp App Intent (No web download redirect)
+  // SAVE BACKUP DIRECTLY INTO MB_Laser FOLDER IN DOWNLOADS (Or User Chosen Directory)
+  async function saveBackupInMBLaserFolder() {
+    const fileName = `MB_Laser_Backup_${todayStr()}.json`;
+    const jsonText = JSON.stringify(state, null, 2);
+    const infoBox = document.getElementById('backupSaveInfo');
+    infoBox.style.display = 'block';
+
+    // If Chromium browser supports directory picker, allow saving inside MB_Laser subfolder directly
+    if ('showDirectoryPicker' in window) {
+      try {
+        const rootDir = await window.showDirectoryPicker({ mode: 'readwrite' });
+        const mbDir = await rootDir.getDirectoryHandle('MB_Laser', { create: true });
+        const fileHandle = await mbDir.getFileHandle(fileName, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(jsonText);
+        await writable.close();
+        infoBox.textContent = `✅ सेव हो गया: ${rootDir.name} / MB_Laser / ${fileName}`;
+        toast('✅ MB_Laser फोल्डर में बैकअप सेव!');
+        return;
+      } catch (e) {
+        // Fallback to direct download with MB_Laser prefix into Downloads folder
+      }
+    }
+
+    const blob = new Blob([jsonText], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `MB_Laser_${todayStr()}.json`;
+    a.click();
+    infoBox.textContent = `✅ डाउनलोड पूरा: Downloads / MB_Laser_${todayStr()}.json (सीधे इसी फाइल से Restore कर सकते हैं)`;
+    toast('✅ MB_Laser बैकअप फाइल सेव हो गई!');
+  }
+
+  // DIRECT RESTORE FROM SELECTED JSON FILE (No Key / Code Needed!)
+  function restoreFromFile(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (!data || !Array.isArray(data.entries)) {
+          return toast('⚠️ यह सही MB Laser बैकअप फाइल नहीं है!');
+        }
+        state = {
+          ...state,
+          ...data,
+          visibility: { ...state.visibility, ...(data.visibility || {}) }
+        };
+        saveState();
+        renderAll();
+        closeModal('backupModal');
+        toast(`✅ फाइल से ${state.entries.length} बिल सफलतापूर्वक Restore हो गए!`);
+      } catch (err) {
+        toast('⚠️ फाइल पढ़ने में त्रुटि हुई!');
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
   function sendBackupWhatsApp() {
-    const summary = `*MB Laser Creations - हिसाब बैकअप (${todayStr()})*%0A` +
+    const summary = `*MB Laser Creations - हिसाब सारांश (${todayStr()})*%0A` +
       `कुल बिल: ${state.entries.length}%0A` +
       `चांदी भाव: ₹${state.rate}/g%0A` +
-      `बैकअप कोड:%0A` + encodeURIComponent(JSON.stringify(state));
+      `(पूरी बैकअप फाइल आपके फोन के Downloads फोल्डर में सेव है)`;
     window.location.href = `whatsapp://send?text=${summary}`;
   }
 
@@ -1116,49 +1334,6 @@
     const due = Math.max(0, e.total - e.paid);
     const msg = `नमस्ते ${e.name} जी, *MB Laser Creations (रायपुर)* से आपका ऑर्डर (${e.item}) विवरण:%0Aकुल राशि: ₹${e.total}%0Aजमा: ₹${e.paid}%0Aबकाया: ₹${due}`;
     window.location.href = `whatsapp://send?phone=${fullPhone}&text=${encodeURIComponent(msg)}`;
-  }
-
-  // Strict Folder Selection (Never triggers unwanted file download)
-  async function pickFolderOnly() {
-    const box = document.getElementById('folderStatus');
-    box.style.display = 'block';
-    if ('showDirectoryPicker' in window) {
-      try {
-        const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        box.textContent = '✅ चुना गया फोल्डर: ' + dirHandle.name + ' (अब आप इस फोल्डर में बैकअप सेव कर सकते हैं)';
-      } catch (err) {
-        box.textContent = 'ℹ️ फोल्डर चयन रद्द किया गया।';
-      }
-    } else {
-      box.textContent = 'ℹ️ आपके मोबाइल ब्राउज़र में सीधा फोल्डर पॉपअप सपोर्ट नहीं है — डाउनलोड की गई फाइल सीधे आपके फोन के "Downloads" फोल्डर में जाती है।';
-    }
-  }
-
-  function downloadJsonBackup() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `MB_Laser_Backup_${todayStr()}.json`;
-    a.click();
-  }
-
-  function copyBackupCode() {
-    navigator.clipboard.writeText(JSON.stringify(state));
-    toast('📋 बैकअप कोड कॉपी हो गया!');
-  }
-
-  function restoreFromCode() {
-    try {
-      const data = JSON.parse(document.getElementById('restoreBox').value.trim());
-      if (!data.entries) throw new Error('Invalid');
-      state = { ...state, ...data };
-      saveState();
-      renderAll();
-      closeModal('backupModal');
-      toast('✅ पूरा डेटा रीस्टोर हो गया!');
-    } catch (e) {
-      toast('⚠️ गलत बैकअप कोड है!');
-    }
   }
 
   function openBackupModal() { document.getElementById('backupModal').classList.add('open'); }
@@ -1176,7 +1351,7 @@
       document.getElementById('adminSilverStock').textContent = state.silverStock + ' g';
       const pkts = state.entries.filter(e => e.status === 'packet');
       document.getElementById('adminPacketList').innerHTML = pkts.length
-        ? pkts.map(p => `<div style="padding:5px 0; border-bottom:1px solid #eee;">📦 <b>${p.name}</b> - ${p.item} (${p.date})</div>`).join('')
+        ? pkts.map(p => `<div style="padding:5px 0; border-bottom:1px solid var(--border);">📦 <b>${p.name}</b> - ${p.item} (${p.date})</div>`).join('')
         : 'कोई पैकेट पेंडिंग नहीं है।';
       toast('🔓 Admin Studio खुल गया');
     } else {
