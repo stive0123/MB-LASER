@@ -337,6 +337,35 @@
     .a4-table { font-size: 10px; }
     .a4-table th, .a4-table td { padding: 4px 5px; }
   }
+
+  .kuber-banner {
+    background: linear-gradient(135deg, var(--header-bg) 0%, #271708 100%);
+    color: #ffffff;
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: var(--shadow);
+  }
+  .kuber-art {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(251, 191, 36, 0.12);
+    border: 1.5px solid rgba(251, 191, 36, 0.5);
+  }
+  .kuber-title {
+    font-weight: 900;
+    color: #fbbf24;
+    line-height: 1.2;
+  }
+  .kuber-mantra {
+    color: #fef3c7;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+
 </style>
 </head>
 <body data-theme="classic" data-look="card-modern">
@@ -356,7 +385,7 @@
       <button type="button" id="btnTopAdmin" class="pill-btn">🔐 Admin</button>
     </div>
   </header>
-  <div id="w-kuberBanner" class="kuber-banner" style="margin:8px 12px 0; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:6px; flex-wrap:nowrap;">
+  <div id="w-kuberBanner" class="kuber-banner" style="margin:8px 12px 0; max-width:656px; margin-left:auto; margin-right:auto; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:8px; flex-wrap:nowrap;">
     <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
       <div class="kuber-art" id="kuberArtContainer" style="width:64px; height:64px; border-radius:14px;"></div>
       <span style="font-weight:900; font-size:15px; color:#fbbf24; white-space:nowrap;">शुभ</span>
