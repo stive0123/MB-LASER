@@ -3,93 +3,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>MB Laser Creations - हिसाब किताब</title>
-<meta name="theme-color" content="#0f172a">
+<title>MB Laser Creations — हिसाब-किताब</title>
+<meta name="theme-color" content="#1e1b4b">
 <style>
   :root {
-    --bg: #f1f5f9;
+    --bg: #f4f6fb;
     --card: #ffffff;
-    --navy: #0f172a;
-    --navy-light: #1e293b;
-    --gold: #d97706;
-    --gold-light: #fef3c7;
-    --gold-bright: #f59e0b;
+    --surface: #f8fafc;
+    --header-bg: #1e1b4b;
+    --header-text: #ffffff;
+    --accent: #d97706;
+    --accent-soft: #fef3c7;
+    --accent-text: #78350f;
     --green: #059669;
-    --green-bg: #ecfdf5;
+    --green-soft: #ecfdf5;
     --red: #dc2626;
-    --red-bg: #fef2f2;
+    --red-soft: #fef2f2;
     --blue: #2563eb;
-    --blue-bg: #eff6ff;
+    --blue-soft: #eff6ff;
     --text: #0f172a;
     --muted: #64748b;
     --border: #e2e8f0;
     --radius: 16px;
     --pad: 14px;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
   }
 
-  /* 11 Distinct Visual Themes */
+  /* 16 Distinct Themes (Look & Feel) */
   body[data-theme="classic"] {
-    --bg: #f1f5f9; --card: #ffffff; --navy: #0f172a; --navy-light: #1e293b;
-    --gold: #d97706; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+    --bg: #f4f6fb; --card: #ffffff; --surface: #f8fafc; --header-bg: #1e1b4b; --header-text: #ffffff;
+    --accent: #d97706; --accent-soft: #fef3c7; --accent-text: #78350f; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
   }
-  body[data-theme="dark"] {
-    --bg: #070b14; --card: #111827; --navy: #020617; --navy-light: #1f2937;
-    --gold: #f59e0b; --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
-    --green-bg: rgba(5,150,105,0.18); --red-bg: rgba(220,38,38,0.18); --blue-bg: rgba(37,99,235,0.18);
+  body[data-theme="dark-gold"] {
+    --bg: #090d16; --card: #111827; --surface: #1e293b; --header-bg: #030712; --header-text: #f8fafc;
+    --accent: #f59e0b; --accent-soft: rgba(245,158,11,0.18); --accent-text: #fbbf24; --text: #f8fafc; --muted: #94a3b8; --border: #1f2937;
+    --green-soft: rgba(5,150,105,0.18); --red-soft: rgba(220,38,38,0.18); --blue-soft: rgba(37,99,235,0.18);
   }
-  body[data-theme="royal"] {
-    --bg: #fdf2f8; --card: #fffdfd; --navy: #4a044e; --navy-light: #701a75;
-    --gold: #db2777; --text: #2e0233; --muted: #86198f; --border: #f5d0fe;
+  body[data-theme="royal-maroon"] {
+    --bg: #fdf4f7; --card: #ffffff; --surface: #fdf2f8; --header-bg: #4c0519; --header-text: #fff1f2;
+    --accent: #e11d48; --accent-soft: #ffe4e6; --accent-text: #881337; --text: #2e0716; --muted: #831843; --border: #fbcfe8;
   }
-  body[data-theme="emerald"] {
-    --bg: #ecfdf5; --card: #ffffff; --navy: #064e3b; --navy-light: #047857;
-    --gold: #059669; --text: #022c22; --muted: #047857; --border: #a7f3d0;
+  body[data-theme="emerald-jewel"] {
+    --bg: #ecfdf5; --card: #ffffff; --surface: #f0fdf4; --header-bg: #064e3b; --header-text: #ecfdf5;
+    --accent: #059669; --accent-soft: #d1fae5; --accent-text: #065f46; --text: #022c22; --muted: #047857; --border: #a7f3d0;
   }
-  body[data-theme="saffron"] {
-    --bg: #fff7ed; --card: #ffffff; --navy: #7c2d12; --navy-light: #9a3412;
-    --gold: #ea580c; --text: #431407; --muted: #9a3412; --border: #fed7aa;
+  body[data-theme="kesariya-raj"] {
+    --bg: #fff7ed; --card: #ffffff; --surface: #fffaf5; --header-bg: #7c2d12; --header-text: #fff7ed;
+    --accent: #ea580c; --accent-soft: #ffedd5; --accent-text: #9a3412; --text: #431407; --muted: #9a3412; --border: #fed7aa;
   }
   body[data-theme="ocean-sapphire"] {
-    --bg: #e0f2fe; --card: #ffffff; --navy: #0c4a6e; --navy-light: #0369a1;
-    --gold: #0284c7; --text: #082f49; --muted: #0369a1; --border: #bae6fd;
+    --bg: #eff6ff; --card: #ffffff; --surface: #f8fafc; --header-bg: #0c4a6e; --header-text: #f0f9ff;
+    --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #075985; --text: #082f49; --muted: #0369a1; --border: #bae6fd;
   }
   body[data-theme="midnight-gold"] {
-    --bg: #0c0a09; --card: #1c1917; --navy: #1c1917; --navy-light: #292524;
-    --gold: #f59e0b; --text: #fafaf9; --muted: #a8a29e; --border: #44403c;
-    --green-bg: rgba(5,150,105,0.2); --red-bg: rgba(220,38,38,0.2); --blue-bg: rgba(37,99,235,0.2);
+    --bg: #0c0a09; --card: #1c1917; --surface: #292524; --header-bg: #1c1917; --header-text: #fafaf9;
+    --accent: #f59e0b; --accent-soft: rgba(245,158,11,0.2); --accent-text: #fcd34d; --text: #fafaf9; --muted: #a8a29e; --border: #44403c;
+    --green-soft: rgba(5,150,105,0.2); --red-soft: rgba(220,38,38,0.2); --blue-soft: rgba(37,99,235,0.2);
   }
   body[data-theme="sandstone-bahi"] {
-    --bg: #fefce8; --card: #fffef5; --navy: #422006; --navy-light: #713f12;
-    --gold: #ca8a04; --text: #2a1404; --muted: #854d0e; --border: #fef08a;
+    --bg: #fefce8; --card: #fffef7; --surface: #fef9c3; --header-bg: #422006; --header-text: #fefce8;
+    --accent: #ca8a04; --accent-soft: #fef08a; --accent-text: #713f12; --text: #2a1404; --muted: #854d0e; --border: #fde047;
   }
   body[data-theme="cyber-cyan"] {
-    --bg: #04131c; --card: #091e2b; --navy: #031520; --navy-light: #0e2e42;
-    --gold: #06b6d4; --text: #ecfeff; --muted: #67e8f9; --border: #164e63;
-    --green-bg: rgba(6,182,212,0.16); --red-bg: rgba(244,63,94,0.18); --blue-bg: rgba(59,130,246,0.18);
+    --bg: #04131c; --card: #091e2b; --surface: #0e2e42; --header-bg: #031520; --header-text: #ecfeff;
+    --accent: #06b6d4; --accent-soft: rgba(6,182,212,0.18); --accent-text: #67e8f9; --text: #ecfeff; --muted: #67e8f9; --border: #164e63;
+    --green-soft: rgba(6,182,212,0.18); --red-soft: rgba(244,63,94,0.2); --blue-soft: rgba(59,130,246,0.2);
   }
   body[data-theme="crimson-raj"] {
-    --bg: #fff1f2; --card: #ffffff; --navy: #881337; --navy-light: #9f1239;
-    --gold: #e11d48; --text: #4c0519; --muted: #9f1239; --border: #fecdd3;
+    --bg: #fff1f2; --card: #ffffff; --surface: #fff5f5; --header-bg: #881337; --header-text: #fff1f2;
+    --accent: #e11d48; --accent-soft: #ffe4e6; --accent-text: #9f1239; --text: #4c0519; --muted: #9f1239; --border: #fecdd3;
   }
   body[data-theme="mint-jade"] {
-    --bg: #f0fdfa; --card: #ffffff; --navy: #134e4a; --navy-light: #115e59;
-    --gold: #0d9488; --text: #042f2e; --muted: #0f766e; --border: #99f6e4;
+    --bg: #f0fdfa; --card: #ffffff; --surface: #f0fdfa; --header-bg: #134e4a; --header-text: #f0fdfa;
+    --accent: #0d9488; --accent-soft: #ccfbf1; --accent-text: #115e59; --text: #042f2e; --muted: #0f766e; --border: #99f6e4;
+  }
+  body[data-theme="rose-gold"] {
+    --bg: #fff5f7; --card: #ffffff; --surface: #fff0f3; --header-bg: #831843; --header-text: #fff1f2;
+    --accent: #e11d48; --accent-soft: #ffe4e6; --accent-text: #881337; --text: #4c0519; --muted: #9d174d; --border: #fecdd3;
+  }
+  body[data-theme="olive-brass"] {
+    --bg: #f7fee7; --card: #ffffff; --surface: #f4fce3; --header-bg: #365314; --header-text: #f7fee7;
+    --accent: #65a30d; --accent-soft: #ecfccb; --accent-text: #3f6212; --text: #1a2e05; --muted: #4d7c0f; --border: #d9f99d;
+  }
+  body[data-theme="plum-velvet"] {
+    --bg: #faf5ff; --card: #ffffff; --surface: #f3e8ff; --header-bg: #3b0764; --header-text: #faf5ff;
+    --accent: #9333ea; --accent-soft: #f3e8ff; --accent-text: #581c87; --text: #2e1065; --muted: #6b21a8; --border: #e9d5ff;
+  }
+  body[data-theme="slate-copper"] {
+    --bg: #f1f5f9; --card: #ffffff; --surface: #f8fafc; --header-bg: #1e293b; --header-text: #f8fafc;
+    --accent: #c2410c; --accent-soft: #ffedd5; --accent-text: #7c2d12; --text: #0f172a; --muted: #475569; --border: #cbd5e1;
+  }
+  body[data-theme="teal-gold"] {
+    --bg: #f0fdfa; --card: #ffffff; --surface: #ccfbf1; --header-bg: #115e59; --header-text: #f0fdfa;
+    --accent: #d97706; --accent-soft: #fef3c7; --accent-text: #78350f; --text: #042f2e; --muted: #0f766e; --border: #99f6e4;
   }
 
-  /* View Density Modes */
-  body[data-view="compact"] {
-    --radius: 10px;
-    --pad: 9px;
-  }
-  body[data-view="compact"] .card,
-  body[data-view="compact"] .entry-item { padding: 9px; margin-bottom: 7px; }
-  body[data-view="compact"] .galla-amt { font-size: 26px; }
-  body[data-view="ledger"] {
-    --radius: 6px;
-    --pad: 12px;
-  }
-  body[data-view="ledger"] .card,
-  body[data-view="ledger"] .entry-item { border-width: 1.5px; box-shadow: none; }
+  /* Body / Look Modes */
+  body[data-look="card-modern"] { --radius: 18px; --pad: 14px; --shadow: 0 3px 12px rgba(15,23,42,0.08); }
+  body[data-look="bahi-classic"] { --radius: 6px; --pad: 12px; --shadow: none; }
+  body[data-look="bahi-classic"] .card,
+  body[data-look="bahi-classic"] .entry-item,
+  body[data-look="bahi-classic"] .kpi-card { border-width: 1.5px; }
+  body[data-look="compact-pro"] { --radius: 11px; --pad: 10px; --shadow: 0 1px 4px rgba(15,23,42,0.05); }
+  body[data-look="compact-pro"] .galla-amt { font-size: 26px; }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -101,18 +117,20 @@
     overflow-x: hidden;
     transition: background 0.2s ease, color 0.2s ease;
   }
-  .mantra {
+
+  .mantra-bar {
     background: #090d16;
     color: #fbbf24;
     text-align: center;
     font-size: 11px;
+    font-weight: 700;
     padding: 5px 8px;
-    letter-spacing: 0.3px;
     border-bottom: 1px solid #1e293b;
   }
+
   .topbar {
-    background: var(--navy);
-    color: #fff;
+    background: var(--header-bg);
+    color: var(--header-text);
     padding: 10px 12px;
     display: flex;
     align-items: center;
@@ -120,29 +138,23 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
     gap: 8px;
   }
   .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .logo-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #f59e0b, #b45309);
-    color: #0f172a;
-    font-weight: 900;
-    font-size: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    color: #0f172a; font-weight: 900; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .brand-title { font-weight: 800; font-size: 15px; color: #fbbf24; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .brand-sub { font-size: 10.5px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand-sub { font-size: 10.5px; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .pill-btn {
-    border: 1px solid rgba(255,255,255,0.22);
-    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(255,255,255,0.1);
     color: #fff;
     padding: 6px 10px;
     border-radius: 20px;
@@ -153,7 +165,7 @@
     align-items: center;
     gap: 4px;
   }
-  .pill-btn.live { border-color: #10b981; background: rgba(16,185,129,0.18); color: #6ee7b7; }
+  .pill-btn.live { border-color: #34d399; background: rgba(16,185,129,0.22); color: #a7f3d0; }
   .dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; }
 
   .container { max-width: 680px; margin: 0 auto; padding: 12px; }
@@ -161,14 +173,19 @@
   .tab-panel.active { display: block; }
   @keyframes fadeIn { from { opacity: 0.45; transform: translateY(2px); } to { opacity: 1; transform: translateY(0); } }
 
-  .tab-custom-notes {
-    background: rgba(245, 158, 11, 0.12);
-    border: 1px solid rgba(217, 119, 6, 0.4);
-    border-radius: 12px;
-    padding: 8px 12px;
-    margin-bottom: 10px;
-    font-size: 12px;
-    font-weight: 700;
+  .period-bar {
+    display: flex; gap: 6px; background: var(--card); padding: 5px;
+    border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .period-btn {
+    flex: 1; border: none; background: transparent; padding: 8px 4px;
+    border-radius: 10px; font-size: 12px; font-weight: 800; color: var(--muted); cursor: pointer;
+  }
+  .period-btn.active { background: var(--header-bg); color: #fbbf24; }
+
+  .card {
+    background: var(--card); border-radius: var(--radius); padding: var(--pad);
+    border: 1px solid var(--border); margin-bottom: 12px; box-shadow: var(--shadow);
   }
 
   .kuber-banner {
@@ -179,7 +196,7 @@
     margin-bottom: 12px;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     color: #fef3c7;
     box-shadow: 0 4px 12px rgba(180,83,9,0.22);
   }
@@ -198,292 +215,157 @@
   .kuber-title { font-weight: 900; font-size: 14px; color: #fbbf24; }
   .kuber-mantra { font-size: 11px; color: #fde68a; line-height: 1.35; margin-top: 2px; }
 
-  .filter-bar {
-    display: flex;
-    gap: 5px;
-    background: var(--card);
-    padding: 5px;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    margin-bottom: 12px;
-  }
-  .filter-btn {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 8px 4px;
-    border-radius: 10px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  .filter-btn.active { background: var(--navy); color: #fbbf24; }
-
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: var(--pad);
-    border: 1px solid var(--border);
-    margin-bottom: 12px;
-  }
   .galla-card {
-    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
-    color: #fff;
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 12px;
-    border: 1px solid rgba(251,191,36,0.3);
-    cursor: pointer;
+    background: linear-gradient(135deg, var(--header-bg) 0%, #1e293b 100%);
+    color: #ffffff; border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+    border: 1px solid rgba(251,191,36,0.35); cursor: pointer; box-shadow: var(--shadow);
   }
   .galla-top { display: flex; justify-content: space-between; align-items: center; }
-  .galla-label { color: #fbbf24; font-size: 13px; font-weight: 700; }
-  .galla-tag { background: rgba(255,255,255,0.12); padding: 3px 10px; border-radius: 12px; font-size: 11px; color: #e2e8f0; }
+  .galla-label { color: #fbbf24; font-size: 13px; font-weight: 800; }
+  .galla-tag { background: rgba(255,255,255,0.14); padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; }
   .galla-amt { font-size: 32px; font-weight: 900; margin: 8px 0 10px; }
-  .galla-foot { display: flex; justify-content: space-between; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 8px; }
+  .galla-foot { display: flex; justify-content: space-between; font-size: 12px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 8px; gap: 8px; flex-wrap: wrap; }
 
-  .rate-card {
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    border-radius: var(--radius);
-    padding: 12px 14px;
-    margin-bottom: 12px;
-    color: #78350f;
+  .main-5-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  .kpi-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; cursor: pointer; box-shadow: var(--shadow);
   }
-  .rate-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .rate-val { font-size: 22px; font-weight: 900; color: #b45309; }
+  .kpi-card.full-span { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; background: var(--red-soft); border-color: #fca5a5; }
+  .kpi-card.green { background: var(--green-soft); border-color: #6ee7b7; }
+  .kpi-card.amber { background: var(--accent-soft); border-color: #fcd34d; }
+  .kpi-card.rose { background: var(--red-soft); border-color: #fca5a5; }
+  .kpi-title { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .kpi-val { font-size: 20px; font-weight: 900; margin-top: 4px; color: var(--text); }
+  .kpi-sub { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; }
 
-  .btn-dark { background: var(--navy); color: #fff; border: none; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .rate-banner {
+    background: var(--accent-soft); color: var(--accent-text);
+    border: 1px solid var(--accent); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .rate-flex { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .rate-big { font-size: 22px; font-weight: 900; }
+
+  .quick-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+  .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0f172a; border: none; border-radius: 12px; padding: 11px 14px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .btn-dark { background: var(--header-bg); color: var(--header-text); border: none; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .btn-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid #bfdbfe; border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-  .btn-green { background: var(--green); color: #fff; border: none; border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
-  .btn-red { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-
-  .quick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .kpi-box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; cursor: pointer; }
-  .kpi-box.green { background: var(--green-bg); border-color: #6ee7b7; }
-  .kpi-box.amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
-  .kpi-box.red { background: var(--red-bg); border-color: #fca5a5; }
-  .kpi-title { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .kpi-num { font-size: 21px; font-weight: 900; margin: 5px 0 3px; color: var(--text); }
-  .kpi-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
-
-  .cash-trace-box { background: var(--green-bg); border: 1.5px solid #34d399; border-radius: var(--radius); padding: 12px; margin-bottom: 12px; }
-  .cash-trace-title { font-size: 13px; font-weight: 800; color: #059669; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
-  .trace-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .btn-green { background: var(--green); color: #ffffff; border: none; border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .btn-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid #bfdbfe; border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .btn-red { background: var(--red-soft); color: var(--red); border: 1px solid #fecaca; border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 
   .form-group { margin-bottom: 10px; }
-  label { display: block; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 4px; }
   input, select, textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    font-size: 14px;
-    font-family: inherit;
-    background: var(--card);
-    color: var(--text);
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    font-size: 14px; font-family: inherit; background: var(--card); color: var(--text);
   }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-  .entry-item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--pad); margin-bottom: 9px; }
-  .entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .breakdown-strip {
-    margin-top: 8px;
-    padding: 7px 10px;
-    border-radius: 10px;
-    background: rgba(245,158,11,0.09);
-    border: 1px dashed rgba(217,119,6,0.35);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 700;
+  .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .work-chip {
+    background: var(--accent-soft); color: var(--accent-text);
+    border: 1px solid var(--accent); border-radius: 20px;
+    padding: 6px 11px; font-size: 11.5px; font-weight: 800; cursor: pointer;
   }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
-  .badge-paid { background: #dcfce7; color: #166534; }
-  .badge-udhar { background: #fee2e2; color: #991b1b; }
-  .badge-packet { background: #fef3c7; color: #92400e; }
-  .date-group-header {
-    background: var(--navy);
-    color: #fbbf24;
-    font-weight: 800;
-    font-size: 12px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    margin: 12px 0 8px;
-    display: flex;
-    justify-content: space-between;
+  .work-chip.selected { background: var(--header-bg); color: #fbbf24; border-color: var(--header-bg); }
+
+  .entry-item {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: var(--pad); margin-bottom: 9px; box-shadow: var(--shadow);
+  }
+  .entry-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .breakdown-box {
+    margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+    background: var(--surface); border: 1px dashed var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 11.5px; font-weight: 700;
+  }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 800; }
+  .badge-paid { background: var(--green-soft); color: var(--green); }
+  .badge-udhar { background: var(--red-soft); color: var(--red); }
+  .badge-packet { background: var(--accent-soft); color: var(--accent-text); }
+
+  .group-header {
+    background: var(--header-bg); color: #fbbf24;
+    padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
   }
 
   .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
   .theme-chip {
-    border: 2px solid var(--border);
-    border-radius: 12px;
-    padding: 8px 6px;
-    text-align: center;
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
-    background: var(--card);
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    border: 2px solid var(--border); border-radius: 12px; padding: 8px 6px;
+    font-size: 11.5px; font-weight: 800; cursor: pointer; background: var(--card); color: var(--text);
+    display: flex; align-items: center; gap: 6px;
   }
-  .theme-chip.active { border-color: #f59e0b; background: rgba(245,158,11,0.16); }
-  .theme-swatch { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(128,128,128,0.3); }
+  .theme-chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); }
+  .swatch { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(0,0,0,0.2); }
 
   .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
   .toggle-row:last-child { border-bottom: none; }
   .switch { position: relative; display: inline-block; width: 46px; height: 25px; flex-shrink: 0; }
   .switch input { opacity: 0; width: 0; height: 0; }
-  .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .2s; border-radius: 25px; }
-  .slider:before { position: absolute; content: ""; height: 19px; width: 19px; left: 3px; bottom: 3px; background-color: white; transition: .2s; border-radius: 50%; }
-  input:checked + .slider { background-color: #059669; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; transition: .2s; border-radius: 25px; }
+  .slider:before { position: absolute; content: ""; height: 19px; width: 19px; left: 3px; bottom: 3px; background: #fff; transition: .2s; border-radius: 50%; }
+  input:checked + .slider { background: var(--green); }
   input:checked + .slider:before { transform: translateX(21px); }
 
   .bottom-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    padding: 6px 2px 8px;
-    z-index: 50;
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+    border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr);
+    padding: 6px 2px 8px; z-index: 50;
   }
   .nav-item {
-    border: none;
-    background: transparent;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--muted);
-    cursor: pointer;
-    padding: 2px;
-    position: relative;
+    border: none; background: transparent; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px; font-size: 10.5px;
+    font-weight: 800; color: var(--muted); cursor: pointer; padding: 2px; position: relative;
   }
-  .nav-item.active { color: #d97706; }
+  .nav-item.active { color: var(--accent); }
   .nav-icon { font-size: 18px; line-height: 1; }
   .nav-item.plus-btn .nav-icon {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    color: #0f172a;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: 900;
-    margin-top: -10px;
+    background: linear-gradient(135deg, #fbbf24, #d97706); color: #0f172a;
+    width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; margin-top: -10px;
   }
   .nav-dot { position: absolute; top: 1px; right: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
 
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15,23,42,0.72);
-    z-index: 90;
-    display: none;
-    align-items: flex-end;
-    justify-content: center;
-  }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 90; display: none; align-items: flex-end; justify-content: center; }
   .modal-backdrop.open { display: flex; }
-  .modal-sheet {
-    background: var(--card);
-    color: var(--text);
-    width: 100%;
-    max-width: 760px;
-    max-height: 92vh;
-    overflow-y: auto;
-    border-radius: 20px 20px 0 0;
-    padding: 16px;
-  }
+  .modal-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto; border-radius: 20px 20px 0 0; padding: 16px; }
+
   .toast {
-    position: fixed;
-    top: 68px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #0f172a;
-    color: #fbbf24;
-    padding: 9px 16px;
-    border-radius: 20px;
-    font-size: 12.5px;
-    font-weight: 700;
-    z-index: 120;
-    display: none;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-    text-align: center;
-    max-width: 92vw;
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fbbf24; padding: 9px 16px; border-radius: 20px;
+    font-size: 12.5px; font-weight: 800; z-index: 120; display: none; max-width: 92vw; text-align: center;
   }
 
-  /* Report & A4 Print Styles */
-  #a4ReportModal .modal-sheet { max-width: 900px; }
-  .report-export-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
-  .a4-paper-wrapper { background: #cbd5e1; padding: 12px; border-radius: 12px; margin-top: 10px; overflow-x: auto; }
-  .a4-preview-box {
-    background: #ffffff;
-    color: #0f172a;
-    border: 1px solid #94a3b8;
-    border-radius: 4px;
-    padding: 18px;
-    min-width: 680px;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.14);
-  }
-  .a4-header-banner {
-    border-bottom: 2px solid #0f172a;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .a4-summary-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    margin-bottom: 10px;
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 8px;
-    font-size: 11px;
-  }
-  .a4-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-  .a4-table th, .a4-table td { border: 1px solid #334155; padding: 6px 7px; text-align: left; }
-  .a4-table th { background: #fef3c7; color: #0f172a; font-weight: 800; }
-  .a4-table tr:nth-child(even) td { background: #f8fafc; }
-  .a4-table tfoot td { background: #e2e8f0 !important; font-weight: 900; border-top: 2px solid #0f172a; }
+  #a4ReportModal .modal-sheet { max-width: 880px; }
+  .a4-paper-wrap { background: #cbd5e1; padding: 10px; border-radius: 12px; margin-top: 10px; overflow-x: auto; }
+  .a4-sheet { background: #ffffff; color: #0f172a; padding: 16px; min-width: 660px; border: 1px solid #94a3b8; }
+  .a4-table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
+  .a4-table th, .a4-table td { border: 1px solid #334155; padding: 5px 6px; text-align: left; }
+  .a4-table th { background: #fef3c7; font-weight: 800; }
+  .a4-table tfoot td { background: #e2e8f0; font-weight: 900; }
 
   #printArea { display: none; }
   @media print {
     @page { size: A4 portrait; margin: 10mm; }
     body { background: #ffffff !important; color: #000000 !important; padding-bottom: 0 !important; }
-    .mantra, .topbar, .container, .bottom-nav, .modal-backdrop, .toast { display: none !important; }
-    #printArea { display: block !important; width: 100%; color: #000; }
+    .mantra-bar, .topbar, .container, .bottom-nav, .modal-backdrop, .toast { display: none !important; }
+    #printArea { display: block !important; width: 100%; color: #000000; }
     .a4-table { font-size: 10px; }
-    .a4-table th, .a4-table td { padding: 4px 5px; white-space: normal; }
+    .a4-table th, .a4-table td { padding: 4px 5px; }
   }
 </style>
 </head>
-<body data-theme="classic" data-view="standard">
-  <div class="mantra" id="dispMantra">ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः</div>
+<body data-theme="classic" data-look="card-modern">
 
-  <div class="topbar">
+  <div class="mantra-bar" id="dispMantra">ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः</div>
+
+  <header class="topbar">
     <div class="brand">
       <div class="logo-badge" id="dispLogo">ML</div>
       <div>
@@ -492,34 +374,46 @@
       </div>
     </div>
     <div class="top-actions">
-      <button type="button" id="btnTopBackup" class="pill-btn live">
-        <span class="dot" id="cloudStatusDot"></span>
-        <span id="cloudStatusText">💾 बैकअप / Cloud</span>
-      </button>
+      <button type="button" id="btnTopBackup" class="pill-btn live"><span class="dot"></span> 💾 बैकअप</button>
       <button type="button" id="btnTopAdmin" class="pill-btn">🔐 Admin</button>
     </div>
+  </header>
+
+  <div id="w-kuberBanner" class="kuber-banner" style="margin:8px 12px 0; display:flex; flex-direction:row; justify-content:space-between; align-items:center; gap:6px; flex-wrap:nowrap;">
+    <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+      <div class="kuber-art" id="kuberArtContainer" style="width:64px; height:64px; border-radius:14px;"></div>
+      <span style="font-weight:900; font-size:15px; color:#fbbf24; white-space:nowrap;">शुभ</span>
+    </div>
+    <div style="text-align:center; flex:1; min-width:0; padding:0 2px;">
+      <div class="kuber-title" style="font-size:13.5px;">श्री धन कुबेर जी</div>
+      <div class="kuber-mantra" style="font-size:10.5px;">ॐ यक्षाय कुबेराय वैश्रवणाय धनधान्याधिपतये नमः</div>
+    </div>
+    <span style="font-weight:900; font-size:15px; color:#fbbf24; white-space:nowrap; flex-shrink:0;">लाभ</span>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
-  <div class="container" id="swipeArea">
-    <!-- TAB 0: सारांश -->
-    <div id="tab-0" class="tab-panel active">
+  <main class="container" id="swipeArea">
+    <section id="tab-0" class="tab-panel active">
       <div id="notes-tab-0"></div>
 
-      <div id="w-kuberBanner" class="kuber-banner">
-        <div class="kuber-art" id="kuberArtContainer"></div>
-        <div>
-          <div class="kuber-title">🙏 श्री धन कुबेर जी महाराज • शुभ लाभ</div>
-          <div class="kuber-mantra">ॐ यक्षाय कुबेराय वैश्रवणाय धनधान्याधिपतये नमः</div>
+      <div id="smartFeaturesStrip" class="card" style="padding:10px 12px; background:var(--surface); border-color:var(--accent);">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-weight:900; font-size:12.5px; color:var(--accent-text);">⚡ स्मार्ट फीचर्स</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" id="btnSmartUdharAlert" class="btn-outline" style="padding:5px 9px; font-size:11px;">🔔 उधार अलर्ट</button>
+            <button type="button" id="btnSmartStockAlert" class="btn-outline" style="padding:5px 9px; font-size:11px;">⚖️ चांदी स्टॉक</button>
+            <button type="button" id="btnSmartQuickEntry" class="btn-gold" style="padding:5px 9px; font-size:11px;">⚡ तेज़ एंट्री</button>
+          </div>
         </div>
+        <div id="smartFeatureStatus" style="font-size:11.5px; color:var(--muted); margin-top:6px;">स्मार्ट चेक तैयार: उधार, चांदी स्टॉक व तेज़ एंट्री उपलब्ध।</div>
       </div>
 
-      <div class="filter-bar">
-        <button type="button" class="filter-btn active" data-filter="today">Today</button>
-        <button type="button" class="filter-btn" data-filter="month">Month</button>
-        <button type="button" class="filter-btn" data-filter="date">Pick Date</button>
-        <button type="button" class="filter-btn" data-filter="all">All Time</button>
+      <div class="period-bar">
+        <button type="button" class="period-btn active" data-period="today">Today</button>
+        <button type="button" class="period-btn" data-period="month">Month</button>
+        <button type="button" class="period-btn" data-period="date">Pick Date</button>
+        <button type="button" class="period-btn" data-period="all">All Time</button>
       </div>
       <div id="pickDateRow" style="display:none; margin-bottom:10px;">
         <input type="date" id="customFilterDate">
@@ -537,84 +431,84 @@
         </div>
       </div>
 
-      <div id="cashTraceBox" class="cash-trace-box" style="display:none;">
-        <div class="cash-trace-title">
-          <span>💵 पैसा आ गया — पूरा विवरण</span>
-          <button type="button" id="btnCloseCashTrace" class="btn-outline" style="padding:4px 8px; font-size:11px;">बंद करें ✕</button>
+      <div id="cashTraceBox" class="card" style="display:none; background:var(--green-soft); border-color:#34d399;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:13px; color:var(--green);">💵 पैसा आ गया — पूरा विवरण</strong>
+          <button type="button" id="btnCloseCashTrace" class="btn-outline" style="padding:3px 8px; font-size:11px;">बंद करें ✕</button>
         </div>
         <div id="cashTraceList"></div>
       </div>
 
-      <div id="w-silverRateBar" class="rate-card">
-        <div class="rate-row">
+      <div id="w-silverRateBar" class="rate-banner">
+        <div class="rate-flex">
           <div>
             <div style="font-size:12px; font-weight:800;">● रायपुर सराफा चांदी भाव (Raipur Sarafa)</div>
-            <div class="rate-val">₹<span id="dispRate">159</span>/g <span style="font-size:12px; font-weight:600;">(₹<span id="dispKgRate">1,59,000</span>/kg)</span></div>
-            <div style="font-size:11px;">+ ₹<span id="dispMarkup">30</span>/g चांदी भाव में जुड़कर लगेगा</div>
+            <div class="rate-big">₹<span id="dispRate">159</span>/g <span style="font-size:12px; font-weight:700;">(₹<span id="dispKgRate">1,59,000</span>/kg)</span></div>
+            <div style="font-size:11px; font-weight:700;">+ ₹<span id="dispMarkup">30</span>/g चांदी भाव में जुड़कर लगेगा</div>
           </div>
-          <button type="button" id="btnChangeSilverRate" class="btn-dark">✏️ भाव बदलें</button>
+          <button type="button" id="btnQuickRateToggle" class="btn-dark">✏️ भाव बदलें</button>
         </div>
-        <div id="inlineRateEditor" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #d97706;">
+        <div id="quickRateBox" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed var(--accent);">
           <div class="row-2" style="margin-bottom:8px;">
-            <div>
-              <label style="color:#78350f;">चांदी भाव (₹/g)</label>
-              <input type="number" step="0.01" id="quickRateInput">
-            </div>
-            <div>
-              <label style="color:#78350f;">एक्स्ट्रा (+₹/g)</label>
-              <input type="number" step="0.01" id="quickMarkupInput">
-            </div>
+            <div><label>चांदी भाव (₹/g)</label><input type="number" step="0.01" id="quickRateVal"></div>
+            <div><label>एक्स्ट्रा (+₹/g)</label><input type="number" step="0.01" id="quickMarkupVal"></div>
           </div>
           <div class="row-2">
-            <button type="button" id="btnApplyQuickRate" class="btn-gold" style="padding:8px 10px;">✅ भाव सेव करें</button>
-            <button type="button" id="btnCancelQuickRate" class="btn-outline" style="padding:8px 10px;">रद्द करें</button>
+            <button type="button" id="btnSaveQuickRate" class="btn-gold">✅ भाव सेव करें</button>
+            <button type="button" id="btnCancelQuickRate" class="btn-outline">रद्द करें</button>
           </div>
         </div>
       </div>
 
-      <div id="w-quickActions" class="quick-row">
+      <div id="w-quickActions" class="quick-2">
         <button type="button" id="btnOpenBatchVoice" class="btn-gold">🎤 बोलकर एंट्री (Batch)</button>
-        <button type="button" id="btnOpenA4Report" class="btn-dark" style="font-weight:800; border-radius:12px;">📊 Sheet / PDF / A4 प्रिंट</button>
+        <button type="button" id="btnOpenA4Report" class="btn-dark" style="border-radius:12px;">📄 A4 रिपोर्ट / PDF</button>
       </div>
 
-      <div id="w-kpiCards" class="kpi-grid">
-        <div class="kpi-box" data-goto-tab="4">
+      <div id="w-kpiCards" class="main-5-grid">
+        <div class="kpi-card" data-goto-tab="4">
           <div class="kpi-title">कुल कमाई (चांदी + मजदूरी)</div>
-          <div class="kpi-num" id="kpiWorkTotal">₹0</div>
+          <div class="kpi-val" id="kpiWorkTotal">₹0</div>
           <div class="kpi-sub" id="kpiWorkCount">0 बिल</div>
         </div>
-        <div class="kpi-box green" id="kpiCashInBox">
-          <div class="kpi-title" style="color:#065f46;">पैसा आ गया 👆</div>
-          <div class="kpi-num" style="color:#059669;" id="kpiCashIn">₹0</div>
+        <div class="kpi-card green" id="kpiCashInCard">
+          <div class="kpi-title" style="color:var(--green);">पैसा आ गया 👆</div>
+          <div class="kpi-val" style="color:var(--green);" id="kpiCashIn">₹0</div>
           <div class="kpi-sub">नकद + उधार जमा</div>
         </div>
-        <div class="kpi-box amber" data-goto-tab="4">
-          <div class="kpi-title" style="color:#92400e;">📦 पैकेट पड़ा है</div>
-          <div class="kpi-num" style="color:#d97706;" id="kpiPacketAmt">₹0</div>
-          <div class="kpi-sub" id="kpiPacketCount">0 पैकेट →</div>
+        <div class="kpi-card amber" id="kpiPacketCard">
+          <div class="kpi-title" style="color:var(--accent-text);">📦 पैकेट पड़ा है 👆</div>
+          <div class="kpi-val" style="color:var(--accent-text);" id="kpiPacketAmt">₹0</div>
+          <div class="kpi-sub" id="kpiPacketCount">0 पैकेट • तुरंत देखें</div>
         </div>
-        <div class="kpi-box red" data-goto-tab="2">
-          <div class="kpi-title" style="color:#991b1b;">⏳ उधार बकाया</div>
-          <div class="kpi-num" style="color:#dc2626;" id="kpiUdharAmt">₹0</div>
+        <div class="kpi-card rose" data-goto-tab="2">
+          <div class="kpi-title" style="color:var(--red);">⏳ उधार बकाया</div>
+          <div class="kpi-val" style="color:var(--red);" id="kpiUdharAmt">₹0</div>
           <div class="kpi-sub" id="kpiUdharCount">0 ग्राहक →</div>
+        </div>
+        <div class="kpi-card full-span" data-goto-tab="3">
+          <div>
+            <div class="kpi-title" style="color:var(--red);">💸 कुल खर्चा (Total Expense)</div>
+            <div class="kpi-sub" id="kpiExpenseCount">0 खर्चे • विवरण देखने के लिए टैप करें</div>
+          </div>
+          <div class="kpi-val" style="color:var(--red); font-size:22px; margin:0;" id="kpiExpenseTotal">₹0</div>
         </div>
       </div>
 
       <div id="w-silverAvgCard" class="card">
-        <div style="font-weight:800; font-size:13.5px; margin-bottom:6px;">🥈 चांदी (असली भाव + मार्कअप) व मजदूरी हिसाब</div>
-        <div class="row-2" style="font-size:12px; margin-bottom:6px;">
-          <div style="background:rgba(217,119,6,0.09); padding:8px; border-radius:10px;">
+        <div style="font-weight:900; font-size:13.5px; margin-bottom:6px;">🥈 चांदी (असली भाव + ₹30/g) व मजदूरी का अलग-अलग हिसाब</div>
+        <div class="row-2" style="font-size:12px;">
+          <div style="background:var(--surface); padding:8px; border-radius:10px; border:1px solid var(--border);">
             <div style="color:var(--muted);">चांदी वजन व कुल चांदी कीमत</div>
-            <b id="sumSilverWt" style="font-size:13px;">0.00 g</b> • <b id="sumSilverAmt" style="color:#b45309; font-size:13.5px;">₹0</b>
-            <div style="font-size:11px; margin-top:2px;">असली भाव: <b id="sumActualSilverAmt">₹0</b> | एक्स्ट्रा: <b id="sumExtraSilverAmt" style="color:var(--green);">₹0</b></div>
+            <b id="sumSilverWt">0.00 g</b> • <b id="sumSilverAmt" style="color:var(--accent-text);">₹0</b>
+            <div style="font-size:11px; margin-top:3px;">असली भाव: <b id="sumActualSilverAmt">₹0</b> | +₹30/g: <b id="sumExtraSilverAmt" style="color:var(--green);">₹0</b></div>
           </div>
-          <div style="background:rgba(37,99,235,0.09); padding:8px; border-radius:10px;">
+          <div style="background:var(--surface); padding:8px; border-radius:10px; border:1px solid var(--border);">
             <div style="color:var(--muted);">मजदूरी व स्टॉक बचा</div>
-            <div style="margin-top:2px;">मजदूरी: <b id="sumLabor" style="color:var(--blue); font-size:13px;">₹0</b></div>
-            <div style="margin-top:2px;">बचा स्टॉक: <b id="sumStockLeft" style="color:var(--gold); font-size:13px;">0.00 g</b></div>
+            <div style="margin-top:3px;">मजदूरी: <b id="sumLabor" style="color:var(--blue);">₹0</b></div>
+            <div style="margin-top:3px;">बचा स्टॉक: <b id="sumStockLeft" style="color:var(--accent-text);">0.00 g</b></div>
           </div>
         </div>
-        <div style="font-size:12px; text-align:right; font-weight:800;">कुल काम (चांदी + मजदूरी): <span id="sumGrandWork" style="color:var(--green);">₹0</span></div>
       </div>
 
       <div id="w-recentEntries">
@@ -624,10 +518,9 @@
         </div>
         <div id="recentList"></div>
       </div>
-    </div>
+    </section>
 
-    <!-- TAB 1: नई एंट्री -->
-    <div id="tab-1" class="tab-panel">
+    <section id="tab-1" class="tab-panel">
       <div id="notes-tab-1"></div>
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -635,53 +528,63 @@
           <button type="button" id="cancelFormEditBtn" class="btn-outline" style="display:none; padding:4px 9px; font-size:11px;">रद्द करें ✕</button>
         </div>
         <input type="hidden" id="eEditId" value="">
+
         <div class="row-2">
           <div class="form-group"><label>तारीख</label><input type="date" id="eDate"></div>
           <div class="form-group"><label>मोबाइल नंबर</label><input type="tel" id="ePhone" placeholder="98XXXXXXXX"></div>
         </div>
+
         <div class="form-group">
           <label>ग्राहक का नाम *</label>
           <input type="text" id="eName" list="custSuggestions" placeholder="जैसे: राहुल सोनी">
           <datalist id="custSuggestions"></datalist>
-          <div id="custSuggestChips" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
+          <div id="custSuggestChips" class="chips-wrap"></div>
         </div>
-        <div class="row-2">
-          <div class="form-group">
-            <label>काम / आइटम</label>
-            <select id="eItem">
-              <option value="Single Name Pendant (Cutting)">Single Name Pendant (₹300)</option>
-              <option value="Single Name + Engraving">Single Name + Engraving (₹500)</option>
-              <option value="Couple Name Pendant">Couple Name Pendant (₹500)</option>
-              <option value="Couple Name + Engraving">Couple Name + Engraving (₹600)</option>
-              <option value="Silver Kada / Bracelet">पन्जाबी कड़ा / ब्रेसलेट</option>
-              <option value="Ring / Locket / Coin">अंगूठी / लॉकेट / सिक्का</option>
-              <option value="Laser Soldering / Polish">लेजर सोल्डरिंग / पॉलिश</option>
-              <option value="Custom Work">अन्य कस्टम काम</option>
-            </select>
+
+        <div class="form-group">
+          <label>काम का प्रकार (1-क्लिक सजेशन से मजदूरी तुरंत भरें)</label>
+          <input type="text" id="eItem" placeholder="काम लिखें या नीचे चिप चुनें...">
+          <div id="workSuggestionChips" class="chips-wrap"></div>
+        </div>
+
+        <div class="card" style="padding:10px 12px; background:var(--accent-soft); border-color:var(--accent); margin-bottom:10px;">
+          <div class="toggle-row" style="padding:0;">
+            <div>
+              <div style="font-weight:900; font-size:13px; color:var(--accent-text);">Apni Chandi Lagi Hai? (Dukaan Ki Chandi)</div>
+              <div style="font-size:11px; color:var(--muted);">ON karne par Rate + Extra/g judega; OFF rakhne par sirf Majuri lagegi</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="eOwnSilverToggle" checked>
+              <span class="slider"></span>
+            </label>
           </div>
-          <div class="form-group">
-            <label>धातु</label>
+          <div style="margin-top:8px;">
+            <label style="font-size:11px;">Dhatu Type (Customer Gold/Silver)</label>
             <select id="eMetal">
-              <option value="silver_own">हमारी चांदी (भाव + मार्कअप)</option>
-              <option value="silver_cust">ग्राहक की चांदी (सिर्फ मजदूरी)</option>
-              <option value="gold_cust">ग्राहक का सोना (सिर्फ मजदूरी)</option>
+              <option value="silver_own">Apni Chandi (Rate + Extra/g)</option>
+              <option value="silver_cust">Grahak Ki Chandi (Sirf Majuri)</option>
+              <option value="gold_cust">Grahak Ka Sona (Sirf Majuri)</option>
             </select>
           </div>
         </div>
+
         <div class="row-3">
           <div class="form-group"><label>चांदी वजन (g)</label><input type="number" step="0.01" id="eWeight" placeholder="0.00"></div>
           <div class="form-group"><label>आज का भाव (₹/g)</label><input type="number" step="0.01" id="eRate"></div>
           <div class="form-group"><label>एक्स्ट्रा (+₹/g)</label><input type="number" step="0.01" id="eExtra" value="30"></div>
         </div>
-        <div class="row-3" style="background:rgba(245,158,11,0.09); padding:8px; border-radius:12px; margin-bottom:10px; font-size:12px; align-items:center;">
+
+        <div class="row-3" style="background:var(--surface); padding:8px; border-radius:12px; border:1px solid var(--border); margin-bottom:10px; font-size:12px; align-items:center;">
           <div>भाव + एक्स्ट्रा: <b id="dispFinalSilverRate">₹189/g</b></div>
-          <div>चांदी की कीमत: <b id="dispSilverCost" style="color:#b45309;">₹0</b></div>
+          <div>चांदी की कीमत: <b id="dispSilverCost" style="color:var(--accent-text);">₹0</b></div>
           <div class="form-group" style="margin:0;"><label style="margin-bottom:2px;">मजदूरी (₹)</label><input type="number" id="eLabor" value="300" style="padding:6px 8px;"></div>
         </div>
+
         <div class="row-2">
           <div class="form-group"><label>कुल बिल = चांदी + मजदूरी (₹)</label><input type="number" id="eTotal" style="font-weight:900;"></div>
           <div class="form-group"><label>जमा / एडवांस (₹)</label><input type="number" id="ePaid" placeholder="0"></div>
         </div>
+
         <div class="row-2">
           <div class="form-group">
             <label>स्थिति</label>
@@ -692,23 +595,30 @@
           </div>
           <div class="form-group"><label>नोट</label><input type="text" id="eNote" placeholder="विवरण..."></div>
         </div>
+
         <button type="button" id="eSubmitBtn" class="btn-gold" style="width:100%; font-size:15px; padding:13px;">💾 बिल सेव करें</button>
       </div>
-    </div>
+    </section>
 
-    <!-- TAB 2: उधार -->
-    <div id="tab-2" class="tab-panel">
+    <section id="tab-2" class="tab-panel">
       <div id="notes-tab-2"></div>
-      <div class="card" style="background:var(--red-bg); border-color:#fca5a5;">
-        <div style="font-size:12px; font-weight:700; color:var(--red);">कुल उधार बकाया</div>
+      <div class="card" style="background:var(--red-soft); border-color:#fca5a5;">
+        <div style="font-size:12px; font-weight:800; color:var(--red);">कुल उधार बकाया (ग्राहक ग्रुप अनुसार)</div>
         <div style="font-size:24px; font-weight:900; color:var(--red);" id="udharTabTotal">₹0</div>
       </div>
       <div id="udharList"></div>
-    </div>
+    </section>
 
-    <!-- TAB 3: खर्चा -->
-    <div id="tab-3" class="tab-panel">
+    <section id="tab-3" class="tab-panel">
       <div id="notes-tab-3"></div>
+      <div class="card" style="background:var(--red-soft); border-color:#fca5a5; display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-size:12px; font-weight:800; color:var(--red);">कुल खर्चा (Total Expense)</div>
+          <div style="font-size:11px; color:var(--muted);" id="expSummarySub">0 खर्चे दर्ज</div>
+        </div>
+        <div style="font-size:24px; font-weight:900; color:var(--red);" id="expTabTotal">₹0</div>
+      </div>
+
       <div class="card">
         <div style="font-weight:900; font-size:15px; margin-bottom:8px;">💸 नया खर्चा लिखें</div>
         <div class="row-2">
@@ -718,13 +628,17 @@
         <div class="form-group"><label>विवरण</label><input type="text" id="expDesc" placeholder="खर्चे का विवरण..."></div>
         <button type="button" id="btnSaveExpense" class="btn-dark" style="width:100%; padding:11px;">➕ खर्चा जोड़ें</button>
       </div>
-      <div id="expenseList"></div>
-    </div>
 
-    <!-- TAB 4: हिसाब -->
-    <div id="tab-4" class="tab-panel">
+      <div id="expenseList"></div>
+    </section>
+
+    <section id="tab-4" class="tab-panel">
       <div id="notes-tab-4"></div>
       <div class="card" style="padding:10px 12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="font-size:13.5px;">📒 पूरा हिसाब रजिस्टर</strong>
+          <span class="badge badge-paid" id="hisabBillCounter">कुल बिल: 0</span>
+        </div>
         <div class="row-2" style="margin-bottom:8px;">
           <input type="text" id="searchHisab" placeholder="🔍 नाम या काम खोजें...">
           <select id="hisabSortMode">
@@ -737,58 +651,53 @@
           <input type="date" id="hisabFromDate">
           <input type="date" id="hisabToDate">
         </div>
-        <button type="button" id="btnHisabA4Report" class="btn-gold" style="width:100%; padding:10px;">📊 रिपोर्ट देखें: Sheet / PDF / A4 साइज प्रिंट</button>
+        <button type="button" id="btnHisabA4Report" class="btn-gold" style="width:100%; padding:9px;">📄 A4 रिपोर्ट देखें व प्रिंट / PDF करें</button>
       </div>
       <div id="hisabList"></div>
-    </div>
+    </section>
 
-    <!-- TAB 5: सेटिंग्स -->
-    <div id="tab-5" class="tab-panel">
+    <section id="tab-5" class="tab-panel">
       <div class="card">
-        <div style="font-weight:900; font-size:15px;">🎨 11 ऐप थीम चुनें (तुरंत लुक व व्यू बदलें)</div>
-        <div class="theme-grid">
-          <div class="theme-chip active" id="th-classic" data-theme-id="classic"><div class="theme-swatch" style="background:#0f172a;"></div>1. Navy Gold</div>
-          <div class="theme-chip" id="th-dark" data-theme-id="dark"><div class="theme-swatch" style="background:#030712;"></div>2. Dark Mode</div>
-          <div class="theme-chip" id="th-royal" data-theme-id="royal"><div class="theme-swatch" style="background:#4a044e;"></div>3. Royal</div>
-          <div class="theme-chip" id="th-emerald" data-theme-id="emerald"><div class="theme-swatch" style="background:#064e3b;"></div>4. Emerald</div>
-          <div class="theme-chip" id="th-saffron" data-theme-id="saffron"><div class="theme-swatch" style="background:#7c2d12;"></div>5. भगवा</div>
-          <div class="theme-chip" id="th-ocean-sapphire" data-theme-id="ocean-sapphire"><div class="theme-swatch" style="background:#0c4a6e;"></div>6. Sapphire</div>
-          <div class="theme-chip" id="th-midnight-gold" data-theme-id="midnight-gold"><div class="theme-swatch" style="background:#f59e0b;"></div>7. Black Gold</div>
-          <div class="theme-chip" id="th-sandstone-bahi" data-theme-id="sandstone-bahi"><div class="theme-swatch" style="background:#ca8a04;"></div>8. बही-खाता</div>
-          <div class="theme-chip" id="th-cyber-cyan" data-theme-id="cyber-cyan"><div class="theme-swatch" style="background:#06b6d4;"></div>9. Cyber Cyan</div>
-          <div class="theme-chip" id="th-crimson-raj" data-theme-id="crimson-raj"><div class="theme-swatch" style="background:#881337;"></div>10. Crimson</div>
-          <div class="theme-chip" id="th-mint-jade" data-theme-id="mint-jade"><div class="theme-swatch" style="background:#0d9488;"></div>11. Mint Jade</div>
-        </div>
-
-        <div style="margin-top:12px;">
-          <label>📐 व्यू स्टाइल (View Layout)</label>
-          <div class="row-3">
-            <button type="button" class="btn-outline view-mode-btn" data-view-mode="standard">सामान्य व्यू</button>
-            <button type="button" class="btn-outline view-mode-btn" data-view-mode="compact">कॉम्पैक्ट व्यू</button>
-            <button type="button" class="btn-outline view-mode-btn" data-view-mode="ledger">खाता व्यू</button>
-          </div>
+        <div style="font-weight:900; font-size:15px;">🎨 16 ऐप थीम चुनें (तुरंत लुक बदलें)</div>
+        <div class="theme-grid" id="mainThemeGrid">
+          <div class="theme-chip active" id="th-classic" data-theme-id="classic"><div class="swatch" style="background:#1e1b4b;"></div>1. Classic Indigo</div>
+          <div class="theme-chip" id="th-dark-gold" data-theme-id="dark-gold"><div class="swatch" style="background:#f59e0b;"></div>2. Dark Gold</div>
+          <div class="theme-chip" id="th-royal-maroon" data-theme-id="royal-maroon"><div class="swatch" style="background:#4c0519;"></div>3. Royal Maroon</div>
+          <div class="theme-chip" id="th-emerald-jewel" data-theme-id="emerald-jewel"><div class="swatch" style="background:#064e3b;"></div>4. Emerald</div>
+          <div class="theme-chip" id="th-kesariya-raj" data-theme-id="kesariya-raj"><div class="swatch" style="background:#7c2d12;"></div>5. केसरिया</div>
+          <div class="theme-chip" id="th-ocean-sapphire" data-theme-id="ocean-sapphire"><div class="swatch" style="background:#0c4a6e;"></div>6. Sapphire</div>
+          <div class="theme-chip" id="th-midnight-gold" data-theme-id="midnight-gold"><div class="swatch" style="background:#1c1917;"></div>7. Black Gold</div>
+          <div class="theme-chip" id="th-sandstone-bahi" data-theme-id="sandstone-bahi"><div class="swatch" style="background:#ca8a04;"></div>8. बही-खाता</div>
+          <div class="theme-chip" id="th-cyber-cyan" data-theme-id="cyber-cyan"><div class="swatch" style="background:#06b6d4;"></div>9. Cyber Cyan</div>
+          <div class="theme-chip" id="th-crimson-raj" data-theme-id="crimson-raj"><div class="swatch" style="background:#881337;"></div>10. Crimson</div>
+          <div class="theme-chip" id="th-mint-jade" data-theme-id="mint-jade"><div class="swatch" style="background:#0d9488;"></div>11. Mint Jade</div>
+          <div class="theme-chip" id="th-rose-gold" data-theme-id="rose-gold"><div class="swatch" style="background:#e11d48;"></div>12. Rose Gold</div>
+          <div class="theme-chip" id="th-olive-brass" data-theme-id="olive-brass"><div class="swatch" style="background:#365314;"></div>13. Olive Brass</div>
+          <div class="theme-chip" id="th-plum-velvet" data-theme-id="plum-velvet"><div class="swatch" style="background:#3b0764;"></div>14. Plum Velvet</div>
+          <div class="theme-chip" id="th-slate-copper" data-theme-id="slate-copper"><div class="swatch" style="background:#c2410c;"></div>15. Slate Copper</div>
+          <div class="theme-chip" id="th-teal-gold" data-theme-id="teal-gold"><div class="swatch" style="background:#115e59;"></div>16. Teal Gold</div>
         </div>
       </div>
 
       <div class="card">
-        <div style="font-weight:900; font-size:15px; margin-bottom:8px;">👁️ होम स्क्रीन कार्ड पिन / अनपिन</div>
-        <div class="toggle-row"><span>🙏 श्री धन कुबेर जी दर्शन पिन करें</span><label class="switch"><input type="checkbox" id="vis-kuberBanner" data-vis-key="kuberBanner"><span class="slider"></span></label></div>
+        <div style="font-weight:900; font-size:15px; margin-bottom:8px;">👁️ होम स्क्रीन कार्ड दिखाएं / छुपाएं</div>
+        <div class="toggle-row"><span>🙏 श्री धन कुबेर जी दर्शन</span><label class="switch"><input type="checkbox" id="vis-kuberBanner" data-vis-key="kuberBanner"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>💰 गल्ले में नकद बॉक्स</span><label class="switch"><input type="checkbox" id="vis-gallaHero" data-vis-key="gallaHero"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>🥈 चांदी भाव पट्टी</span><label class="switch"><input type="checkbox" id="vis-silverRateBar" data-vis-key="silverRateBar"><span class="slider"></span></label></div>
-        <div class="toggle-row"><span>🎤 बोलकर एंट्री व रिपोर्ट बटन</span><label class="switch"><input type="checkbox" id="vis-quickActions" data-vis-key="quickActions"><span class="slider"></span></label></div>
-        <div class="toggle-row"><span>📊 4 मुख्य कार्ड</span><label class="switch"><input type="checkbox" id="vis-kpiCards" data-vis-key="kpiCards"><span class="slider"></span></label></div>
-        <div class="toggle-row"><span>⚖️ चांदी व मजदूरी अलग-अलग सारांश</span><label class="switch"><input type="checkbox" id="vis-silverAvgCard" data-vis-key="silverAvgCard"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span>🎤 बोलकर एंट्री व A4 रिपोर्ट बटन</span><label class="switch"><input type="checkbox" id="vis-quickActions" data-vis-key="quickActions"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span>📊 5 मुख्य कार्ड (कमाई, जमा, पैकेट, उधार, खर्चा)</span><label class="switch"><input type="checkbox" id="vis-kpiCards" data-vis-key="kpiCards"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span>⚖️ चांदी व मजदूरी का अलग-अलग हिसाब</span><label class="switch"><input type="checkbox" id="vis-silverAvgCard" data-vis-key="silverAvgCard"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>📋 हाल की एंट्री</span><label class="switch"><input type="checkbox" id="vis-recentEntries" data-vis-key="recentEntries"><span class="slider"></span></label></div>
       </div>
 
       <div class="card">
         <div class="row-2">
           <button type="button" id="btnSettingsAdmin" class="btn-dark">🔐 Admin Panel (पूरा एडिट)</button>
-          <button type="button" id="btnSettingsBackup" class="btn-green">💾 बैकअप / Restore</button>
+          <button type="button" id="btnSettingsBackup" class="btn-green">💾 बैकअप / Cloud</button>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <nav class="bottom-nav">
     <button type="button" class="nav-item active" data-nav-tab="0"><span class="nav-icon">🏠</span><span>सारांश</span></button>
@@ -799,7 +708,6 @@
     <button type="button" class="nav-item" data-nav-tab="5"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
   </nav>
 
-  <!-- BATCH VOICE MODAL -->
   <div id="voiceBatchModal" class="modal-backdrop" data-modal-id="voiceBatchModal">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -807,7 +715,7 @@
         <button type="button" class="btn-outline" data-close-modal="voiceBatchModal">✕</button>
       </div>
       <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
-        एक साथ कई ग्राहकों का नाम और वजन बोलें या लिखें (जैसे: <i>राहुल 4.5 ग्राम, सुरेश 3ग्राम मजदूरी 400, रमेश 6.2 ग्राम, महेश 2.5ग्राम</i>) — चांदी भाव में +₹<span id="voiceExtraLabel">30</span> अपने आप जुड़ जाएगा।
+        एक साथ कई ग्राहकों का नाम और वजन बोलें या लिखें (जैसे: <i>राहुल 4.5 ग्राम, सोनू 3ग्राम मजदूरी 400, दीपक 6.2 ग्राम, अमित 2.5ग्राम</i>) — चांदी भाव में +₹<span id="voiceExtraLabel">30</span> अपने आप जुड़ेगा।
       </div>
       <div class="row-2" style="margin-bottom:8px;">
         <button type="button" id="micBatchBtn" class="btn-gold">🎙️ माइक से बोलें</button>
@@ -819,107 +727,66 @@
       </div>
       <div class="form-group">
         <label>बोला / लिखा हुआ टेक्स्ट (4 से 12+ ग्राहक):</label>
-        <textarea id="voiceBatchRaw" rows="3" placeholder="जैसे: राहुल 5 ग्राम, अमित 3.2ग्राम मजदूरी 500, दीपक 4 ग्राम..."></textarea>
+        <textarea id="voiceBatchRaw" rows="3" placeholder="जैसे: राहुल 5 ग्राम, सोनू 3.2ग्राम मजदूरी 500, दीपक 4 ग्राम..."></textarea>
       </div>
       <div id="voiceBatchPreviewList" style="margin-bottom:10px; max-height:220px; overflow-y:auto;"></div>
       <button type="button" id="btnSaveBatchVoice" class="btn-green" style="width:100%; font-size:14px; padding:12px;">✅ सभी पहचानी गई एंट्री एक साथ सेव करें</button>
     </div>
   </div>
 
-  <!-- REPORT MODAL (SHEET CSV + A4 PRINT + PDF) -->
   <div id="a4ReportModal" class="modal-backdrop" data-modal-id="a4ReportModal">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong>📊 हिसाब रिपोर्ट सेंटर — Sheet / PDF / A4 प्रिंट</strong>
+        <strong>📄 A4 साइज हिसाब रिपोर्ट (चांदी व मजदूरी अलग-अलग योग)</strong>
         <button type="button" class="btn-outline" data-close-modal="a4ReportModal">✕</button>
       </div>
-
-      <div class="card" style="padding:10px; margin-bottom:8px; background:var(--bg);">
-        <div class="row-3" style="margin-bottom:8px;">
-          <div>
-            <label>शुरू तारीख</label>
-            <input type="date" id="a4FromDate">
-          </div>
-          <div>
-            <label>आखिरी तारीख</label>
-            <input type="date" id="a4ToDate">
-          </div>
-          <div>
-            <label>रिपोर्ट प्रकार</label>
-            <select id="a4ReportType">
-              <option value="all">सभी बिल (All)</option>
-              <option value="udhar">सिर्फ उधार बाकी</option>
-              <option value="paid">सिर्फ जमा (Paid)</option>
-              <option value="packet">सिर्फ पेंडिंग पैकेट</option>
-            </select>
-          </div>
-        </div>
-        <div class="row-2">
-          <input type="text" id="a4SearchName" placeholder="🔍 नाम या काम से फ़िल्टर करें...">
-          <button type="button" id="btnResetA4Filters" class="btn-outline">🔄 फ़िल्टर रीसेट</button>
-        </div>
+      <div class="row-2" style="margin-bottom:8px;">
+        <input type="date" id="a4FromDate">
+        <input type="date" id="a4ToDate">
       </div>
-
-      <div class="report-export-bar">
-        <button type="button" id="btnDownloadSheet" class="btn-green">📊 Sheet (.CSV)</button>
-        <button type="button" id="btnSavePdfA4" class="btn-dark">📄 PDF सेव करें</button>
-        <button type="button" id="btnPrintA4" class="btn-gold">🖨️ A4 प्रिंट</button>
+      <div class="row-2" style="margin-bottom:8px;">
+        <button type="button" id="btnPrintA4" class="btn-gold" style="padding:10px;">PDF / A4 Print</button>
+        <button type="button" id="btnDownloadExcel" class="btn-green" style="padding:10px;">Excel Sheet (.XLS)</button>
       </div>
-
-      <div class="a4-paper-wrapper">
-        <div id="a4LivePreview" class="a4-preview-box"></div>
+      <div class="a4-paper-wrap">
+        <div id="a4LivePreview" class="a4-sheet"></div>
       </div>
     </div>
   </div>
 
-  <!-- BACKUP, GOOGLE DRIVE & FIREBASE SYNC MODAL -->
   <div id="backupModal" class="modal-backdrop" data-modal-id="backupModal">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong>💾 बैकअप, Google Drive व Firebase Sync</strong>
+        <strong>💾 बैकअप, 2 WhatsApp समरी व Restore</strong>
         <button type="button" class="btn-outline" data-close-modal="backupModal">✕</button>
       </div>
 
-      <div class="card" style="background:var(--green-bg); border-color:#6ee7b7;">
-        <div style="font-weight:900; font-size:14px; color:#065f46; margin-bottom:6px;">1️⃣ फ़ाइल बैकअप व Google Drive शेयर</div>
+      <div class="card" style="background:var(--green-soft); border-color:#6ee7b7;">
+        <div style="font-weight:900; font-size:14px; color:var(--green); margin-bottom:6px;">1️⃣ WhatsApp पर पूरा हिसाब समरी भेजें (2 WhatsApp के लिए)</div>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">समरी में चांदी ग्राम, चांदी का पैसा, कुल अमाउंट, कुल खर्चा और फाइनल अमाउंट साफ लिखा आएगा।</div>
         <div class="row-2" style="margin-bottom:8px;">
-          <button type="button" id="btnSaveBackupJSON" class="btn-green">📥 बैकअप फ़ाइल डाउनलोड</button>
-          <button type="button" id="btnShareGoogleDrive" class="btn-gold">📤 Drive / शेयर करें</button>
-        </div>
-        <button type="button" id="btnBackupWhatsApp" class="btn-dark" style="width:100%;">💬 WhatsApp पर सारांश भेजें</button>
-        <div id="backupSaveInfo" style="font-size:11.5px; color:#065f46; margin-top:7px; font-weight:700; display:none;"></div>
-      </div>
-
-      <div class="card" style="background:var(--blue-bg); border-color:#93c5fd;">
-        <div style="font-weight:900; font-size:14px; color:#1e40af; margin-bottom:6px;">2️⃣ बैकअप फ़ाइल से Restore करें</div>
-        <input type="file" id="restoreFileInput" accept=".json,.html,.txt,*/*" style="display:none;">
-        <button type="button" id="btnPickRestoreFile" class="btn-dark" style="width:100%; font-size:13px; padding:11px;">📂 बैकअप फ़ाइल चुनकर Restore करें</button>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:900; font-size:14px; margin-bottom:6px;">3️⃣ वैकल्पिक Firebase Realtime Database Sync</div>
-        <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
-          अपना Firebase Realtime Database URL डालें (जैसे: <code>https://your-app-default-rtdb.firebaseio.com</code>) और सेव करें। ऑफ़लाइन होने पर भी ऐप सामान्य रूप से काम करेगा।
-        </div>
-        <div class="form-group">
-          <label>Firebase Database URL</label>
-          <input type="url" id="fbDbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com">
+          <button type="button" id="btnSendWa1" class="btn-green">💬 WhatsApp #1 समरी</button>
+          <button type="button" id="btnSendWa2" class="btn-dark">💬 WhatsApp #2 समरी</button>
         </div>
         <div class="row-2" style="margin-bottom:6px;">
-          <button type="button" id="btnSaveFbConfig" class="btn-outline">💾 URL सेव करें</button>
-          <button type="button" id="btnFbPushNow" class="btn-green">☁️ अभी Server पर भेजें</button>
+          <button type="button" id="btnSaveBackupJson" class="btn-gold">Backup (.JSON) Save</button>
+          <button type="button" id="btnSendBackupWaFile" class="btn-green">Backup WhatsApp Bhejein</button>
         </div>
-        <button type="button" id="btnFbPullNow" class="btn-blue" style="width:100%; padding:9px;">⬇️ Server से डेटा लाएं</button>
-        <div id="fbSyncStatusLine" style="font-size:11.5px; color:var(--muted); margin-top:6px; font-weight:700;"></div>
+        <div id="backupSaveInfo" style="font-size:11.5px; color:var(--green); margin-top:6px; font-weight:800; display:none;"></div>
+      </div>
+
+      <div class="card" style="background:var(--blue-soft); border-color:#93c5fd;">
+        <div style="font-weight:900; font-size:14px; color:var(--blue); margin-bottom:6px;">2️⃣ सीधा फ़ाइल से Restore करें</div>
+        <input type="file" id="restoreFileInput" accept=".json,.html,.txt,*/*" style="display:none;">
+        <button type="button" id="btnPickRestoreFile" class="btn-dark" style="width:100%; padding:11px;">📂 फ़ाइल मैनेजर से बैकअप चुनें</button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN MODAL -->
   <div id="adminModal" class="modal-backdrop" data-modal-id="adminModal">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong>🔐 Owner / Admin Studio (पूरा एडिट व कस्टमाइज़)</strong>
+        <strong>🔐 Owner / Admin Studio (पूरा कंट्रोल)</strong>
         <button type="button" class="btn-outline" data-close-modal="adminModal">✕</button>
       </div>
 
@@ -935,10 +802,36 @@
 
       <div id="adminContent" style="display:none;">
         <div class="card">
-          <div style="font-weight:900; font-size:14px; margin-bottom:8px;">✏️ दुकान नाम, मंत्र व चांदी रेट</div>
+          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🎨 ऐप का बदन / लुक बदलें (Admin View Changer)</div>
+          <div class="row-3">
+            <button type="button" class="btn-outline view-mode-btn" data-view-mode="card-modern">मॉडर्न कार्ड</button>
+            <button type="button" class="btn-outline view-mode-btn" data-view-mode="bahi-classic">बही-खाता लुक</button>
+            <button type="button" class="btn-outline view-mode-btn" data-view-mode="compact-pro">कॉम्पैक्ट व्यू</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🛠️ काम व मजदूरी लिस्ट (ऐड / एडिट / डिलीट)</div>
+          <div class="row-2" style="margin-bottom:8px;">
+            <input type="text" id="admWorkNameInput" placeholder="काम का नाम (जैसे: Custom Cutting)">
+            <input type="number" id="admWorkRateInput" placeholder="मजदूरी ₹ (वैकल्पिक)">
+          </div>
+          <div class="row-2" style="margin-bottom:8px;">
+            <button type="button" id="btnAdmSaveWorkItem" class="btn-gold">+ काम सेव करें</button>
+            <button type="button" id="btnAdmClearWorkForm" class="btn-outline">साफ़ करें</button>
+          </div>
+          <div id="admWorkCatalogList" style="max-height:170px; overflow-y:auto;"></div>
+        </div>
+
+        <div class="card">
+          <div style="font-weight:900; font-size:14px; margin-bottom:8px;">✏️ दुकान नाम, मंत्र, 2 WhatsApp नंबर व भाव</div>
           <div class="form-group"><label>दुकान का नाम</label><input type="text" id="edShopTitle"></div>
           <div class="form-group"><label>सब-टाइटल / पता</label><input type="text" id="edShopSub"></div>
           <div class="form-group"><label>ऊपरी शुभ मंत्र</label><input type="text" id="edMantra"></div>
+          <div class="row-2">
+            <div class="form-group"><label>WhatsApp #1 नंबर</label><input type="tel" id="edWa1" placeholder="9340108383"></div>
+            <div class="form-group"><label>WhatsApp #2 नंबर</label><input type="tel" id="edWa2" placeholder="दूसरा नंबर"></div>
+          </div>
           <div class="row-2">
             <div class="form-group"><label>चांदी भाव (₹/g)</label><input type="number" step="0.01" id="edRate"></div>
             <div class="form-group"><label>एक्स्ट्रा चार्ज (+₹/g)</label><input type="number" step="0.01" id="edMarkup"></div>
@@ -947,15 +840,7 @@
         </div>
 
         <div class="card">
-          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">➕ नया काम / आइटम ऑप्शन जोड़ें</div>
-          <div class="row-2">
-            <input type="text" id="newCustomWorkName" placeholder="नया काम (जैसे: Chain Cutting)">
-            <button type="button" id="btnAddCustomWork" class="btn-dark">+ जोड़ें</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">📝 नया कस्टम नियम / नोट जोड़ें</div>
+          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">📝 किसी भी टैब के लिए कस्टम नोट जोड़ें</div>
           <div class="row-2">
             <select id="newCustomNoteTab">
               <option value="होम स्क्रीन">होम स्क्रीन</option>
@@ -964,14 +849,14 @@
               <option value="खर्चा">खर्चा</option>
               <option value="हिसाब">हिसाब</option>
             </select>
-            <input type="text" id="newCustomNoteText" placeholder="नया नियम या नोट लिखें...">
+            <input type="text" id="newCustomNoteText" placeholder="नोट लिखें...">
           </div>
           <button type="button" id="btnAddCustomNote" class="btn-outline" style="width:100%; margin-top:8px;">+ नोट सेव करें</button>
           <div id="customTabNotesList" style="margin-top:8px; font-size:12px;"></div>
         </div>
 
-        <div class="card" style="background:#fffbeb; color:#78350f;">
-          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🙏 श्री धन कुबेर जी पिन व फोटो सेटिंग</div>
+        <div class="card" style="background:var(--accent-soft); color:var(--accent-text);">
+          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🙏 श्री धन कुबेर जी पिन व फोटो</div>
           <div class="toggle-row">
             <span>होम स्क्रीन पर कुबेर जी पिन रखें</span>
             <label class="switch"><input type="checkbox" id="admKuberPin"><span class="slider"></span></label>
@@ -985,12 +870,12 @@
           </div>
         </div>
 
-        <div class="card" style="background:rgba(245,158,11,0.1); border-color:#f59e0b;">
+        <div class="card" style="border-color:var(--accent);">
           <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🥈 चांदी स्टॉक खरीद व घट-बढ़ रजिस्टर</div>
           <div style="font-size:12px; margin-bottom:8px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-            <span>बचा हुआ स्टॉक: <b id="adminSilverStock">0.00 g</b></span>
+            <span>बचा स्टॉक: <b id="adminSilverStock">0.00 g</b></span>
             <span>औसत खरीद भाव: <b id="adminAvgBuyRate">₹0/g</b></span>
-            <span>कुल एक्स्ट्रा मार्जिन: <b id="adminTotalExtraMargin">₹0</b></span>
+            <span>+₹30/g कुल मार्जिन: <b id="adminTotalExtraMargin">₹0</b></span>
           </div>
           <div class="row-3" style="margin-bottom:6px;">
             <input type="number" step="0.01" id="stockAddWt" placeholder="ग्राम (जैसे 100)">
@@ -999,7 +884,7 @@
           </div>
           <div class="row-2">
             <input type="text" id="stockBuyNote" placeholder="नोट (जैसे: सराफा खरीद)">
-            <button type="button" id="btnUpdateSilverStock" class="btn-dark">+ स्टॉक जोड़ें / घटाएं</button>
+            <button type="button" id="btnUpdateSilverStock" class="btn-dark">+ स्टॉक अपडेट करें</button>
           </div>
           <div id="silverPurchaseLogList" style="margin-top:8px; font-size:11.5px; max-height:130px; overflow-y:auto;"></div>
         </div>
@@ -1010,9 +895,9 @@
         </div>
 
         <div class="card">
-          <div style="font-weight:800; margin-bottom:6px;">🔑 नया PIN</div>
+          <div style="font-weight:800; margin-bottom:6px;">🔑 नया PIN बदलें</div>
           <div class="row-2">
-            <input type="password" id="newAdminPin" inputmode="numeric" placeholder="4 अंक का PIN">
+            <input type="password" id="newAdminPin" inputmode="numeric" placeholder="नया PIN">
             <button type="button" id="btnSaveNewPin" class="btn-outline">सेव</button>
           </div>
         </div>
@@ -1020,7 +905,16 @@
     </div>
   </div>
 
-  <!-- UDHAR JAMA MODAL -->
+  <div id="packetModal" class="modal-backdrop" data-modal-id="packetModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>📦 किसका पैकेट पड़ा है — तुरंत सूची</strong>
+        <button type="button" class="btn-outline" data-close-modal="packetModal">✕</button>
+      </div>
+      <div id="packetQuickList"></div>
+    </div>
+  </div>
+
   <div id="jamaModal" class="modal-backdrop" data-modal-id="jamaModal">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -1052,7 +946,6 @@
   const STORAGE_KEY = 'mb_laser_hisab_v1';
   const LEGACY_KEY = 'mb_laser_data';
 
-  // Local IST date helper (never uses UTC toISOString)
   function todayStr() {
     const now = new Date();
     const yyyy = now.getFullYear();
@@ -1078,39 +971,64 @@
     return Number.isFinite(n) ? n : fallback;
   }
 
-  const DEFAULT_KUBER_SVG = `<svg viewBox="0 0 100 100" width="58" height="58" aria-hidden="true">
-    <defs><radialGradient id="kuberGlow" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></radialGradient></defs>
-    <circle cx="50" cy="48" r="42" fill="url(#kuberGlow)" opacity="0.5"/>
-    <path d="M28,32 Q50,6 72,32 Z" fill="#fbbf24" stroke="#78350f" stroke-width="2.2"/>
-    <circle cx="50" cy="18" r="4" fill="#dc2626"/>
-    <circle cx="38" cy="25" r="2.2" fill="#10b981"/>
-    <circle cx="62" cy="25" r="2.2" fill="#10b981"/>
-    <circle cx="50" cy="41" r="14" fill="#fde68a" stroke="#78350f" stroke-width="2"/>
-    <path d="M48,31 L52,31 L50,37 Z" fill="#dc2626"/>
-    <circle cx="45" cy="40" r="1.7" fill="#451a03"/>
-    <circle cx="55" cy="40" r="1.7" fill="#451a03"/>
-    <path d="M45,46 Q50,50 55,46" stroke="#78350f" stroke-width="1.8" fill="none"/>
-    <path d="M24,78 Q50,54 76,78 Z" fill="#d97706" stroke="#78350f" stroke-width="2.2"/>
-    <path d="M36,57 Q50,70 64,57" stroke="#fef08a" stroke-width="3.2" fill="none"/>
-    <ellipse cx="50" cy="83" rx="18" ry="11" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
-    <circle cx="43" cy="72" r="3.2" fill="#fde047"/><circle cx="50" cy="70" r="3.8" fill="#fde047"/><circle cx="57" cy="72" r="3.2" fill="#fde047"/>
-    <text x="50" y="87" font-size="10.5" font-weight="900" fill="#fef08a" text-anchor="middle">ॐ</text>
+  const DEFAULT_KUBER_SVG = `<svg viewBox="0 0 120 120" width="74" height="74" aria-hidden="true">
+    <defs>
+      <radialGradient id="kuberAura" cx="50%" cy="42%" r="58%">
+        <stop offset="0%" stop-color="#fef9c3"/>
+        <stop offset="55%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#78350f"/>
+      </radialGradient>
+      <linearGradient id="goldCrown" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a"/>
+        <stop offset="50%" stop-color="#eab308"/>
+        <stop offset="100%" stop-color="#92400e"/>
+      </linearGradient>
+    </defs>
+    <circle cx="60" cy="60" r="56" fill="url(#kuberAura)"/>
+    <circle cx="60" cy="60" r="52" fill="none" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="4 3" opacity="0.85"/>
+    <path d="M32,42 L38,20 L50,32 L60,14 L70,32 L82,20 L88,42 Z" fill="url(#goldCrown)" stroke="#451a03" stroke-width="2.2"/>
+    <circle cx="60" cy="24" r="4.2" fill="#dc2626" stroke="#fef08a" stroke-width="1"/>
+    <circle cx="44" cy="34" r="2.6" fill="#059669"/>
+    <circle cx="76" cy="34" r="2.6" fill="#059669"/>
+    <circle cx="60" cy="52" r="16.5" fill="#fde68a" stroke="#451a03" stroke-width="2.2"/>
+    <path d="M57,41 L63,41 L60,48 Z" fill="#dc2626"/>
+    <circle cx="54" cy="50" r="2" fill="#290f02"/>
+    <circle cx="66" cy="50" r="2" fill="#290f02"/>
+    <path d="M54,58 Q60,63 66,58" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M28,94 Q60,64 92,94 Z" fill="#d97706" stroke="#451a03" stroke-width="2.2"/>
+    <path d="M40,68 Q60,84 80,68" stroke="#fef08a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="60" cy="99" rx="22" ry="12" fill="#b45309" stroke="#fef08a" stroke-width="2"/>
+    <circle cx="50" cy="86" r="3.6" fill="#fde047" stroke="#78350f" stroke-width="1"/>
+    <circle cx="60" cy="84" r="4.2" fill="#fde047" stroke="#78350f" stroke-width="1"/>
+    <circle cx="70" cy="86" r="3.6" fill="#fde047" stroke="#78350f" stroke-width="1"/>
+    <text x="60" y="103" font-size="12" font-weight="900" fill="#fef08a" text-anchor="middle">ॐ</text>
   </svg>`;
+
+  const DEFAULT_WORKS = [
+    { id: 'w1', name: 'Single Cut', rate: 300 },
+    { id: 'w2', name: 'Single Cut + Engraving', rate: 500 },
+    { id: 'w3', name: 'Couple Cut', rate: 500 },
+    { id: 'w4', name: 'Couple Cut + Engraving', rate: 600 },
+    { id: 'w5', name: 'Custom Cutting', rate: null },
+    { id: 'w6', name: 'Laser Soldering', rate: null },
+    { id: 'w7', name: 'Gold/Silver Polish', rate: null }
+  ];
 
   let state = {
     rate: 159,
     markup: 30,
     pin: '1234',
     theme: 'classic',
-    viewMode: 'standard',
+    lookMode: 'card-modern',
+    wa1: '9340108383',
+    wa2: '',
     silverStock: 0,
     silverPurchases: [],
     shopTitle: 'MB Laser Creations',
     shopSub: 'सोनी मणिलाल भुदरजी भाई • रायपुर',
     mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः',
     customKuberPhoto: '',
-    fbDbUrl: '',
-    lastCloudSync: '',
+    workCatalog: DEFAULT_WORKS.map(w => ({ ...w })),
     customWorkItems: [],
     customTabNotes: [],
     entries: [],
@@ -1131,10 +1049,10 @@
   let currentFilter = 'today';
   let userDismissedCashBox = false;
   let pendingDeleteEntryId = null;
+  let editingWorkCatalogId = null;
   let batchParsedItems = [];
   let batchRecognizer = null;
   let batchListening = false;
-  let cloudSyncTimer = null;
 
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -1142,39 +1060,37 @@
     t.textContent = msg;
     t.style.display = 'block';
     clearTimeout(window._mbToastTimer);
-    window._mbToastTimer = setTimeout(() => {
-      t.style.display = 'none';
-    }, 2800);
+    window._mbToastTimer = setTimeout(() => { t.style.display = 'none'; }, 2800);
   }
 
   function normalizeEntries(arr) {
     if (!Array.isArray(arr)) return [];
     return arr.map((e, idx) => {
-      const itemObj = e && typeof e === 'object' ? e : {};
-      const resolvedName = (
-        itemObj.name || itemObj.customerName || itemObj.custName ||
-        itemObj.clientName || itemObj.partyName || itemObj.title || ''
+      const obj = e && typeof e === 'object' ? e : {};
+      const name = (
+        obj.name || obj.customerName || obj.custName ||
+        obj.clientName || obj.partyName || obj.title || ''
       ).toString().trim() || `ग्राहक #${idx + 1}`;
-      const tot = parseNum(itemObj.total ?? itemObj.totalAmount ?? itemObj.amount ?? itemObj.billTotal, 0);
-      const pd = parseNum(itemObj.paid ?? itemObj.paidAmount ?? itemObj.advance ?? itemObj.jama, 0);
-      const initPd = itemObj.initialPaid !== undefined ? parseNum(itemObj.initialPaid, pd) : pd;
+      const tot = parseNum(obj.total ?? obj.totalAmount ?? obj.amount ?? obj.billTotal, 0);
+      const pd = parseNum(obj.paid ?? obj.paidAmount ?? obj.advance ?? obj.jama, 0);
+      const initPd = obj.initialPaid !== undefined ? parseNum(obj.initialPaid, pd) : pd;
       return {
-        ...itemObj,
-        id: itemObj.id || (Date.now() + idx),
-        date: itemObj.date || itemObj.billDate || todayStr(),
-        phone: String(itemObj.phone || itemObj.mobile || '').trim(),
-        name: resolvedName,
-        item: String(itemObj.item || itemObj.workType || 'Custom Work'),
-        metal: String(itemObj.metal || 'silver_own'),
-        weight: parseNum(itemObj.weight ?? itemObj.wt, 0),
-        rate: parseNum(itemObj.rate, state.rate || 159),
-        extra: itemObj.extra !== undefined ? parseNum(itemObj.extra, 30) : parseNum(state.markup, 30),
-        labor: parseNum(itemObj.labor ?? itemObj.majuri, 0),
+        ...obj,
+        id: obj.id || (Date.now() + idx),
+        date: obj.date || obj.billDate || todayStr(),
+        phone: String(obj.phone || obj.mobile || '').trim(),
+        name,
+        item: String(obj.item || obj.workType || 'Custom Cutting'),
+        metal: String(obj.metal || 'silver_own'),
+        weight: parseNum(obj.weight ?? obj.wt, 0),
+        rate: parseNum(obj.rate, state.rate || 159),
+        extra: obj.extra !== undefined ? parseNum(obj.extra, 30) : parseNum(state.markup, 30),
+        labor: parseNum(obj.labor ?? obj.majuri, 0),
         total: tot,
         initialPaid: initPd,
         paid: pd,
-        status: itemObj.status === 'packet' ? 'packet' : 'delivered',
-        note: String(itemObj.note || '')
+        status: obj.status === 'packet' ? 'packet' : 'delivered',
+        note: String(obj.note || '')
       };
     });
   }
@@ -1195,6 +1111,7 @@
     } catch (err) {
       console.warn('Error loading state:', err);
     }
+
     state.rate = parseNum(state.rate, 159);
     state.markup = parseNum(state.markup, 30);
     state.silverStock = parseNum(state.silverStock, 0);
@@ -1202,111 +1119,27 @@
     state.expenses = Array.isArray(state.expenses) ? state.expenses : [];
     state.payments = Array.isArray(state.payments) ? state.payments : [];
     state.silverPurchases = Array.isArray(state.silverPurchases) ? state.silverPurchases : [];
-    state.customWorkItems = Array.isArray(state.customWorkItems) ? state.customWorkItems : [];
     state.customTabNotes = Array.isArray(state.customTabNotes) ? state.customTabNotes : [];
+
+    if (!Array.isArray(state.workCatalog) || !state.workCatalog.length) {
+      state.workCatalog = DEFAULT_WORKS.map(w => ({ ...w }));
+    }
+    if (Array.isArray(state.customWorkItems) && state.customWorkItems.length) {
+      state.customWorkItems.forEach((wName, i) => {
+        if (!state.workCatalog.some(x => x.name === wName)) {
+          state.workCatalog.push({ id: `cw_${i}_${Date.now()}`, name: wName, rate: null });
+        }
+      });
+    }
   }
 
-  function saveState(scheduleCloud = true) {
+  function saveState() {
     try {
       const serialized = JSON.stringify(state);
       localStorage.setItem(STORAGE_KEY, serialized);
       localStorage.setItem(LEGACY_KEY, serialized);
     } catch (err) {
       console.warn('Error saving state:', err);
-    }
-    if (scheduleCloud && state.fbDbUrl) {
-      clearTimeout(cloudSyncTimer);
-      cloudSyncTimer = setTimeout(() => {
-        pushToFirebaseDb(true);
-      }, 1500);
-    }
-  }
-
-  function getFirebaseBaseUrl() {
-    const raw = (state.fbDbUrl || '').trim().replace(/\/+$/, '');
-    if (!raw) return '';
-    if (!/^https?:\/\//i.test(raw)) return '';
-    return raw;
-  }
-
-  function updateCloudIndicator(statusText) {
-    const el = document.getElementById('fbSyncStatusLine');
-    const topLabel = document.getElementById('cloudStatusText');
-    const base = getFirebaseBaseUrl();
-    if (el) {
-      if (!base) {
-        el.textContent = 'ऑफ़लाइन / लोकल मोड: डेटा फ़ोन में सुरक्षित है। (URL डालकर Firebase Sync चालू करें)';
-      } else {
-        el.textContent = statusText || `Firebase URL सक्रिय • आखिरी सिंक: ${state.lastCloudSync || 'अभी नहीं'}`;
-      }
-    }
-    if (topLabel) {
-      topLabel.textContent = base ? '☁️ बैकअप / Sync' : '💾 बैकअप';
-    }
-  }
-
-  async function pushToFirebaseDb(silent = false) {
-    const base = getFirebaseBaseUrl();
-    if (!base) {
-      if (!silent) toast('⚠️ पहले मान्य Firebase Database URL डालें और सेव करें');
-      return;
-    }
-    try {
-      updateCloudIndicator('⏳ Online Server पर डेटा भेजा जा रहा है...');
-      state.lastCloudSync = new Date().toLocaleString('hi-IN');
-      const res = await fetch(`${base}/mb_laser_creations/ledger.json`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...state, updatedAt: Date.now() })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      saveState(false);
-      updateCloudIndicator(`✅ Online Server पर सेव हो गया (${state.lastCloudSync})`);
-      if (!silent) toast('☁️ डेटा Firebase Server पर सेव हो गया!');
-    } catch (err) {
-      updateCloudIndicator('⚠️ Server Sync त्रुटि — लोकल डेटा सुरक्षित है');
-      if (!silent) toast('⚠️ Server पर सेव नहीं हो सका (URL/Rules जांचें)');
-    }
-  }
-
-  async function pullFromFirebaseDb(silent = false) {
-    const base = getFirebaseBaseUrl();
-    if (!base) {
-      if (!silent) toast('⚠️ पहले मान्य Firebase Database URL डालें');
-      return;
-    }
-    try {
-      updateCloudIndicator('⏳ Online Server से डेटा लाया जा रहा है...');
-      const res = await fetch(`${base}/mb_laser_creations/ledger.json`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const cloudData = await res.json();
-      if (!cloudData || typeof cloudData !== 'object') {
-        if (!silent) toast('ℹ️ Server पर अभी कोई डेटा नहीं मिला');
-        updateCloudIndicator('ℹ️ Server खाली है');
-        return;
-      }
-      state = {
-        ...state,
-        ...cloudData,
-        rate: parseNum(cloudData.rate, state.rate),
-        markup: parseNum(cloudData.markup, state.markup),
-        silverStock: parseNum(cloudData.silverStock, state.silverStock),
-        entries: normalizeEntries(cloudData.entries),
-        expenses: Array.isArray(cloudData.expenses) ? cloudData.expenses : [],
-        payments: Array.isArray(cloudData.payments) ? cloudData.payments : [],
-        silverPurchases: Array.isArray(cloudData.silverPurchases) ? cloudData.silverPurchases : [],
-        customWorkItems: Array.isArray(cloudData.customWorkItems) ? cloudData.customWorkItems : [],
-        customTabNotes: Array.isArray(cloudData.customTabNotes) ? cloudData.customTabNotes : [],
-        visibility: { ...state.visibility, ...(cloudData.visibility || {}) }
-      };
-      state.lastCloudSync = new Date().toLocaleString('hi-IN');
-      saveState(false);
-      renderAll();
-      updateCloudIndicator(`✅ Server से डेटा लोड हुआ (${state.lastCloudSync})`);
-      if (!silent) toast(`⬇️ ${state.entries.length} एंट्री Server से आ गईं!`);
-    } catch (err) {
-      updateCloudIndicator('⚠️ Server से डेटा लाने में त्रुटि');
-      if (!silent) toast('⚠️ Server से डेटा नहीं आ सका');
     }
   }
 
@@ -1338,26 +1171,26 @@
   }
 
   function selectTheme(themeId) {
-    applyTheme(themeId);
+    applyTheme(themeId || 'classic');
     saveState();
     toast('🎨 थीम बदल गई');
   }
 
-  function applyViewMode(modeId) {
-    const valid = modeId || 'standard';
-    state.viewMode = valid;
-    document.body.setAttribute('data-view', valid);
+  function applyLookMode(lookId) {
+    const valid = lookId || 'card-modern';
+    state.lookMode = valid;
+    document.body.setAttribute('data-look', valid);
     document.querySelectorAll('.view-mode-btn').forEach(btn => {
       const active = btn.getAttribute('data-view-mode') === valid;
-      btn.style.background = active ? 'var(--navy)' : 'var(--card)';
+      btn.style.background = active ? 'var(--header-bg)' : 'var(--card)';
       btn.style.color = active ? '#fbbf24' : 'var(--text)';
     });
   }
 
-  function selectViewMode(modeId) {
-    applyViewMode(modeId);
+  function selectViewMode(lookId) {
+    applyLookMode(lookId || 'card-modern');
     saveState();
-    toast('📐 व्यू बदल गया');
+    toast('📐 ऐप लुक बदल गया');
   }
 
   function renderKuberArt() {
@@ -1370,9 +1203,7 @@
       img.style.width = '100%';
       img.style.height = '100%';
       img.style.objectFit = 'cover';
-      img.onerror = () => {
-        box.innerHTML = DEFAULT_KUBER_SVG;
-      };
+      img.onerror = () => { box.innerHTML = DEFAULT_KUBER_SVG; };
       box.innerHTML = '';
       box.appendChild(img);
     } else {
@@ -1393,8 +1224,7 @@
       if (el) el.innerHTML = '';
     });
     state.customTabNotes.forEach(note => {
-      const targetId = map[note.tab];
-      const box = targetId ? document.getElementById(targetId) : null;
+      const box = map[note.tab] ? document.getElementById(map[note.tab]) : null;
       if (box) {
         const div = document.createElement('div');
         div.className = 'tab-custom-notes';
@@ -1404,23 +1234,16 @@
     });
   }
 
-  function syncCustomWorkDropdown() {
-    const sel = document.getElementById('eItem');
-    if (!sel) return;
-    const base = [
-      'Single Name Pendant (Cutting)',
-      'Single Name + Engraving',
-      'Couple Name Pendant',
-      'Couple Name + Engraving',
-      'Silver Kada / Bracelet',
-      'Ring / Locket / Coin',
-      'Laser Soldering / Polish',
-      'Custom Work'
-    ];
-    const all = [...new Set([...base, ...state.customWorkItems])];
-    const current = sel.value;
-    sel.innerHTML = all.map(w => `<option value="${escHtml(w)}">${escHtml(w)}</option>`).join('');
-    if (all.includes(current)) sel.value = current;
+  function renderWorkSuggestionChips() {
+    const chipsBox = document.getElementById('workSuggestionChips');
+    if (!chipsBox) return;
+    const curItem = (document.getElementById('eItem')?.value || '').trim();
+    chipsBox.innerHTML = state.workCatalog.map(w => {
+      const rateTag = w.rate !== null && w.rate !== undefined && Number(w.rate) > 0 ? ` (₹${Number(w.rate)})` : '';
+      const label = `${w.name}${rateTag}`;
+      const isSel = curItem === w.name;
+      return `<button type="button" class="work-chip ${isSel ? 'selected' : ''}" data-work-name="${escHtml(w.name)}" data-work-rate="${w.rate !== null && w.rate !== undefined ? Number(w.rate) : ''}">${escHtml(label)}</button>`;
+    }).join('');
   }
 
   function renderCustomerSuggestChips() {
@@ -1438,49 +1261,41 @@
   }
 
   function switchTab(idx) {
-    if (idx < 0 || idx > 5) return;
-    currentTab = idx;
-    document.querySelectorAll('.tab-panel').forEach((panel, i) => {
-      panel.classList.toggle('active', i === idx);
-    });
-    document.querySelectorAll('.nav-item').forEach((btn, i) => {
-      btn.classList.toggle('active', i === idx);
-    });
-    renderAll();
+    const numIdx = Number(idx);
+    if (!Number.isFinite(numIdx) || numIdx < 0 || numIdx > 5) return;
+    currentTab = numIdx;
+    document.querySelectorAll('.tab-panel').forEach((panel, i) => panel.classList.toggle('active', i === numIdx));
+    document.querySelectorAll('.nav-item').forEach((btn, i) => btn.classList.toggle('active', i === numIdx));
+    try { renderAll(); } catch (err) { console.error(err); }
   }
 
   function openNewEntryTab() {
     resetEntryForm();
     switchTab(1);
     renderCustomerSuggestChips();
+    renderWorkSuggestionChips();
   }
 
-  function setFilter(f, btn) {
-    currentFilter = f;
+  function setPeriod(p, btn) {
+    currentFilter = p;
     userDismissedCashBox = false;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
     const pickRow = document.getElementById('pickDateRow');
-    if (pickRow) pickRow.style.display = f === 'date' ? 'block' : 'none';
-    const labels = {
-      today: 'आज का',
-      month: 'इस महीने का',
-      date: 'चुनी तारीख',
-      all: 'अब तक का कुल'
-    };
-    const badge = document.getElementById('periodBadge');
-    if (badge) badge.textContent = labels[f] || 'आज का';
+    if (pickRow) pickRow.style.display = p === 'date' ? 'block' : 'none';
+    const labels = { today: 'आज का', month: 'इस महीने का', date: 'चुनी तारीख', all: 'अब तक का कुल' };
+    document.getElementById('periodBadge').textContent = labels[p] || 'आज का';
     renderAll();
   }
 
-  function matchesPeriod(dateStr) {
-    if (!dateStr) return false;
+  function matchesPeriod(d) {
+    if (!d) return false;
     const t = todayStr();
-    if (currentFilter === 'today') return dateStr === t;
-    if (currentFilter === 'month') return dateStr.slice(0, 7) === t.slice(0, 7);
+    if (currentFilter === 'today') return d === t;
+    if (currentFilter === 'month') return d.slice(0, 7) === t.slice(0, 7);
     if (currentFilter === 'date') {
       const picked = document.getElementById('customFilterDate')?.value || t;
-      return dateStr === picked;
+      return d === picked;
     }
     return true;
   }
@@ -1534,9 +1349,9 @@
       `<div class="trace-item">
         <div>
           <div style="font-weight:800;font-size:13px;">${escHtml(item.name)}</div>
-          <div style="font-size:11px;color:#059669;">${escHtml(item.tag)} • ता.: <b>${escHtml(item.payDate)}</b></div>
+          <div style="font-size:11px;color:var(--green);">${escHtml(item.tag)} • ता.: <b>${escHtml(item.payDate)}</b></div>
         </div>
-        <div style="font-weight:900;color:#059669;">+₹${item.amount.toLocaleString('en-IN')}</div>
+        <div style="font-weight:900;color:var(--green);">+₹${item.amount.toLocaleString('en-IN')}</div>
       </div>`
     )).join('');
   }
@@ -1553,23 +1368,9 @@
     const silverCost = metal === 'silver_own' ? Math.round(wt * finalRate) : 0;
     const totalCost = silverCost + Math.round(labor);
 
-    const rEl = document.getElementById('dispFinalSilverRate');
-    const cEl = document.getElementById('dispSilverCost');
-    const tEl = document.getElementById('eTotal');
-    if (rEl) rEl.textContent = `₹${finalRate}/g`;
-    if (cEl) cEl.textContent = `₹${silverCost.toLocaleString('en-IN')}`;
-    if (tEl) tEl.value = totalCost;
-  }
-
-  function autoFillRate() {
-    const v = document.getElementById('eItem')?.value || '';
-    const labInput = document.getElementById('eLabor');
-    if (labInput) {
-      if (v.includes('300')) labInput.value = 300;
-      else if (v.includes('500')) labInput.value = 500;
-      else if (v.includes('600')) labInput.value = 600;
-    }
-    calcEntryTotal();
+    document.getElementById('dispFinalSilverRate').textContent = `₹${finalRate}/g`;
+    document.getElementById('dispSilverCost').textContent = `₹${silverCost.toLocaleString('en-IN')}`;
+    document.getElementById('eTotal').value = totalCost;
   }
 
   function resetEntryForm() {
@@ -1578,7 +1379,7 @@
     document.getElementById('formHeading').textContent = '➕ नया काम / बिल एंट्री';
     document.getElementById('cancelFormEditBtn').style.display = 'none';
     document.getElementById('eSubmitBtn').textContent = '💾 बिल सेव करें';
-    ['eName', 'ePhone', 'eWeight', 'ePaid', 'eTotal', 'eNote'].forEach(id => {
+    ['eName', 'ePhone', 'eItem', 'eWeight', 'ePaid', 'eTotal', 'eNote'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
@@ -1588,6 +1389,7 @@
     document.getElementById('eLabor').value = 300;
     calcEntryTotal();
     renderCustomerSuggestChips();
+    renderWorkSuggestionChips();
   }
 
   function startEditEntryInTab(id) {
@@ -1605,20 +1407,7 @@
     document.getElementById('eDate').value = entry.date || todayStr();
     document.getElementById('ePhone').value = entry.phone || '';
     document.getElementById('eName').value = entry.name || '';
-    syncCustomWorkDropdown();
-
-    const sel = document.getElementById('eItem');
-    if (sel && entry.item) {
-      const exists = Array.from(sel.options).some(o => o.value === entry.item);
-      if (!exists) {
-        const opt = document.createElement('option');
-        opt.value = entry.item;
-        opt.textContent = entry.item;
-        sel.appendChild(opt);
-      }
-      sel.value = entry.item;
-    }
-
+    document.getElementById('eItem').value = entry.item || '';
     document.getElementById('eMetal').value = entry.metal || 'silver_own';
     document.getElementById('eWeight').value = entry.weight || '';
     document.getElementById('eRate').value = entry.rate ?? state.rate;
@@ -1631,6 +1420,7 @@
 
     calcEntryTotal();
     renderCustomerSuggestChips();
+    renderWorkSuggestionChips();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     toast(`✏️ ${entry.name} की एंट्री एडिट के लिए खुल गई`);
   }
@@ -1643,7 +1433,7 @@
     }
     const dateVal = document.getElementById('eDate')?.value || todayStr();
     const phoneVal = (document.getElementById('ePhone')?.value || '').trim();
-    const itemVal = document.getElementById('eItem')?.value || 'Custom Work';
+    const itemVal = (document.getElementById('eItem')?.value || '').trim() || 'Custom Cutting';
     const metalVal = document.getElementById('eMetal')?.value || 'silver_own';
     const wtVal = parseNum(document.getElementById('eWeight')?.value, 0);
     const rateVal = parseNum(document.getElementById('eRate')?.value, state.rate);
@@ -1659,11 +1449,10 @@
     if (editId) {
       const target = state.entries.find(e => String(e.id) === editId);
       if (target) {
-        const oldUsedWt = target.metal === 'silver_own' ? parseNum(target.weight, 0) : 0;
-        const newUsedWt = metalVal === 'silver_own' ? wtVal : 0;
-        const stockDelta = oldUsedWt - newUsedWt;
-        if (stockDelta !== 0) {
-          state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) + stockDelta).toFixed(2));
+        const oldWt = target.metal === 'silver_own' ? parseNum(target.weight, 0) : 0;
+        const newWt = metalVal === 'silver_own' ? wtVal : 0;
+        if (oldWt - newWt !== 0) {
+          state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) + (oldWt - newWt)).toFixed(2));
         }
         const prevPaid = parseNum(target.paid, 0);
         target.date = dateVal;
@@ -1686,11 +1475,16 @@
         target.status = statusVal;
         target.note = noteVal;
       }
+      const savedId = target ? String(target.id) : editId;
       saveState();
       resetEntryForm();
       renderAll();
-      toast('✅ एंट्री सफलतापूर्वक अपडेट हो गई');
+      toast('✅ एंट्री अपडेट हो गई');
       switchTab(4);
+      setTimeout(() => {
+        const el = document.querySelector(`.entry-item[data-entry-id="${savedId}"]`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
       return;
     }
 
@@ -1730,8 +1524,8 @@
       pendingDeleteEntryId = sid;
       renderAll();
       toast('⚠️ डिलीट पक्का करने के लिए फिर से 🗑️ दबाएं');
-      clearTimeout(window._mbDelConfirmTimer);
-      window._mbDelConfirmTimer = setTimeout(() => {
+      clearTimeout(window._mbDelTimer);
+      window._mbDelTimer = setTimeout(() => {
         pendingDeleteEntryId = null;
         renderAll();
       }, 4000);
@@ -1769,14 +1563,7 @@
     const d = document.getElementById('jamaDate')?.value || todayStr();
     if (amt > 0) {
       e.paid = parseNum(e.paid, 0) + amt;
-      state.payments.push({
-        id: Date.now(),
-        entryId: e.id,
-        custName: e.name,
-        date: d,
-        amount: amt,
-        note: e.item
-      });
+      state.payments.push({ id: Date.now(), entryId: e.id, custName: e.name, date: d, amount: amt, note: e.item });
     }
     if (document.getElementById('jamaDeliverCheck')?.checked) {
       e.status = 'delivered';
@@ -1790,17 +1577,12 @@
   function saveExpense() {
     const amt = parseNum(document.getElementById('expAmt')?.value, 0);
     const desc = (document.getElementById('expDesc')?.value || '').trim();
-    const dateVal = document.getElementById('expDate')?.value || todayStr();
+    const d = document.getElementById('expDate')?.value || todayStr();
     if (amt <= 0 || !desc) {
       toast('⚠️ कृपया खर्चे की राशि और विवरण लिखें');
       return;
     }
-    state.expenses.push({
-      id: Date.now(),
-      date: dateVal,
-      amount: amt,
-      desc
-    });
+    state.expenses.push({ id: Date.now(), date: d, amount: amt, desc });
     saveState();
     document.getElementById('expAmt').value = '';
     document.getElementById('expDesc').value = '';
@@ -1823,14 +1605,14 @@
     const paidAmt = parseNum(e.paid, 0);
     const due = Math.max(0, totalAmt - paidAmt);
     const eid = escHtml(String(e.id));
-    const isConfirmingDel = pendingDeleteEntryId === String(e.id);
+    const isConfirmDel = pendingDeleteEntryId === String(e.id);
 
-    const statusBadge = due > 0
+    const badge = due > 0
       ? `<span class="badge badge-udhar">उधार ₹${due.toLocaleString('en-IN')}</span>`
       : `<span class="badge badge-paid">जमा ₹${paidAmt.toLocaleString('en-IN')}</span>`;
-    const pktBadge = e.status === 'packet' ? `<span class="badge badge-packet">📦 पैकेट</span>` : '';
-    const silText = e.metal === 'silver_own'
-      ? `🥈 चांदी (${parseNum(e.weight, 0).toFixed(2)}g): <b style="color:#b45309;">₹${silAmt.toLocaleString('en-IN')}</b>`
+    const pkt = e.status === 'packet' ? `<span class="badge badge-packet">📦 पैकेट</span>` : '';
+    const silLine = e.metal === 'silver_own'
+      ? `🥈 चांदी (${parseNum(e.weight, 0).toFixed(2)}g): <b style="color:var(--accent-text);">₹${silAmt.toLocaleString('en-IN')}</b>`
       : `🥈 चांदी: <b>ग्राहक की (₹0)</b>`;
 
     return `<div class="entry-item" data-entry-id="${eid}">
@@ -1838,7 +1620,7 @@
         <div>
           <div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${escHtml(e.date || '')})</span></div>
           <div style="font-size:12px;color:var(--muted);">${escHtml(e.item || '')}</div>
-          <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${statusBadge} ${pktBadge}</div>
+          <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${badge} ${pkt}</div>
         </div>
         <div style="text-align:right;">
           <div style="font-weight:900;font-size:15px;">कुल: ₹${totalAmt.toLocaleString('en-IN')}</div>
@@ -1846,12 +1628,12 @@
             ${(due > 0 || e.status === 'packet') ? `<button type="button" class="btn-green" style="padding:4px 8px;font-size:11px;" data-action="jama" data-id="${eid}">💵 जमा</button>` : ''}
             <button type="button" class="btn-blue" data-action="edit" data-id="${eid}">✏️ एडिट</button>
             ${e.phone ? `<button type="button" class="btn-outline" style="padding:4px 7px;font-size:11px;" data-action="wa" data-id="${eid}">💬</button>` : ''}
-            <button type="button" class="btn-red" data-action="del" data-id="${eid}">${isConfirmingDel ? 'पक्का?' : '🗑️'}</button>
+            <button type="button" class="btn-red" data-action="del" data-id="${eid}">${isConfirmDel ? 'पक्का?' : '🗑️'}</button>
           </div>
         </div>
       </div>
-      <div class="breakdown-strip">
-        <span>${silText}</span>
+      <div class="breakdown-box">
+        <span>${silLine}</span>
         <span>🛠️ मजदूरी: <b style="color:var(--blue);">₹${majAmt.toLocaleString('en-IN')}</b></span>
         <span>🧾 कुल: <b>₹${totalAmt.toLocaleString('en-IN')}</b></span>
       </div>
@@ -1862,27 +1644,59 @@
     const el = document.getElementById('udharList');
     const totEl = document.getElementById('udharTabTotal');
     const dotEl = document.getElementById('udharDot');
-    const list = state.entries
-      .filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0)
-      .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    const totalDue = list.reduce((sum, e) => sum + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+
+    const dueEntries = state.entries.filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0);
+    const totalDue = dueEntries.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+
     if (totEl) totEl.textContent = `₹${totalDue.toLocaleString('en-IN')}`;
-    if (dotEl) dotEl.style.display = list.length ? 'block' : 'none';
-    if (el) {
-      el.innerHTML = list.length
-        ? list.map(renderEntryCard).join('')
-        : '<div class="card" style="text-align:center;color:var(--muted);">कोई उधार बकाया नहीं है</div>';
+    if (dotEl) dotEl.style.display = dueEntries.length ? 'block' : 'none';
+    if (!el) return;
+
+    if (!dueEntries.length) {
+      el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">कोई उधार बकाया नहीं है</div>';
+      return;
     }
+
+    const groups = new Map();
+    dueEntries.forEach(e => {
+      const key = (e.name || 'ग्राहक').trim().toLowerCase();
+      if (!groups.has(key)) {
+        groups.set(key, { displayName: (e.name || 'ग्राहक').trim(), sumDue: 0, items: [] });
+      }
+      const g = groups.get(key);
+      g.sumDue += Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0));
+      g.items.push(e);
+    });
+
+    const sortedGroups = Array.from(groups.values()).sort((a, b) => b.sumDue - a.sumDue);
+    el.innerHTML = sortedGroups.map(g => (
+      `<div style="margin-bottom:14px;">
+        <div class="group-header">
+          <span>👤 ${escHtml(g.displayName)} (${g.items.length} एंट्री)</span>
+          <span>कुल उधार: ₹${g.sumDue.toLocaleString('en-IN')}</span>
+        </div>
+        ${g.items.map(renderEntryCard).join('')}
+      </div>`
+    )).join('');
   }
 
   function renderExpenses() {
     const el = document.getElementById('expenseList');
-    if (!el) return;
+    const totEl = document.getElementById('expTabTotal');
+    const subEl = document.getElementById('expSummarySub');
+
     const sorted = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id));
+    const sumExp = sorted.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+
+    if (totEl) totEl.textContent = `₹${sumExp.toLocaleString('en-IN')}`;
+    if (subEl) subEl.textContent = `${sorted.length} खर्चे दर्ज`;
+    if (!el) return;
+
     if (!sorted.length) {
       el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">कोई खर्चा दर्ज नहीं है</div>';
       return;
     }
+
     el.innerHTML = sorted.map(x => (
       `<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
         <div>
@@ -1903,7 +1717,7 @@
     const fD = document.getElementById('hisabFromDate')?.value || '';
     const tD = document.getElementById('hisabToDate')?.value || '';
     const container = document.getElementById('hisabList');
-    if (!container) return;
+    const counterBadge = document.getElementById('hisabBillCounter');
 
     let list = state.entries.filter(e => {
       const hay = `${e.name || ''} ${e.item || ''} ${e.date || ''} ${e.phone || ''}`.toLowerCase();
@@ -1914,11 +1728,12 @@
     });
 
     list.sort((a, b) => {
-      if (mode === 'date_asc') {
-        return (a.date || '').localeCompare(b.date || '') || (Number(a.id) - Number(b.id));
-      }
+      if (mode === 'date_asc') return (a.date || '').localeCompare(b.date || '') || (Number(a.id) - Number(b.id));
       return (b.date || '').localeCompare(a.date || '') || (Number(b.id) - Number(a.id));
     });
+
+    if (counterBadge) counterBadge.textContent = `कुल बिल: ${list.length}`;
+    if (!container) return;
 
     if (!list.length) {
       container.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">कोई रिकॉर्ड नहीं मिला</div>';
@@ -1937,7 +1752,7 @@
         .map(dk => {
           const daySum = groups[dk].reduce((s, x) => s + parseNum(x.total, 0), 0);
           return `<div class="date-group-header">
-            <span>📅 ${escHtml(dk)}</span>
+            <span>📅 ${escHtml(dk)} (${groups[dk].length} बिल)</span>
             <span>₹${daySum.toLocaleString('en-IN')}</span>
           </div>${groups[dk].map(renderEntryCard).join('')}`;
         }).join('');
@@ -1948,11 +1763,11 @@
 
   function renderAll() {
     applyTheme(state.theme);
-    applyViewMode(state.viewMode);
+    applyLookMode(state.lookMode);
     renderKuberArt();
     renderTabNotes();
-    syncCustomWorkDropdown();
     renderCustomerSuggestChips();
+    renderWorkSuggestionChips();
 
     document.getElementById('dispShopTitle').textContent = state.shopTitle || 'MB Laser Creations';
     document.getElementById('dispShopSub').textContent = state.shopSub || 'सोनी मणिलाल भुदरजी भाई • रायपुर';
@@ -1970,50 +1785,53 @@
     const admKuber = document.getElementById('admKuberPin');
     if (admKuber) admKuber.checked = !!state.visibility.kuberBanner;
 
-    const periodEntries = state.entries.filter(e => matchesPeriod(e.date));
-    const periodExpenses = state.expenses.filter(x => matchesPeriod(x.date));
+    const pEntries = state.entries.filter(e => matchesPeriod(e.date));
+    const pExpenses = state.expenses.filter(x => matchesPeriod(x.date));
     const cashList = getCashInBreakdown();
 
-    const totalWork = periodEntries.reduce((s, e) => s + parseNum(e.total, 0), 0);
+    const totalWork = pEntries.reduce((s, e) => s + parseNum(e.total, 0), 0);
     const totalCashIn = cashList.reduce((s, c) => s + parseNum(c.amount, 0), 0);
-    const totalCashOut = periodExpenses.reduce((s, x) => s + parseNum(x.amount, 0), 0);
-    const gallaNet = totalCashIn - totalCashOut;
+    const totalExpense = pExpenses.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const netGalla = totalCashIn - totalExpense;
 
-    document.getElementById('gallaNet').textContent = `₹${gallaNet.toLocaleString('en-IN')}`;
+    document.getElementById('gallaNet').textContent = `₹${netGalla.toLocaleString('en-IN')}`;
     document.getElementById('gallaIn').textContent = `₹${totalCashIn.toLocaleString('en-IN')}`;
-    document.getElementById('gallaOut').textContent = `₹${totalCashOut.toLocaleString('en-IN')}`;
+    document.getElementById('gallaOut').textContent = `₹${totalExpense.toLocaleString('en-IN')}`;
 
     document.getElementById('kpiWorkTotal').textContent = `₹${totalWork.toLocaleString('en-IN')}`;
-    document.getElementById('kpiWorkCount').textContent = `${periodEntries.length} बिल`;
+    document.getElementById('kpiWorkCount').textContent = `${pEntries.length} बिल`;
     document.getElementById('kpiCashIn').textContent = `₹${totalCashIn.toLocaleString('en-IN')}`;
 
-    if (!userDismissedCashBox && currentFilter === 'today' && periodEntries.length === 0 && totalCashIn > 0) {
+    document.getElementById('kpiExpenseTotal').textContent = `₹${totalExpense.toLocaleString('en-IN')}`;
+    document.getElementById('kpiExpenseCount').textContent = `${pExpenses.length} खर्चे • विवरण के लिए टैप करें`;
+
+    if (!userDismissedCashBox && currentFilter === 'today' && pEntries.length === 0 && totalCashIn > 0) {
       document.getElementById('cashTraceBox').style.display = 'block';
     }
     renderCashBreakdown();
 
     const packets = state.entries.filter(e => e.status === 'packet');
-    const packetDue = packets.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
-    document.getElementById('kpiPacketAmt').textContent = `₹${packetDue.toLocaleString('en-IN')}`;
-    document.getElementById('kpiPacketCount').textContent = `${packets.length} पैकेट →`;
+    const packetAmt = packets.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+    document.getElementById('kpiPacketAmt').textContent = `₹${packetAmt.toLocaleString('en-IN')}`;
+    document.getElementById('kpiPacketCount').textContent = `${packets.length} पैकेट • तुरंत देखें`;
 
-    const udharEntries = state.entries.filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0);
-    const udharDue = udharEntries.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
-    document.getElementById('kpiUdharAmt').textContent = `₹${udharDue.toLocaleString('en-IN')}`;
-    document.getElementById('kpiUdharCount').textContent = `${udharEntries.length} ग्राहक →`;
+    const udharList = state.entries.filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0);
+    const udharAmt = udharList.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+    document.getElementById('kpiUdharAmt').textContent = `₹${udharAmt.toLocaleString('en-IN')}`;
+    document.getElementById('kpiUdharCount').textContent = `${udharList.length} ग्राहक →`;
 
-    const silverWt = periodEntries.reduce((s, e) => s + (e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0), 0);
-    const silverAmt = periodEntries.reduce((s, e) => s + getEntrySilverAmount(e), 0);
-    const actualSilverAmt = periodEntries.reduce((s, e) => {
+    const silverWt = pEntries.reduce((s, e) => s + (e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0), 0);
+    const silverAmt = pEntries.reduce((s, e) => s + getEntrySilverAmount(e), 0);
+    const actualSilverAmt = pEntries.reduce((s, e) => {
       if (e.metal !== 'silver_own') return s;
       return s + Math.round(parseNum(e.weight, 0) * parseNum(e.rate, state.rate));
     }, 0);
-    const extraSilverAmt = periodEntries.reduce((s, e) => {
+    const extraSilverAmt = pEntries.reduce((s, e) => {
       if (e.metal !== 'silver_own') return s;
       const ex = e.extra !== undefined ? parseNum(e.extra, 30) : parseNum(state.markup, 30);
       return s + Math.round(parseNum(e.weight, 0) * ex);
     }, 0);
-    const laborTot = periodEntries.reduce((s, e) => s + getEntryMajuriAmount(e), 0);
+    const laborTot = pEntries.reduce((s, e) => s + getEntryMajuriAmount(e), 0);
 
     document.getElementById('sumSilverWt').textContent = `${silverWt.toFixed(2)} g`;
     document.getElementById('sumSilverAmt').textContent = `₹${silverAmt.toLocaleString('en-IN')}`;
@@ -2021,7 +1839,6 @@
     document.getElementById('sumExtraSilverAmt').textContent = `₹${extraSilverAmt.toLocaleString('en-IN')}`;
     document.getElementById('sumLabor').textContent = `₹${laborTot.toLocaleString('en-IN')}`;
     document.getElementById('sumStockLeft').textContent = `${parseNum(state.silverStock, 0).toFixed(2)} g`;
-    document.getElementById('sumGrandWork').textContent = `₹${totalWork.toLocaleString('en-IN')}`;
 
     const recent = [...state.entries]
       .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (Number(b.id) - Number(a.id)))
@@ -2033,16 +1850,14 @@
     renderUdhar();
     renderExpenses();
     renderHisab();
-    updateCloudIndicator();
   }
 
-  /* Batch Voice Entry */
   function openVoiceBatchModal() {
     document.getElementById('voiceBatchDate').value = todayStr();
     document.getElementById('voiceExtraLabel').textContent = state.markup;
     document.getElementById('voiceBatchRaw').value = '';
     batchParsedItems = [];
-    document.getElementById('voiceBatchPreviewList').innerHTML = '<div style="font-size:12px;color:var(--muted);">ऊपर बोलें या लिखें (जैसे: राहुल 4 ग्राम, सुरेश 3.5ग्राम मजदूरी 400, दिनेश 2.2 ग्राम)</div>';
+    document.getElementById('voiceBatchPreviewList').innerHTML = '<div style="font-size:12px;color:var(--muted);">ऊपर बोलें या लिखें (जैसे: राहुल 4 ग्राम, सोनू 3ग्राम मजदूरी 400, दीपक 6.2 ग्राम)</div>';
     openModal('voiceBatchModal');
   }
 
@@ -2050,7 +1865,7 @@
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
     const btn = document.getElementById('micBatchBtn');
     if (!SpeechRec) {
-      toast('⚠️ इस ब्राउज़र में वॉइस माइक उपलब्ध नहीं है — कृपया बॉक्स में लिखें');
+      toast('⚠️ इस ब्राउज़र में माइक उपलब्ध नहीं है — कृपया बॉक्स में लिखें');
       return;
     }
     if (batchListening && batchRecognizer) {
@@ -2067,14 +1882,12 @@
       batchListening = true;
       if (btn) btn.textContent = '⏹️ सुनना रोकें';
       toast('🎙️ बोलना शुरू करें...');
-
       batchRecognizer.onresult = (event) => {
         let txt = '';
         for (let i = 0; i < event.results.length; i++) {
           txt += `${event.results[i][0].transcript} `;
         }
-        const rawBox = document.getElementById('voiceBatchRaw');
-        if (rawBox) rawBox.value = txt.trim();
+        document.getElementById('voiceBatchRaw').value = txt.trim();
         parseBatchVoiceText();
       };
       batchRecognizer.onerror = () => {
@@ -2102,7 +1915,6 @@
       preview.innerHTML = '';
       return;
     }
-
     const chunks = raw
       .split(/[\n,;|]+|\s+(?:और|अगला|next)\s+/i)
       .map(s => s.trim())
@@ -2113,15 +1925,15 @@
     const effRate = baseRate + extraRate;
     const dateVal = document.getElementById('voiceBatchDate')?.value || todayStr();
 
-    const parsed = chunks.map((seg, idx) => {
+    batchParsedItems = chunks.map((seg, idx) => {
       const wtMatch = seg.match(/(\d+(?:\.\d+)?)\s*(?:ग्राम|gram|grams|gm|g)(?=\s|$|[^a-zA-Z])/i);
       const majMatch = seg.match(/(?:मजदूरी|majuri|चार्ज|charge)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
-      const allNums = [...seg.matchAll(/(\d+(?:\.\d+)?)/g)].map(m => parseFloat(m[1]));
+      const nums = [...seg.matchAll(/(\d+(?:\.\d+)?)/g)].map(m => parseFloat(m[1]));
 
       let wt = wtMatch ? parseFloat(wtMatch[1]) : 0;
       let maj = majMatch ? parseFloat(majMatch[1]) : 0;
-      if (!wtMatch && allNums.length > 0) wt = allNums[0];
-      if (!majMatch && allNums.length > 1) maj = allNums[allNums.length - 1];
+      if (!wtMatch && nums.length > 0) wt = nums[0];
+      if (!majMatch && nums.length > 1) maj = nums[nums.length - 1];
 
       let nm = seg
         .replace(/(?:मजदूरी|majuri|चार्ज|charge)\s*[:\-]?\s*\d+(?:\.\d+)?/gi, '')
@@ -2141,7 +1953,7 @@
         date: dateVal,
         name: nm,
         phone: '',
-        item: wt > 0 ? 'Silver + Laser Work' : 'Laser Work',
+        item: wt > 0 ? 'Single Cut' : 'Custom Cutting',
         metal: wt > 0 ? 'silver_own' : 'silver_cust',
         weight: wt,
         rate: baseRate,
@@ -2156,8 +1968,7 @@
       };
     });
 
-    batchParsedItems = parsed;
-    preview.innerHTML = parsed.map((p, i) => (
+    preview.innerHTML = batchParsedItems.map((p, i) => (
       `<div class="trace-item" style="font-size:12px;">
         <div><b>${i + 1}. ${escHtml(p.name)}</b> • चांदी: <b>${p.weight}g</b> (₹${p.silverAmount.toLocaleString('en-IN')}) • मजदूरी: <b>₹${p.labor}</b></div>
         <div style="font-weight:900;color:var(--green);">कुल ₹${p.total.toLocaleString('en-IN')}</div>
@@ -2184,44 +1995,21 @@
     toast(`✅ ${count} एंट्री सेव हो गईं`);
   }
 
-  /* Report / A4 Print / PDF / Sheet CSV */
-  function getFilteredReportRows() {
-    const fD = document.getElementById('a4FromDate')?.value || '';
-    const tD = document.getElementById('a4ToDate')?.value || '';
-    const rType = document.getElementById('a4ReportType')?.value || 'all';
-    const q = (document.getElementById('a4SearchName')?.value || '').trim().toLowerCase();
-
-    return state.entries
-      .filter(e => {
-        if (fD && (e.date || '') < fD) return false;
-        if (tD && (e.date || '') > tD) return false;
-        const due = Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0));
-        if (rType === 'udhar' && due <= 0) return false;
-        if (rType === 'paid' && due > 0) return false;
-        if (rType === 'packet' && e.status !== 'packet') return false;
-        if (q) {
-          const hay = `${e.name || ''} ${e.item || ''} ${e.phone || ''}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.id) - Number(b.id)));
+  function openA4ReportModal() {
+    document.getElementById('a4FromDate').value = document.getElementById('hisabFromDate')?.value || '';
+    document.getElementById('a4ToDate').value = document.getElementById('hisabToDate')?.value || '';
+    buildA4Report();
+    openModal('a4ReportModal');
   }
 
-  function buildReportHtml() {
-    const rows = getFilteredReportRows();
+  function buildA4Report() {
     const fD = document.getElementById('a4FromDate')?.value || '';
     const tD = document.getElementById('a4ToDate')?.value || '';
-    const rType = document.getElementById('a4ReportType')?.value || 'all';
-    const typeMap = {
-      all: 'संपूर्ण हिसाब रजिस्टर',
-      udhar: 'उधार बकाया रिपोर्ट',
-      paid: 'पूर्ण जमा रिपोर्ट',
-      packet: 'पेंडिंग पैकेट रिपोर्ट'
-    };
+    const rows = state.entries
+      .filter(e => (!fD || (e.date || '') >= fD) && (!tD || (e.date || '') <= tD))
+      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.id) - Number(b.id)));
 
     let totWt = 0, totSilver = 0, totLabor = 0, totBill = 0, totPaid = 0, totDue = 0;
-
     const bodyHtml = rows.map((e, idx) => {
       const wt = e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0;
       const baseR = parseNum(e.rate, state.rate);
@@ -2233,57 +2021,33 @@
       const paidAmt = parseNum(e.paid, 0);
       const dueAmt = Math.max(0, billAmt - paidAmt);
 
-      totWt += wt;
-      totSilver += silAmt;
-      totLabor += majAmt;
-      totBill += billAmt;
-      totPaid += paidAmt;
-      totDue += dueAmt;
+      totWt += wt; totSilver += silAmt; totLabor += majAmt; totBill += billAmt; totPaid += paidAmt; totDue += dueAmt;
 
       return `<tr>
         <td>${idx + 1}</td>
         <td>${escHtml(e.date || '')}</td>
-        <td><b>${escHtml(e.name || '')}</b>${e.phone ? `<br><span style="font-size:10px;color:#475569;">📞 ${escHtml(e.phone)}</span>` : ''}</td>
+        <td><b>${escHtml(e.name || '')}</b></td>
         <td>${escHtml(e.item || '')}</td>
         <td>${wt > 0 ? `${wt.toFixed(2)} g` : '-'}</td>
         <td>${effR > 0 ? `₹${effR}/g` : '-'}</td>
         <td>₹${silAmt.toLocaleString('en-IN')}</td>
         <td>₹${majAmt.toLocaleString('en-IN')}</td>
         <td><b>₹${billAmt.toLocaleString('en-IN')}</b></td>
-        <td style="color:#059669;">₹${paidAmt.toLocaleString('en-IN')}</td>
-        <td style="color:${dueAmt > 0 ? '#dc2626' : '#0f172a'};font-weight:${dueAmt > 0 ? '800' : '400'};">₹${dueAmt.toLocaleString('en-IN')}</td>
+        <td>₹${paidAmt.toLocaleString('en-IN')}</td>
+        <td>₹${dueAmt.toLocaleString('en-IN')}</td>
       </tr>`;
     }).join('');
 
-    const periodText = (fD || tD) ? `${fD || 'शुरू'} से ${tD || 'आज तक'}` : 'सभी तारीख (All Time)';
-
-    return `
-      <div class="a4-header-banner">
-        <div>
-          <div style="font-size:18px;font-weight:900;color:#0f172a;">${escHtml(state.shopTitle || 'MB Laser Creations')}</div>
-          <div style="font-size:11.5px;color:#334155;">${escHtml(state.shopSub || 'सोनी मणिलाल भुदरजी भाई • रायपुर')}</div>
-        </div>
-        <div style="text-align:right;font-size:11px;">
-          <div><b>${typeMap[rType] || typeMap.all}</b></div>
-          <div>अवधि: ${escHtml(periodText)} • तारीख: ${todayStr()}</div>
-        </div>
+    const html = `
+      <div style="text-align:center;margin-bottom:8px;">
+        <div style="font-size:16px;font-weight:900;">${escHtml(state.shopTitle || 'MB Laser Creations')}</div>
+        <div style="font-size:11px;">${escHtml(state.shopSub || 'सोनी मणिलाल भुदरजी भाई • रायपुर')} • A4 हिसाब रिपोर्ट (${todayStr()})</div>
       </div>
-
-      <div class="a4-summary-strip">
-        <div>कुल बिल: <b>${rows.length}</b><br>चांदी वजन: <b>${totWt.toFixed(2)} g</b></div>
-        <div>चांदी राशि: <b>₹${totSilver.toLocaleString('en-IN')}</b><br>कुल मजदूरी: <b>₹${totLabor.toLocaleString('en-IN')}</b></div>
-        <div>कुल बिल योग: <b>₹${totBill.toLocaleString('en-IN')}</b><br>कुल जमा: <b style="color:#059669;">₹${totPaid.toLocaleString('en-IN')}</b></div>
-        <div>कुल उधार बाकी:<br><b style="color:#dc2626;font-size:13px;">₹${totDue.toLocaleString('en-IN')}</b></div>
-      </div>
-
       <table class="a4-table">
         <thead>
-          <tr>
-            <th>#</th><th>तारीख</th><th>ग्राहक</th><th>काम</th><th>चांदी (g)</th><th>भाव</th>
-            <th>चांदी राशि</th><th>मजदूरी</th><th>कुल बिल</th><th>जमा</th><th>बाकी</th>
-          </tr>
+          <tr><th>#</th><th>तारीख</th><th>ग्राहक</th><th>काम</th><th>चांदी (g)</th><th>भाव</th><th>चांदी कीमत</th><th>मजदूरी</th><th>कुल बिल</th><th>जमा</th><th>बाकी</th></tr>
         </thead>
-        <tbody>${bodyHtml || '<tr><td colspan="11" style="text-align:center;padding:12px;">चुने गए फ़िल्टर में कोई एंट्री नहीं है</td></tr>'}</tbody>
+        <tbody>${bodyHtml || '<tr><td colspan="11" style="text-align:center;">कोई एंट्री नहीं मिली</td></tr>'}</tbody>
         <tfoot>
           <tr>
             <td colspan="4"><b>कुल योग (GRAND TOTAL)</b></td>
@@ -2297,95 +2061,60 @@
           </tr>
         </tfoot>
       </table>
+      <div style="margin-top:8px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <span>🥈 कुल चांदी: ${totWt.toFixed(2)} g = ₹${totSilver.toLocaleString('en-IN')}</span>
+        <span>🛠️ कुल मजदूरी: ₹${totLabor.toLocaleString('en-IN')}</span>
+        <span>🧾 कुल बिल: ₹${totBill.toLocaleString('en-IN')}</span>
+      </div>
     `;
+    document.getElementById('a4LivePreview').innerHTML = html;
+    document.getElementById('printArea').innerHTML = html;
   }
 
-  function refreshReportPreview() {
-    const html = buildReportHtml();
-    const previewEl = document.getElementById('a4LivePreview');
-    const printEl = document.getElementById('printArea');
-    if (previewEl) previewEl.innerHTML = html;
-    if (printEl) printEl.innerHTML = html;
+  function buildSummaryTextForWhatsApp() {
+    const pEntries = state.entries.filter(e => matchesPeriod(e.date));
+    const pExpenses = state.expenses.filter(x => matchesPeriod(x.date));
+    const cashList = getCashInBreakdown();
+
+    const silverGrams = pEntries.reduce((s, e) => s + (e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0), 0);
+    const silverMoney = pEntries.reduce((s, e) => s + getEntrySilverAmount(e), 0);
+    const totalAmount = pEntries.reduce((s, e) => s + parseNum(e.total, 0), 0);
+    const totalExpense = pExpenses.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const cashIn = cashList.reduce((s, c) => s + parseNum(c.amount, 0), 0);
+    const finalAmount = cashIn - totalExpense;
+
+    return `*${state.shopTitle} — हिसाब समरी*\n` +
+      `अवधि: ${document.getElementById('periodBadge')?.textContent || 'आज का'} (${todayStr()})\n` +
+      `━━━━━━━━━━━━━━━\n` +
+      `🥈 चांदी ग्राम: ${silverGrams.toFixed(2)} g\n` +
+      `💰 चांदी का पैसा: ₹${silverMoney.toLocaleString('en-IN')}\n` +
+      `🧾 कुल अमाउंट (बिल): ₹${totalAmount.toLocaleString('en-IN')}\n` +
+      `💸 कुल खर्चा: ₹${totalExpense.toLocaleString('en-IN')}\n` +
+      `💵 फाइनल अमाउंट (गल्ले में): ₹${finalAmount.toLocaleString('en-IN')}`;
   }
 
-  function openReportModal() {
-    document.getElementById('a4FromDate').value = document.getElementById('hisabFromDate')?.value || '';
-    document.getElementById('a4ToDate').value = document.getElementById('hisabToDate')?.value || '';
-    document.getElementById('a4ReportType').value = 'all';
-    document.getElementById('a4SearchName').value = '';
-    refreshReportPreview();
-    openModal('a4ReportModal');
+  function sendToWhatsAppSlot(slotNumber) {
+    const rawPhone = slotNumber === 1 ? (state.wa1 || '') : (state.wa2 || '');
+    const digits = String(rawPhone).replace(/\D/g, '');
+    const phone = digits.length === 10 ? `91${digits}` : digits;
+    const text = buildSummaryTextForWhatsApp();
+    const url = phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
+      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
-  function triggerPrintOrPdf(modeLabel) {
-    refreshReportPreview();
-    toast(modeLabel);
-    setTimeout(() => {
-      try {
-        window.print();
-      } catch (_) {
-        toast('⚠️ प्रिंट डायलॉग नहीं खुल सका');
-      }
-    }, 200);
+  function sendCustomerWhatsApp(id) {
+    const e = state.entries.find(x => String(x.id) === String(id));
+    if (!e) return;
+    const digits = String(e.phone || '').replace(/\D/g, '');
+    const phone = digits.length === 10 ? `91${digits}` : digits;
+    const due = Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0));
+    const msg = `नमस्ते ${e.name} जी, ${state.shopTitle} से बिल (${e.item}): कुल ₹${parseNum(e.total, 0).toLocaleString('en-IN')}, जमा ₹${parseNum(e.paid, 0).toLocaleString('en-IN')}, बकाया ₹${due.toLocaleString('en-IN')}`;
+    const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
-  function downloadExcelCsvSheet() {
-    const rows = getFilteredReportRows();
-    if (!rows.length) {
-      toast('⚠️ डाउनलोड करने के लिए कोई एंट्री नहीं है');
-      return;
-    }
-    const csvCell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-    const headers = [
-      'क्रम', 'तारीख', 'ग्राहक का नाम', 'मोबाइल', 'काम', 'धातु',
-      'चांदी वजन (g)', 'चांदी भाव (₹/g)', 'चांदी राशि (₹)', 'मजदूरी (₹)',
-      'कुल बिल (₹)', 'जमा (₹)', 'बाकी (₹)', 'स्थिति'
-    ];
-    let totWt = 0, totSilver = 0, totLabor = 0, totBill = 0, totPaid = 0, totDue = 0;
-    const lines = [headers.map(csvCell).join(',')];
-
-    rows.forEach((e, idx) => {
-      const wt = e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0;
-      const baseR = parseNum(e.rate, state.rate);
-      const exR = e.extra !== undefined ? parseNum(e.extra, 30) : parseNum(state.markup, 30);
-      const effR = e.metal === 'silver_own' ? (baseR + exR) : 0;
-      const silAmt = getEntrySilverAmount(e);
-      const majAmt = getEntryMajuriAmount(e);
-      const billAmt = parseNum(e.total, silAmt + majAmt);
-      const paidAmt = parseNum(e.paid, 0);
-      const dueAmt = Math.max(0, billAmt - paidAmt);
-      const metalLabel = e.metal === 'silver_own' ? 'हमारी चांदी' : (e.metal === 'gold_cust' ? 'ग्राहक सोना' : 'ग्राहक चांदी');
-      const statusLabel = e.status === 'packet' ? 'पैकेट' : (dueAmt > 0 ? 'उधार बाकी' : 'जमा');
-
-      totWt += wt; totSilver += silAmt; totLabor += majAmt; totBill += billAmt; totPaid += paidAmt; totDue += dueAmt;
-
-      lines.push([
-        idx + 1, e.date || '', e.name || '', e.phone || '', e.item || '',
-        metalLabel, wt.toFixed(2), effR, silAmt, majAmt, billAmt, paidAmt, dueAmt, statusLabel
-      ].map(csvCell).join(','));
-    });
-
-    lines.push([
-      '', '', 'कुल योग (GRAND TOTAL)', '', '', '',
-      totWt.toFixed(2), '', totSilver, totLabor, totBill, totPaid, totDue, ''
-    ].map(csvCell).join(','));
-
-    const blob = new Blob([`\uFEFF${lines.join('\r\n')}`], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const fileName = `MB_Laser_Hisab_Sheet_${todayStr()}.csv`;
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 300);
-    toast(`📊 Sheet डाउनलोड हो गई: ${fileName}`);
-  }
-
-  /* Backup & Restore */
   function downloadJsonBackup() {
     const fileName = `MB_Laser_Backup_${todayStr()}.json`;
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -2395,37 +2124,13 @@
     a.download = fileName;
     document.body.appendChild(a);
     a.click();
-    setTimeout(() => {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 300);
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
     const info = document.getElementById('backupSaveInfo');
     if (info) {
       info.style.display = 'block';
-      info.textContent = `✅ बैकअप डाउनलोड हो गया: ${fileName}`;
+      info.textContent = `✅ बैकअप फ़ाइल डाउनलोड हो गई: ${fileName}`;
     }
-    toast('✅ बैकअप फ़ाइल सेव हो गई');
-  }
-
-  async function shareBackupToDrive() {
-    const fileName = `MB_Laser_Drive_Backup_${todayStr()}.json`;
-    const jsonStr = JSON.stringify(state, null, 2);
-    try {
-      const file = new File([jsonStr], fileName, { type: 'application/json' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          title: `${state.shopTitle} Backup`,
-          text: `MB Laser Creations बैकअप (${todayStr()})`,
-          files: [file]
-        });
-        toast('📤 Drive / शेयर शीट खुल गई');
-        return;
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
-    }
-    downloadJsonBackup();
-    toast('📥 फ़ाइल डाउनलोड हो गई — इसे Google Drive में अपलोड करें');
+    toast('✅ बैकअप फ़ाइल डाउनलोड हो गई');
   }
 
   function restoreFromBackupFile(ev) {
@@ -2434,12 +2139,12 @@
     const reader = new FileReader();
     reader.onload = (e) => {
       try {
-        const rawText = String(e.target?.result || '').trim();
+        const raw = String(e.target?.result || '').trim();
         let data = null;
-        if (rawText.startsWith('{') || rawText.startsWith('[')) {
-          data = JSON.parse(rawText);
+        if (raw.startsWith('{') || raw.startsWith('[')) {
+          data = JSON.parse(raw);
         } else {
-          const match = rawText.match(/const\s+state\s*=\s*(\{[\s\S]*?\});/);
+          const match = raw.match(/const\s+state\s*=\s*(\{[\s\S]*?\});/);
           if (match) {
             try { data = JSON.parse(match[1]); }
             catch (_) { data = (new Function(`return ${match[1]}`))(); }
@@ -2460,10 +2165,12 @@
           expenses: Array.isArray(data.expenses) ? data.expenses : [],
           payments: Array.isArray(data.payments) ? data.payments : [],
           silverPurchases: Array.isArray(data.silverPurchases) ? data.silverPurchases : [],
-          customWorkItems: Array.isArray(data.customWorkItems) ? data.customWorkItems : [],
           customTabNotes: Array.isArray(data.customTabNotes) ? data.customTabNotes : [],
           visibility: { ...state.visibility, ...(data.visibility || {}) }
         };
+        if (Array.isArray(data.workCatalog) && data.workCatalog.length) {
+          state.workCatalog = data.workCatalog;
+        }
         saveState();
         renderAll();
         closeModal('backupModal');
@@ -2476,34 +2183,85 @@
     reader.readAsText(file);
   }
 
-  function sendSummaryWhatsApp() {
-    const dueTotal = state.entries.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
-    const txt = `*${state.shopTitle}*\nतारीख: ${todayStr()}\nचांदी भाव: ₹${state.rate}/g (+₹${state.markup}/g)\nकुल बिल: ${state.entries.length}\nकुल उधार बाकी: ₹${dueTotal.toLocaleString('en-IN')}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank', 'noopener,noreferrer');
+  function renderWorkCatalogAdmin() {
+    const box = document.getElementById('admWorkCatalogList');
+    if (!box) return;
+    if (!state.workCatalog.length) {
+      box.innerHTML = '<div style="font-size:12px;color:var(--muted);">कोई काम नहीं है</div>';
+      return;
+    }
+    box.innerHTML = state.workCatalog.map(w => (
+      `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 8px;background:var(--surface);border-radius:8px;margin-bottom:5px;gap:6px;font-size:12px;">
+        <div><b>${escHtml(w.name)}</b> ${w.rate !== null && w.rate !== undefined && Number(w.rate) > 0 ? `<span class="badge badge-paid">₹${Number(w.rate)}</span>` : '<span style="color:var(--muted);">(कस्टम/मैनुअल)</span>'}</div>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="btn-blue" data-edit-work="${escHtml(String(w.id))}" style="padding:3px 8px;font-size:11px;">एडिट</button>
+          <button type="button" class="btn-red" data-del-work="${escHtml(String(w.id))}" style="padding:3px 8px;font-size:11px;">हटाएं</button>
+        </div>
+      </div>`
+    )).join('');
   }
 
-  function sendCustomerWhatsApp(id) {
-    const e = state.entries.find(x => String(x.id) === String(id));
-    if (!e) return;
-    const digits = String(e.phone || '').replace(/\D/g, '');
-    const phone = digits.length === 10 ? `91${digits}` : digits;
-    const due = Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0));
-    const msg = `नमस्ते ${e.name} जी, ${state.shopTitle} से बिल (${e.item}): कुल ₹${parseNum(e.total, 0).toLocaleString('en-IN')}, जमा ₹${parseNum(e.paid, 0).toLocaleString('en-IN')}, बकाया ₹${due.toLocaleString('en-IN')}`;
-    const url = phone
-      ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
-      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+  function saveWorkCatalogItem() {
+    const nameInp = document.getElementById('admWorkNameInput');
+    const rateInp = document.getElementById('admWorkRateInput');
+    const name = (nameInp?.value || '').trim();
+    if (!name) {
+      toast('⚠️ काम का नाम लिखें');
+      return;
+    }
+    const rawRate = (rateInp?.value || '').trim();
+    const rate = rawRate !== '' ? parseNum(rawRate, 0) : null;
+
+    if (editingWorkCatalogId) {
+      const target = state.workCatalog.find(w => String(w.id) === String(editingWorkCatalogId));
+      if (target) {
+        target.name = name;
+        target.rate = rate;
+      }
+      editingWorkCatalogId = null;
+      document.getElementById('btnAdmSaveWorkItem').textContent = '+ काम सेव करें';
+      toast('✅ काम अपडेट हो गया');
+    } else {
+      state.workCatalog.push({ id: `wk_${Date.now()}`, name, rate });
+      toast('✅ नया काम जुड़ गया');
+    }
+
+    nameInp.value = '';
+    rateInp.value = '';
+    saveState();
+    renderWorkCatalogAdmin();
+    renderWorkSuggestionChips();
   }
 
-  /* Admin Modal */
+  function startEditWorkCatalogItem(id) {
+    const target = state.workCatalog.find(w => String(w.id) === String(id));
+    if (!target) return;
+    editingWorkCatalogId = target.id;
+    document.getElementById('admWorkNameInput').value = target.name;
+    document.getElementById('admWorkRateInput').value = target.rate !== null && target.rate !== undefined ? target.rate : '';
+    document.getElementById('btnAdmSaveWorkItem').textContent = '✅ काम अपडेट करें';
+  }
+
+  function deleteWorkCatalogItem(id) {
+    state.workCatalog = state.workCatalog.filter(w => String(w.id) !== String(id));
+    if (String(editingWorkCatalogId) === String(id)) {
+      editingWorkCatalogId = null;
+      document.getElementById('admWorkNameInput').value = '';
+      document.getElementById('admWorkRateInput').value = '';
+      document.getElementById('btnAdmSaveWorkItem').textContent = '+ काम सेव करें';
+    }
+    saveState();
+    renderWorkCatalogAdmin();
+    renderWorkSuggestionChips();
+    toast('🗑️ काम हटा दिया गया');
+  }
+
   function openAdminModal() {
     document.getElementById('adminLockScreen').style.display = 'block';
     document.getElementById('adminContent').style.display = 'none';
     document.getElementById('adminPinInput').value = '';
     openModal('adminModal');
-    setTimeout(() => {
-      document.getElementById('adminPinInput')?.focus();
-    }, 120);
+    setTimeout(() => document.getElementById('adminPinInput')?.focus(), 120);
   }
 
   function unlockAdmin() {
@@ -2514,9 +2272,15 @@
     }
     document.getElementById('adminLockScreen').style.display = 'none';
     document.getElementById('adminContent').style.display = 'block';
+
+    applyLookMode(state.lookMode);
+    renderWorkCatalogAdmin();
+
     document.getElementById('edShopTitle').value = state.shopTitle || '';
     document.getElementById('edShopSub').value = state.shopSub || '';
     document.getElementById('edMantra').value = state.mantra || '';
+    document.getElementById('edWa1').value = state.wa1 || '';
+    document.getElementById('edWa2').value = state.wa2 || '';
     document.getElementById('edRate').value = state.rate;
     document.getElementById('edMarkup').value = state.markup;
     document.getElementById('admKuberPin').checked = !!state.visibility.kuberBanner;
@@ -2537,14 +2301,17 @@
     state.shopTitle = (document.getElementById('edShopTitle')?.value || '').trim() || 'MB Laser Creations';
     state.shopSub = (document.getElementById('edShopSub')?.value || '').trim();
     state.mantra = (document.getElementById('edMantra')?.value || '').trim();
-    state.rate = parseNum(document.getElementById('edRate')?.value, 159);
-    state.markup = parseNum(document.getElementById('edMarkup')?.value, 30);
+    state.wa1 = (document.getElementById('edWa1')?.value || '').trim();
+    state.wa2 = (document.getElementById('edWa2')?.value || '').trim();
+    state.rate = parseNum(document.getElementById('edRate')?.value, state.rate);
+    state.markup = parseNum(document.getElementById('edMarkup')?.value, state.markup);
+
     document.getElementById('eRate').value = state.rate;
     document.getElementById('eExtra').value = state.markup;
     calcEntryTotal();
     saveState();
     renderAll();
-    toast('✅ दुकान व रेट सेटिंग सेव हो गई');
+    toast('✅ सभी सेटिंग्स सेव हो गईं');
   }
 
   function renderSilverStockAdmin() {
@@ -2569,9 +2336,9 @@
     if (exEl) exEl.textContent = `₹${totExtra.toLocaleString('en-IN')}`;
 
     if (logEl) {
-      const reversed = [...state.silverPurchases].reverse();
-      logEl.innerHTML = reversed.length
-        ? reversed.map(l => (
+      const rev = [...state.silverPurchases].reverse();
+      logEl.innerHTML = rev.length
+        ? rev.map(l => (
           `<div style="display:flex;justify-content:space-between;padding:4px 6px;border-bottom:1px solid var(--border);">
             <span><b>${parseNum(l.grams, 0) > 0 ? '+' : ''}${parseNum(l.grams, 0).toFixed(2)}g</b> @ ₹${parseNum(l.buyRate, 0)}/g (${escHtml(l.date || '')})</span>
             <span>${escHtml(l.note || '')}</span>
@@ -2582,27 +2349,21 @@
   }
 
   function updateSilverStock() {
-    const deltaGrams = parseNum(document.getElementById('stockAddWt')?.value, 0);
-    if (!deltaGrams) {
+    const delta = parseNum(document.getElementById('stockAddWt')?.value, 0);
+    if (!delta) {
       toast('⚠️ कृपया ग्राम वजन लिखें');
       return;
     }
-    const buyRateInput = parseNum(document.getElementById('stockBuyRate')?.value, 0);
-    const buyRate = buyRateInput > 0 ? buyRateInput : parseNum(state.rate, 0);
+    const buyRateInp = parseNum(document.getElementById('stockBuyRate')?.value, 0);
+    const buyRate = buyRateInp > 0 ? buyRateInp : parseNum(state.rate, 0);
     const buyDate = document.getElementById('stockBuyDate')?.value || todayStr();
     const buyNote = (document.getElementById('stockBuyNote')?.value || '').trim();
 
-    state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) + deltaGrams).toFixed(2));
-    state.silverPurchases.push({
-      id: Date.now(),
-      grams: deltaGrams,
-      buyRate,
-      date: buyDate,
-      note: buyNote
-    });
+    state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) + delta).toFixed(2));
+    state.silverPurchases.push({ id: Date.now(), grams: delta, buyRate, date: buyDate, note: buyNote });
 
-    if (deltaGrams > 0 && buyRateInput > 0) {
-      state.rate = buyRateInput;
+    if (delta > 0 && buyRateInp > 0) {
+      state.rate = buyRateInp;
       document.getElementById('eRate').value = state.rate;
       calcEntryTotal();
     }
@@ -2616,34 +2377,20 @@
     toast('✅ चांदी स्टॉक अपडेट हो गया');
   }
 
-  function addCustomWorkItem() {
-    const inp = document.getElementById('newCustomWorkName');
-    const name = (inp?.value || '').trim();
-    if (!name) {
-      toast('⚠️ काम का नाम लिखें');
-      return;
-    }
-    state.customWorkItems = [...new Set([...state.customWorkItems, name])];
-    inp.value = '';
-    saveState();
-    syncCustomWorkDropdown();
-    toast('✅ नया काम जुड़ गया');
-  }
-
   function addCustomTabNote() {
     const tab = document.getElementById('newCustomNoteTab')?.value || 'होम स्क्रीन';
-    const textInp = document.getElementById('newCustomNoteText');
-    const text = (textInp?.value || '').trim();
+    const inp = document.getElementById('newCustomNoteText');
+    const text = (inp?.value || '').trim();
     if (!text) {
       toast('⚠️ नोट लिखें');
       return;
     }
     state.customTabNotes.push({ id: Date.now(), tab, text });
-    textInp.value = '';
+    inp.value = '';
     saveState();
     renderAdminCustomNotes();
     renderTabNotes();
-    toast('✅ नोट सेव हो गया');
+    toast('✅ कस्टम नोट सेव हो गया');
   }
 
   function deleteCustomTabNote(id) {
@@ -2661,7 +2408,7 @@
       return;
     }
     box.innerHTML = state.customTabNotes.map(n => (
-      `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--bg);border-radius:8px;margin-bottom:4px;gap:6px;">
+      `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;background:var(--surface);border-radius:8px;margin-bottom:4px;gap:6px;">
         <span><b>[${escHtml(n.tab)}]</b> ${escHtml(n.text)}</span>
         <button type="button" class="btn-red" data-del-note="${escHtml(String(n.id))}" style="padding:2px 7px;font-size:10px;">✕</button>
       </div>`
@@ -2700,64 +2447,231 @@
     toast('✅ नया PIN सेव हो गया');
   }
 
-  /* Modals */
   function openModal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('open');
+    const m = document.getElementById(id);
+    if (m) m.classList.add('open');
   }
 
   function closeModal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove('open');
+    const m = document.getElementById(id);
+    if (m) m.classList.remove('open');
   }
 
-  /* Bind Events Safely */
+  function openPacketModal() {
+    const box = document.getElementById('packetQuickList');
+    if (!box) return;
+    const pkts = state.entries.filter(e => e.status === 'packet');
+    if (!pkts.length) {
+      box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">अभी किसी का पैकेट दुकान में नहीं पड़ा है</div>';
+      openModal('packetModal');
+      return;
+    }
+    box.innerHTML = pkts.map(e => {
+      const due = Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0));
+      return `<div class="entry-item" data-entry-id="${escHtml(String(e.id))}">
+        <div class="entry-head">
+          <div>
+            <div style="font-weight:900;font-size:14px;">📦 ${escHtml(e.name)} <span style="font-size:11px;color:var(--muted);">(${escHtml(e.date || '')})</span></div>
+            <div style="font-size:12px;color:var(--muted);">${escHtml(e.item || '')} • कुल: ₹${parseNum(e.total, 0).toLocaleString('en-IN')} • जमा: ₹${parseNum(e.paid, 0).toLocaleString('en-IN')}</div>
+            <div style="margin-top:4px;"><span class="badge badge-packet">बाकी: ₹${due.toLocaleString('en-IN')}</span></div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="btn-green" style="padding:5px 9px;font-size:11px;" data-action="jama" data-id="${escHtml(String(e.id))}">💵 जमा</button>
+            <button type="button" class="btn-blue" data-action="edit" data-id="${escHtml(String(e.id))}">✏️ एडिट</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    openModal('packetModal');
+  }
+
+  function runSmartUdharAlert() {
+    const dueList = state.entries.filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0);
+    const totalDue = dueList.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+    const st = document.getElementById('smartFeatureStatus');
+    if (st) {
+      st.innerHTML = dueList.length
+        ? `🔔 <b>${dueList.length} ग्राहकों</b> पर कुल <b>₹${totalDue.toLocaleString('en-IN')}</b> उधार बाकी है।`
+        : '✅ कोई उधार बकाया नहीं है।';
+    }
+    toast(dueList.length ? `🔔 ${dueList.length} उधार बाकी (₹${totalDue.toLocaleString('en-IN')})` : '✅ कोई उधार बाकी नहीं');
+  }
+
+  function runSmartStockAlert() {
+    const stVal = parseNum(state.silverStock, 0);
+    const st = document.getElementById('smartFeatureStatus');
+    if (st) {
+      st.innerHTML = `⚖️ उपलब्ध चांदी स्टॉक: <b>${stVal.toFixed(2)} g</b> • वर्तमान भाव: <b>₹${state.rate}/g</b> (+₹${state.markup}/g)`;
+    }
+    toast(`⚖️ चांदी स्टॉक: ${stVal.toFixed(2)} g`);
+  }
+
+  function syncOwnSilverToggleFromMetal() {
+    const toggle = document.getElementById('eOwnSilverToggle');
+    const metalSel = document.getElementById('eMetal');
+    if (!toggle || !metalSel) return;
+    if (toggle.checked) {
+      metalSel.value = 'silver_own';
+    } else if (metalSel.value === 'silver_own') {
+      metalSel.value = 'silver_cust';
+    }
+  }
+
+  function syncMetalFromOwnSilverToggle() {
+    const toggle = document.getElementById('eOwnSilverToggle');
+    const metalSel = document.getElementById('eMetal');
+    if (!toggle || !metalSel) return;
+    toggle.checked = (metalSel.value === 'silver_own');
+  }
+
+  function downloadExcelSheet() {
+    const fD = document.getElementById('a4FromDate')?.value || '';
+    const tD = document.getElementById('a4ToDate')?.value || '';
+    const rows = state.entries
+      .filter(e => (!fD || (e.date || '') >= fD) && (!tD || (e.date || '') <= tD))
+      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.id) - Number(b.id)));
+
+    let totWt = 0, totSilver = 0, totLabor = 0, totBill = 0, totPaid = 0, totDue = 0;
+    const trRows = rows.map((e, idx) => {
+      const wt = e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0;
+      const baseR = parseNum(e.rate, state.rate);
+      const exR = e.extra !== undefined ? parseNum(e.extra, 30) : parseNum(state.markup, 30);
+      const effR = e.metal === 'silver_own' ? (baseR + exR) : 0;
+      const silAmt = getEntrySilverAmount(e);
+      const majAmt = getEntryMajuriAmount(e);
+      const billAmt = parseNum(e.total, silAmt + majAmt);
+      const paidAmt = parseNum(e.paid, 0);
+      const dueAmt = Math.max(0, billAmt - paidAmt);
+
+      totWt += wt; totSilver += silAmt; totLabor += majAmt; totBill += billAmt; totPaid += paidAmt; totDue += dueAmt;
+
+      return `<tr>
+        <td>${idx + 1}</td>
+        <td>${escHtml(e.date || '')}</td>
+        <td>${escHtml(e.name || '')}</td>
+        <td>${escHtml(e.phone || '')}</td>
+        <td>${escHtml(e.item || '')}</td>
+        <td>${e.metal === 'silver_own' ? 'Apni Chandi' : 'Grahak Metal'}</td>
+        <td>${wt.toFixed(2)}</td>
+        <td>${effR}</td>
+        <td>${silAmt}</td>
+        <td>${majAmt}</td>
+        <td>${billAmt}</td>
+        <td>${paidAmt}</td>
+        <td>${dueAmt}</td>
+      </tr>`;
+    }).join('');
+
+    const xlsHtml = `<html><head><meta charset="UTF-8"></head><body>
+      <table border="1">
+        <thead>
+          <tr>
+            <th>#</th><th>Date</th><th>Name</th><th>Phone</th><th>Work</th><th>Metal</th>
+            <th>Silver (g)</th><th>Rate/g</th><th>Silver Amt</th><th>Majuri</th><th>Total</th><th>Paid</th><th>Due</th>
+          </tr>
+        </thead>
+        <tbody>${trRows}</tbody>
+        <tfoot>
+          <tr>
+            <td colspan="6"><b>GRAND TOTAL</b></td>
+            <td><b>${totWt.toFixed(2)}</b></td><td></td>
+            <td><b>${totSilver}</b></td><td><b>${totLabor}</b></td>
+            <td><b>${totBill}</b></td><td><b>${totPaid}</b></td><td><b>${totDue}</b></td>
+          </tr>
+        </tfoot>
+      </table>
+    </body></html>`;
+
+    const blob = new Blob([xlsHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const fname = `MB_Laser_Report_${todayStr()}.xls`;
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 300);
+    toast(`Excel Sheet download ho gayi: ${fname}`);
+  }
+
+  async function sendBackupViaWhatsAppOrShare() {
+    downloadJsonBackup();
+    const fileName = `MB_Laser_Backup_${todayStr()}.json`;
+    const jsonStr = JSON.stringify(state, null, 2);
+    try {
+      const f = new File([jsonStr], fileName, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({
+          title: `${state.shopTitle} Backup`,
+          text: buildSummaryTextForWhatsApp(),
+          files: [f]
+        });
+        return;
+      }
+    } catch (_) {}
+    sendToWhatsAppSlot(1);
+  }
+
+  function bindSmoothSlide() {
+    const area = document.getElementById('swipeArea');
+    if (!area) return;
+    let startX = 0, startY = 0, ignore = false;
+    area.addEventListener('touchstart', (e) => {
+      const t = e.target;
+      ignore = Boolean(t.closest('button, input, select, textarea, .modal-sheet, .entry-item, table'));
+      if (!ignore && e.touches && e.touches[0]) {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    area.addEventListener('touchend', (e) => {
+      if (ignore || !e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && currentTab < 5) switchTab(currentTab + 1);
+        else if (dx > 0 && currentTab > 0) switchTab(currentTab - 1);
+      }
+    }, { passive: true });
+  }
+
   function bindEvents() {
-    document.getElementById('btnTopBackup')?.addEventListener('click', () => {
-      const urlInp = document.getElementById('fbDbUrlInput');
-      if (urlInp) urlInp.value = state.fbDbUrl || '';
-      updateCloudIndicator();
-      openModal('backupModal');
+    document.getElementById('kpiPacketCard')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPacketModal();
     });
+    document.getElementById('btnSmartUdharAlert')?.addEventListener('click', runSmartUdharAlert);
+    document.getElementById('btnSmartStockAlert')?.addEventListener('click', runSmartStockAlert);
+    document.getElementById('btnSmartQuickEntry')?.addEventListener('click', openNewEntryTab);
+
+    document.getElementById('btnTopBackup')?.addEventListener('click', () => openModal('backupModal'));
     document.getElementById('btnTopAdmin')?.addEventListener('click', openAdminModal);
     document.getElementById('btnSettingsAdmin')?.addEventListener('click', openAdminModal);
-    document.getElementById('btnSettingsBackup')?.addEventListener('click', () => {
-      const urlInp = document.getElementById('fbDbUrlInput');
-      if (urlInp) urlInp.value = state.fbDbUrl || '';
-      updateCloudIndicator();
-      openModal('backupModal');
-    });
+    document.getElementById('btnSettingsBackup')?.addEventListener('click', () => openModal('backupModal'));
 
     document.getElementById('w-gallaHero')?.addEventListener('click', toggleCashBreakdown);
-    document.getElementById('kpiCashInBox')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleCashBreakdown();
-    });
-    document.getElementById('btnCloseCashTrace')?.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleCashBreakdown();
-    });
+    document.getElementById('kpiCashInCard')?.addEventListener('click', (e) => { e.stopPropagation(); toggleCashBreakdown(); });
+    document.getElementById('btnCloseCashTrace')?.addEventListener('click', (e) => { e.stopPropagation(); toggleCashBreakdown(); });
 
-    // Inline Silver Rate Editor
-    document.getElementById('btnChangeSilverRate')?.addEventListener('click', () => {
-      const editor = document.getElementById('inlineRateEditor');
-      if (!editor) return;
-      const open = editor.style.display === 'none';
-      editor.style.display = open ? 'block' : 'none';
+    document.getElementById('btnQuickRateToggle')?.addEventListener('click', () => {
+      const box = document.getElementById('quickRateBox');
+      if (!box) return;
+      const open = box.style.display === 'none';
+      box.style.display = open ? 'block' : 'none';
       if (open) {
-        document.getElementById('quickRateInput').value = state.rate;
-        document.getElementById('quickMarkupInput').value = state.markup;
+        document.getElementById('quickRateVal').value = state.rate;
+        document.getElementById('quickMarkupVal').value = state.markup;
       }
     });
     document.getElementById('btnCancelQuickRate')?.addEventListener('click', () => {
-      document.getElementById('inlineRateEditor').style.display = 'none';
+      document.getElementById('quickRateBox').style.display = 'none';
     });
-    document.getElementById('btnApplyQuickRate')?.addEventListener('click', () => {
-      state.rate = parseNum(document.getElementById('quickRateInput')?.value, state.rate);
-      state.markup = parseNum(document.getElementById('quickMarkupInput')?.value, state.markup);
+    document.getElementById('btnSaveQuickRate')?.addEventListener('click', () => {
+      state.rate = parseNum(document.getElementById('quickRateVal')?.value, state.rate);
+      state.markup = parseNum(document.getElementById('quickMarkupVal')?.value, state.markup);
       document.getElementById('eRate').value = state.rate;
       document.getElementById('eExtra').value = state.markup;
-      document.getElementById('inlineRateEditor').style.display = 'none';
+      document.getElementById('quickRateBox').style.display = 'none';
       calcEntryTotal();
       saveState();
       renderAll();
@@ -2765,34 +2679,26 @@
     });
 
     document.getElementById('btnOpenBatchVoice')?.addEventListener('click', openVoiceBatchModal);
-    document.getElementById('btnOpenA4Report')?.addEventListener('click', openReportModal);
-    document.getElementById('btnHisabA4Report')?.addEventListener('click', openReportModal);
-
-    document.getElementById('btnDownloadSheet')?.addEventListener('click', downloadExcelCsvSheet);
-    document.getElementById('btnSavePdfA4')?.addEventListener('click', () => triggerPrintOrPdf('📄 प्रिंट संवाद में "Save as PDF" (A4) चुनें'));
-    document.getElementById('btnPrintA4')?.addEventListener('click', () => triggerPrintOrPdf('🖨️ A4 प्रिंट तैयार किया जा रहा है...'));
-
-    ['a4FromDate', 'a4ToDate', 'a4ReportType', 'a4SearchName'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', refreshReportPreview);
-      document.getElementById(id)?.addEventListener('change', refreshReportPreview);
+    document.getElementById('btnOpenA4Report')?.addEventListener('click', openA4ReportModal);
+    document.querySelectorAll('#btnHisabA4Report').forEach(btn => btn.addEventListener('click', openA4ReportModal));
+    document.getElementById('btnPrintA4')?.addEventListener('click', () => {
+      buildA4Report();
+      setTimeout(() => {
+        try { window.print(); } catch (_) { toast('⚠️ प्रिंट संवाद नहीं खुल सका'); }
+      }, 150);
     });
-    document.getElementById('btnResetA4Filters')?.addEventListener('click', () => {
-      document.getElementById('a4FromDate').value = '';
-      document.getElementById('a4ToDate').value = '';
-      document.getElementById('a4ReportType').value = 'all';
-      document.getElementById('a4SearchName').value = '';
-      refreshReportPreview();
-    });
+    document.getElementById('a4FromDate')?.addEventListener('change', buildA4Report);
+    document.getElementById('a4ToDate')?.addEventListener('change', buildA4Report);
+    document.getElementById('btnDownloadExcel')?.addEventListener('click', downloadExcelSheet);
 
-    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
-      btn.addEventListener('click', () => setFilter(btn.getAttribute('data-filter'), btn));
+    document.querySelectorAll('.period-btn[data-period]').forEach(btn => {
+      btn.addEventListener('click', () => setPeriod(btn.getAttribute('data-period'), btn));
     });
     document.getElementById('customFilterDate')?.addEventListener('change', renderAll);
 
     document.querySelectorAll('[data-goto-tab]').forEach(el => {
       el.addEventListener('click', () => switchTab(parseNum(el.getAttribute('data-goto-tab'), 0)));
     });
-
     document.querySelectorAll('.nav-item[data-nav-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = parseNum(btn.getAttribute('data-nav-tab'), 0);
@@ -2803,8 +2709,15 @@
 
     document.getElementById('eName')?.addEventListener('input', renderCustomerSuggestChips);
     document.getElementById('eName')?.addEventListener('focus', renderCustomerSuggestChips);
-    document.getElementById('eItem')?.addEventListener('change', autoFillRate);
-    document.getElementById('eMetal')?.addEventListener('change', calcEntryTotal);
+    document.getElementById('eItem')?.addEventListener('input', renderWorkSuggestionChips);
+    document.getElementById('eOwnSilverToggle')?.addEventListener('change', () => {
+      syncOwnSilverToggleFromMetal();
+      calcEntryTotal();
+    });
+    document.getElementById('eMetal')?.addEventListener('change', () => {
+      syncMetalFromOwnSilverToggle();
+      calcEntryTotal();
+    });
     document.getElementById('eWeight')?.addEventListener('input', calcEntryTotal);
     document.getElementById('eRate')?.addEventListener('input', calcEntryTotal);
     document.getElementById('eExtra')?.addEventListener('input', calcEntryTotal);
@@ -2841,20 +2754,12 @@
       renderAll();
     });
 
-    document.getElementById('btnSaveBackupJSON')?.addEventListener('click', downloadJsonBackup);
-    document.getElementById('btnShareGoogleDrive')?.addEventListener('click', shareBackupToDrive);
-    document.getElementById('btnBackupWhatsApp')?.addEventListener('click', sendSummaryWhatsApp);
+    document.getElementById('btnSendWa1')?.addEventListener('click', () => sendToWhatsAppSlot(1));
+    document.getElementById('btnSendWa2')?.addEventListener('click', () => sendToWhatsAppSlot(2));
+    document.getElementById('btnSaveBackupJson')?.addEventListener('click', downloadJsonBackup);
+    document.getElementById('btnSendBackupWaFile')?.addEventListener('click', sendBackupViaWhatsAppOrShare);
     document.getElementById('btnPickRestoreFile')?.addEventListener('click', () => document.getElementById('restoreFileInput')?.click());
     document.getElementById('restoreFileInput')?.addEventListener('change', restoreFromBackupFile);
-
-    document.getElementById('btnSaveFbConfig')?.addEventListener('click', () => {
-      state.fbDbUrl = (document.getElementById('fbDbUrlInput')?.value || '').trim();
-      saveState(false);
-      updateCloudIndicator();
-      toast(getFirebaseBaseUrl() ? '✅ Firebase URL सेव हो गया' : 'ℹ️ Firebase URL खाली / लोकल मोड');
-    });
-    document.getElementById('btnFbPushNow')?.addEventListener('click', () => pushToFirebaseDb(false));
-    document.getElementById('btnFbPullNow')?.addEventListener('click', () => pullFromFirebaseDb(false));
 
     document.getElementById('micBatchBtn')?.addEventListener('click', toggleBatchVoiceListen);
     document.getElementById('btnParseBatch')?.addEventListener('click', parseBatchVoiceText);
@@ -2866,8 +2771,14 @@
       e.preventDefault();
       unlockAdmin();
     });
+    document.getElementById('btnAdmSaveWorkItem')?.addEventListener('click', saveWorkCatalogItem);
+    document.getElementById('btnAdmClearWorkForm')?.addEventListener('click', () => {
+      editingWorkCatalogId = null;
+      document.getElementById('admWorkNameInput').value = '';
+      document.getElementById('admWorkRateInput').value = '';
+      document.getElementById('btnAdmSaveWorkItem').textContent = '+ काम सेव करें';
+    });
     document.getElementById('btnSaveAdminShop')?.addEventListener('click', saveAdminShopEdit);
-    document.getElementById('btnAddCustomWork')?.addEventListener('click', addCustomWorkItem);
     document.getElementById('btnAddCustomNote')?.addEventListener('click', addCustomTabNote);
     document.getElementById('btnPickKuberPhoto')?.addEventListener('click', () => document.getElementById('kuberPhotoInput')?.click());
     document.getElementById('kuberPhotoInput')?.addEventListener('change', uploadKuberPhoto);
@@ -2885,13 +2796,40 @@
       });
     });
 
-    // Delegated clicks for dynamic items
     document.addEventListener('click', (ev) => {
-      const chip = ev.target.closest('.cust-chip-btn[data-cust]');
-      if (chip) {
+      const workChip = ev.target.closest('.work-chip[data-work-name]');
+      if (workChip) {
         ev.preventDefault();
-        document.getElementById('eName').value = chip.getAttribute('data-cust') || '';
+        const wName = workChip.getAttribute('data-work-name') || '';
+        const wRateStr = workChip.getAttribute('data-work-rate') || '';
+        document.getElementById('eItem').value = wName;
+        if (wRateStr !== '') {
+          document.getElementById('eLabor').value = parseNum(wRateStr, 0);
+        }
+        calcEntryTotal();
+        renderWorkSuggestionChips();
+        return;
+      }
+
+      const custChip = ev.target.closest('.cust-chip-btn[data-cust]');
+      if (custChip) {
+        ev.preventDefault();
+        document.getElementById('eName').value = custChip.getAttribute('data-cust') || '';
         document.getElementById('custSuggestChips').innerHTML = '';
+        return;
+      }
+
+      const editWorkBtn = ev.target.closest('button[data-edit-work]');
+      if (editWorkBtn) {
+        ev.preventDefault();
+        startEditWorkCatalogItem(editWorkBtn.getAttribute('data-edit-work'));
+        return;
+      }
+
+      const delWorkBtn = ev.target.closest('button[data-del-work]');
+      if (delWorkBtn) {
+        ev.preventDefault();
+        deleteWorkCatalogItem(delWorkBtn.getAttribute('data-del-work'));
         return;
       }
 
@@ -2929,6 +2867,7 @@
   document.getElementById('customFilterDate').value = todayStr();
   document.getElementById('eRate').value = state.rate;
   document.getElementById('eExtra').value = state.markup;
+  bindSmoothSlide();
   bindEvents();
   calcEntryTotal();
   renderAll();
