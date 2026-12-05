@@ -1412,7 +1412,6 @@
     document.getElementById('eStatus').value = entry.status || 'delivered';
     document.getElementById('eNote').value = entry.note || '';
 
-    // Set exact stored total after inputs so manual edits are preserved
     document.getElementById('eTotal').value = parseNum(entry.total, 0);
     renderCustomerSuggestChips();
     renderWorkSuggestionChips();
