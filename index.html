@@ -562,127 +562,187 @@
   body[data-ds-spacing="spacious"] .entry-item { padding: 18px; margin-bottom: 16px; }
 
   /* =========================================================
-     11 DISTINCT PREMIUM DESIGN TEMPLATES
-     (Never applied when data-design-template="original-default")
+     11 FULL-APP STRUCTURAL REDESIGN TEMPLATES
+     (Original Default Theme remains 100% untouched)
      ========================================================= */
 
-  /* 1. Premium Business */
+  /* 1. Premium Business — Corporate Navy, Left-Stripe Cards, Sharp 2-Tone Buttons, Floating Header Shadow */
   body[data-design-template="premium-business"] {
-    --bg: #eef2f6; --card: #ffffff; --surface: #f8fafc; --header-bg: #0f2942; --header-text: #ffffff;
+    --bg: #edf2f7; --card: #ffffff; --surface: #f8fafc; --header-bg: #0c2340; --header-text: #ffffff;
     --accent: #0284c7; --accent-soft: #e0f2fe; --accent-text: #0369a1; --text: #0f172a; --muted: #475569; --border: #cbd5e1;
-    --radius: 10px; --pad: 14px; --shadow: 0 2px 10px rgba(15,41,66,0.08);
+    --radius: 10px; --pad: 14px; --shadow: 0 4px 14px rgba(12,35,64,0.08);
   }
-  body[data-design-template="premium-business"] .card,
-  body[data-design-template="premium-business"] .kpi-card { border-left: 4px solid var(--accent); }
-  body[data-design-template="premium-business"] .galla-card { background: linear-gradient(120deg, #0f2942 0%, #1d4ed8 100%); border: none; }
+  body[data-design-template="premium-business"] .topbar { border-bottom: 3px solid #38bdf8; }
+  body[data-design-template="premium-business"] .galla-card { background: linear-gradient(120deg, #0c2340 0%, #0369a1 100%); border: none; border-radius: 12px; }
+  body[data-design-template="premium-business"] .kpi-card { border-left: 4px solid #0284c7; border-radius: 8px; }
+  body[data-design-template="premium-business"] .btn-gold { background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; border-radius: 8px; box-shadow: 0 3px 8px rgba(2,132,199,0.3); }
+  body[data-design-template="premium-business"] .btn-dark { background: #0c2340; border-radius: 8px; }
+  body[data-design-template="premium-business"] .entry-item { border-left: 4px solid #0c2340; border-radius: 8px; }
+  body[data-design-template="premium-business"] input, body[data-design-template="premium-business"] select { border-radius: 6px; border-width: 1.5px; }
+  body[data-design-template="premium-business"] .bottom-nav { background: #0c2340; border-top: 2px solid #38bdf8; }
+  body[data-design-template="premium-business"] .nav-item { color: #94a3b8; }
+  body[data-design-template="premium-business"] .nav-item.active { color: #38bdf8; }
 
-  /* 2. Modern ERP */
+  /* 2. Modern ERP — Industrial Grid, Sharp Corners, Tabular Entry Rows, High-Contrast Toolbar */
   body[data-design-template="modern-erp"] {
-    --bg: #f1f5f9; --card: #ffffff; --surface: #f8fafc; --header-bg: #1e293b; --header-text: #f8fafc;
-    --accent: #2563eb; --accent-soft: #dbeafe; --accent-text: #1e40af; --text: #0f172a; --muted: #475569; --border: #94a3b8;
-    --radius: 6px; --pad: 11px; --shadow: none;
+    --bg: #e2e8f0; --card: #ffffff; --surface: #f1f5f9; --header-bg: #1e293b; --header-text: #f8fafc;
+    --accent: #2563eb; --accent-soft: #dbeafe; --accent-text: #1e40af; --text: #0f172a; --muted: #334155; --border: #94a3b8;
+    --radius: 4px; --pad: 10px; --shadow: none;
   }
   body[data-design-template="modern-erp"] .card,
   body[data-design-template="modern-erp"] .entry-item,
-  body[data-design-template="modern-erp"] .kpi-card { border: 1.5px solid var(--border); }
+  body[data-design-template="modern-erp"] .kpi-card { border: 1.5px solid #94a3b8; border-radius: 4px; }
+  body[data-design-template="modern-erp"] .main-5-grid { gap: 6px; }
+  body[data-design-template="modern-erp"] .galla-card { background: #1e293b; border: 2px solid #2563eb; border-radius: 4px; }
   body[data-design-template="modern-erp"] .btn-gold,
   body[data-design-template="modern-erp"] .btn-dark,
-  body[data-design-template="modern-erp"] .btn-green { border-radius: 5px; text-transform: uppercase; letter-spacing: 0.3px; }
-  body[data-design-template="modern-erp"] .a4-table th { background: #1e293b; color: #fff; }
+  body[data-design-template="modern-erp"] .btn-green,
+  body[data-design-template="modern-erp"] .btn-outline { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.4px; font-size: 11.5px; }
+  body[data-design-template="modern-erp"] .btn-gold { background: #2563eb; color: #fff; }
+  body[data-design-template="modern-erp"] input, body[data-design-template="modern-erp"] select { border-radius: 3px; background: #f8fafc; border: 1.5px solid #94a3b8; }
+  body[data-design-template="modern-erp"] .period-bar { border-radius: 4px; padding: 3px; }
+  body[data-design-template="modern-erp"] .period-btn { border-radius: 3px; }
+  body[data-design-template="modern-erp"] .bottom-nav { border-top: 2px solid #1e293b; padding: 4px 0 6px; }
+  body[data-design-template="modern-erp"] .nav-item.plus-btn .nav-icon { border-radius: 6px; margin-top: 0; background: #2563eb; color: #fff; }
 
-  /* 3. Glassmorphism */
+  /* 3. Glassmorphism — Frosted Floating Cards, Soft Mesh Gradient, Detached Floating Pill Dock */
   body[data-design-template="glassmorphism"] {
-    --bg: #e0e7ff; --card: rgba(255,255,255,0.72); --surface: rgba(255,255,255,0.55); --header-bg: rgba(30,27,75,0.85); --header-text: #ffffff;
-    --accent: #6366f1; --accent-soft: rgba(99,102,241,0.16); --accent-text: #3730a3; --text: #1e1b4b; --muted: #4338ca; --border: rgba(255,255,255,0.7);
-    --radius: 22px; --pad: 15px; --shadow: 0 8px 32px rgba(31,38,135,0.12);
-    background: linear-gradient(135deg, #e0e7ff 0%, #fce7f3 50%, #dbeafe 100%) fixed;
+    --bg: #e0e7ff; --card: rgba(255,255,255,0.68); --surface: rgba(255,255,255,0.45); --header-bg: rgba(49,46,129,0.78); --header-text: #ffffff;
+    --accent: #6366f1; --accent-soft: rgba(99,102,241,0.16); --accent-text: #3730a3; --text: #1e1b4b; --muted: #4338ca; --border: rgba(255,255,255,0.75);
+    --radius: 22px; --pad: 15px; --shadow: 0 8px 30px rgba(49,46,129,0.12);
+    background: linear-gradient(135deg, #c7d2fe 0%, #fbcfe8 48%, #bae6fd 100%) fixed;
   }
   body[data-design-template="glassmorphism"] .card,
   body[data-design-template="glassmorphism"] .kpi-card,
   body[data-design-template="glassmorphism"] .entry-item,
   body[data-design-template="glassmorphism"] .topbar,
-  body[data-design-template="glassmorphism"] .bottom-nav { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+  body[data-design-template="glassmorphism"] .bottom-nav { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  body[data-design-template="glassmorphism"] .btn-gold,
+  body[data-design-template="glassmorphism"] .btn-dark,
+  body[data-design-template="glassmorphism"] .btn-green { border-radius: 999px; }
+  body[data-design-template="glassmorphism"] .btn-gold { background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; }
+  body[data-design-template="glassmorphism"] input, body[data-design-template="glassmorphism"] select { border-radius: 16px; background: rgba(255,255,255,0.75); }
+  body[data-design-template="glassmorphism"] .bottom-nav { left: 10px; right: 10px; bottom: 10px; border-radius: 26px; border: 1.5px solid rgba(255,255,255,0.85); max-width: 660px; margin: 0 auto; box-shadow: 0 10px 28px rgba(30,27,75,0.18); }
 
-  /* 4. Minimal Pro */
+  /* 4. Minimal Pro — Pure Monochrome White & Ink, Underline Inputs, Zero Clutter, Single-Column KPI Feel */
   body[data-design-template="minimal-pro"] {
-    --bg: #ffffff; --card: #ffffff; --surface: #f9fafb; --header-bg: #ffffff; --header-text: #111827;
-    --accent: #111827; --accent-soft: #f3f4f6; --accent-text: #111827; --text: #111827; --muted: #6b7280; --border: #e5e7eb;
-    --radius: 12px; --pad: 15px; --shadow: none;
+    --bg: #ffffff; --card: #ffffff; --surface: #f9fafb; --header-bg: #ffffff; --header-text: #09090b;
+    --accent: #09090b; --accent-soft: #f4f4f5; --accent-text: #09090b; --text: #09090b; --muted: #71717a; --border: #e4e4e7;
+    --radius: 10px; --pad: 14px; --shadow: none;
   }
-  body[data-design-template="minimal-pro"] .topbar { border-bottom: 1px solid #e5e7eb; box-shadow: none; }
-  body[data-design-template="minimal-pro"] .brand-title { color: #111827; }
-  body[data-design-template="minimal-pro"] .brand-sub { color: #6b7280; }
-  body[data-design-template="minimal-pro"] .pill-btn { color: #111827; border-color: #d1d5db; background: #f9fafb; }
-  body[data-design-template="minimal-pro"] .galla-card { background: #111827; color: #fff; }
-  body[data-design-template="minimal-pro"] .btn-gold { background: #111827; color: #fff; }
+  body[data-design-template="minimal-pro"] .mantra-bar { background: #f4f4f5; color: #18181b; border-bottom: 1px solid #e4e4e7; }
+  body[data-design-template="minimal-pro"] .topbar { border-bottom: 2px solid #09090b; box-shadow: none; }
+  body[data-design-template="minimal-pro"] .brand-title { color: #09090b; }
+  body[data-design-template="minimal-pro"] .brand-sub { color: #71717a; }
+  body[data-design-template="minimal-pro"] .logo-badge { background: #09090b; color: #fff; border-radius: 50%; }
+  body[data-design-template="minimal-pro"] .pill-btn { color: #09090b; border: 1.5px solid #09090b; background: #fff; }
+  body[data-design-template="minimal-pro"] .galla-card { background: #09090b; color: #fff; border: none; border-radius: 14px; }
+  body[data-design-template="minimal-pro"] .btn-gold { background: #09090b; color: #fff; border-radius: 8px; }
+  body[data-design-template="minimal-pro"] .btn-dark { background: #27272a; color: #fff; border-radius: 8px; }
+  body[data-design-template="minimal-pro"] input, body[data-design-template="minimal-pro"] select { border-radius: 0; border-top: none; border-left: none; border-right: none; border-bottom: 2px solid #d4d4d8; background: transparent; padding-left: 4px; }
+  body[data-design-template="minimal-pro"] .bottom-nav { border-top: 2px solid #09090b; }
+  body[data-design-template="minimal-pro"] .nav-item.plus-btn .nav-icon { background: #09090b; color: #fff; }
 
-  /* 5. Luxury Gold */
+  /* 5. Luxury Gold — Obsidian Showroom, Double Gold Frames, Serif Headings, Beveled Gold Buttons */
   body[data-design-template="luxury-gold"] {
-    --bg: #0b0907; --card: #17130e; --surface: #221c14; --header-bg: #120e0a; --header-text: #fef3c7;
-    --accent: #d4af37; --accent-soft: rgba(212,175,55,0.16); --accent-text: #f3d26a; --text: #fef9c3; --muted: #c2b280; --border: rgba(212,175,55,0.35);
+    --bg: #080705; --card: #14110c; --surface: #1e1911; --header-bg: #0e0b07; --header-text: #fef3c7;
+    --accent: #d4af37; --accent-soft: rgba(212,175,55,0.16); --accent-text: #f3d26a; --text: #fef9c3; --muted: #bfa970; --border: rgba(212,175,55,0.4);
     --green-soft: rgba(5,150,105,0.2); --red-soft: rgba(220,38,38,0.2); --blue-soft: rgba(59,130,246,0.2);
-    --radius: 14px; --pad: 15px; --shadow: 0 6px 22px rgba(0,0,0,0.45);
+    --radius: 14px; --pad: 15px; --shadow: 0 6px 24px rgba(0,0,0,0.55);
   }
+  body[data-design-template="luxury-gold"] .brand-title,
+  body[data-design-template="luxury-gold"] .galla-amt { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0.5px; }
   body[data-design-template="luxury-gold"] .card,
-  body[data-design-template="luxury-gold"] .kpi-card { border: 1px solid rgba(212,175,55,0.45); }
-  body[data-design-template="luxury-gold"] .brand-title { font-family: Georgia, serif; letter-spacing: 0.4px; }
+  body[data-design-template="luxury-gold"] .kpi-card,
+  body[data-design-template="luxury-gold"] .entry-item { border: 1px solid rgba(212,175,55,0.45); box-shadow: inset 0 0 0 1px rgba(212,175,55,0.12), 0 6px 20px rgba(0,0,0,0.45); }
+  body[data-design-template="luxury-gold"] .galla-card { background: linear-gradient(135deg, #1c160b 0%, #3b2c10 100%); border: 2px solid #d4af37; }
+  body[data-design-template="luxury-gold"] .btn-gold { background: linear-gradient(135deg, #f3d26a, #b8860b); color: #0b0907; border-radius: 6px; box-shadow: 0 4px 12px rgba(212,175,55,0.35); }
+  body[data-design-template="luxury-gold"] .bottom-nav { background: #0e0b07; border-top: 1.5px solid #d4af37; }
 
-  /* 6. Fintech Dashboard */
+  /* 6. Fintech Dashboard — Banking Neo-Card, Full Pill Buttons, Floating Dock, Clean Emerald Metrics */
   body[data-design-template="fintech-dashboard"] {
-    --bg: #f0fdf4; --card: #ffffff; --surface: #ecfdf5; --header-bg: #022c22; --header-text: #ecfdf5;
-    --accent: #10b981; --accent-soft: #d1fae5; --accent-text: #065f46; --text: #064e3b; --muted: #047857; --border: #a7f3d0;
-    --radius: 22px; --pad: 15px; --shadow: 0 6px 20px rgba(6,78,59,0.08);
+    --bg: #ecfdf5; --card: #ffffff; --surface: #f0fdf4; --header-bg: #022c22; --header-text: #ecfdf5;
+    --accent: #059669; --accent-soft: #d1fae5; --accent-text: #065f46; --text: #022c22; --muted: #047857; --border: #a7f3d0;
+    --radius: 24px; --pad: 15px; --shadow: 0 8px 24px rgba(2,44,34,0.08);
   }
-  body[data-design-template="fintech-dashboard"] .galla-card { background: linear-gradient(135deg, #022c22 0%, #059669 100%); border: none; }
+  body[data-design-template="fintech-dashboard"] .galla-card { background: linear-gradient(135deg, #022c22 0%, #10b981 120%); border: none; border-radius: 26px; padding: 20px; }
   body[data-design-template="fintech-dashboard"] .btn-gold,
-  body[data-design-template="fintech-dashboard"] .btn-dark { border-radius: 999px; }
+  body[data-design-template="fintech-dashboard"] .btn-dark,
+  body[data-design-template="fintech-dashboard"] .btn-green,
+  body[data-design-template="fintech-dashboard"] .btn-outline { border-radius: 999px; }
+  body[data-design-template="fintech-dashboard"] .btn-gold { background: linear-gradient(135deg, #10b981, #047857); color: #fff; }
+  body[data-design-template="fintech-dashboard"] input, body[data-design-template="fintech-dashboard"] select { border-radius: 999px; padding-left: 14px; background: #f0fdf4; }
+  body[data-design-template="fintech-dashboard"] .bottom-nav { left: 12px; right: 12px; bottom: 10px; border-radius: 999px; border: 1.5px solid #6ee7b7; max-width: 650px; margin: 0 auto; box-shadow: 0 8px 24px rgba(2,44,34,0.16); }
 
-  /* 7. Material Modern */
+  /* 7. Material Modern — Material 3 Elevated Violet, Tonal Filled Inputs, Rounded Top Dock */
   body[data-design-template="material-modern"] {
     --bg: #f5f3ff; --card: #ffffff; --surface: #ede9fe; --header-bg: #4c1d95; --header-text: #ffffff;
     --accent: #7c3aed; --accent-soft: #ede9fe; --accent-text: #5b21b6; --text: #1e1b4b; --muted: #6d28d9; --border: #ddd6fe;
-    --radius: 20px; --pad: 15px; --shadow: 0 4px 14px rgba(76,29,149,0.12);
+    --radius: 20px; --pad: 15px; --shadow: 0 4px 16px rgba(76,29,149,0.12);
   }
-  body[data-design-template="material-modern"] .bottom-nav { border-radius: 24px 24px 0 0; box-shadow: 0 -4px 18px rgba(76,29,149,0.12); }
+  body[data-design-template="material-modern"] .galla-card { background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%); border: none; }
+  body[data-design-template="material-modern"] .btn-gold { background: #7c3aed; color: #fff; border-radius: 16px; box-shadow: 0 4px 12px rgba(124,58,237,0.3); }
+  body[data-design-template="material-modern"] input, body[data-design-template="material-modern"] select { background: #ede9fe; border-color: transparent; border-radius: 14px; }
+  body[data-design-template="material-modern"] .bottom-nav { border-radius: 24px 24px 0 0; box-shadow: 0 -6px 20px rgba(76,29,149,0.14); }
+  body[data-design-template="material-modern"] .nav-item.plus-btn .nav-icon { background: #7c3aed; color: #fff; border-radius: 14px; }
 
-  /* 8. Compact Workspace */
+  /* 8. Compact Workspace — High-Density Ledger Mode, Tight Rows, Bold Orange Accents */
   body[data-design-template="compact-workspace"] {
     --bg: #f8fafc; --card: #ffffff; --surface: #f1f5f9; --header-bg: #0f172a; --header-text: #f8fafc;
     --accent: #ea580c; --accent-soft: #ffedd5; --accent-text: #9a3412; --text: #0f172a; --muted: #475569; --border: #cbd5e1;
-    --radius: 8px; --pad: 9px; --shadow: 0 1px 2px rgba(0,0,0,0.05);
+    --radius: 7px; --pad: 8px; --shadow: 0 1px 2px rgba(0,0,0,0.05);
     font-size: 13px;
   }
+  body[data-design-template="compact-workspace"] .container { padding: 8px; }
+  body[data-design-template="compact-workspace"] .galla-card { padding: 11px 13px; margin-bottom: 8px; }
   body[data-design-template="compact-workspace"] .galla-amt { font-size: 24px; margin: 4px 0 6px; }
+  body[data-design-template="compact-workspace"] .main-5-grid { gap: 6px; margin-bottom: 8px; }
+  body[data-design-template="compact-workspace"] .kpi-card { padding: 8px 10px; }
   body[data-design-template="compact-workspace"] .kpi-val { font-size: 17px; }
-  body[data-design-template="compact-workspace"] .entry-item { padding: 9px; margin-bottom: 6px; }
+  body[data-design-template="compact-workspace"] .entry-item { padding: 8px 10px; margin-bottom: 6px; }
+  body[data-design-template="compact-workspace"] .btn-gold { background: #ea580c; color: #fff; padding: 8px 10px; border-radius: 6px; }
+  body[data-design-template="compact-workspace"] .bottom-nav { padding: 4px 2px 5px; }
 
-  /* 9. Executive Dark */
+  /* 9. Executive Dark — Midnight Slate, Cyan Glow Borders, Sleek Dark Dock */
   body[data-design-template="executive-dark"] {
-    --bg: #0b0f19; --card: #131a2a; --surface: #1c2538; --header-bg: #070a12; --header-text: #f1f5f9;
-    --accent: #38bdf8; --accent-soft: rgba(56,189,248,0.16); --accent-text: #7dd3fc; --text: #f1f5f9; --muted: #94a3b8; --border: #253047;
+    --bg: #070b14; --card: #111827; --surface: #1e293b; --header-bg: #050811; --header-text: #f1f5f9;
+    --accent: #38bdf8; --accent-soft: rgba(56,189,248,0.15); --accent-text: #7dd3fc; --text: #f1f5f9; --muted: #94a3b8; --border: #1e293b;
     --green-soft: rgba(16,185,129,0.18); --red-soft: rgba(244,63,94,0.18); --blue-soft: rgba(56,189,248,0.18);
-    --radius: 14px; --pad: 14px; --shadow: 0 6px 20px rgba(0,0,0,0.35);
+    --radius: 14px; --pad: 14px; --shadow: 0 6px 22px rgba(0,0,0,0.45);
   }
-  body[data-design-template="executive-dark"] .galla-card { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); border-color: #38bdf8; }
+  body[data-design-template="executive-dark"] .topbar { border-bottom: 1px solid #38bdf8; }
+  body[data-design-template="executive-dark"] .galla-card { background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); border: 1.5px solid #38bdf8; }
+  body[data-design-template="executive-dark"] .btn-gold { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #050811; border-radius: 10px; }
+  body[data-design-template="executive-dark"] .bottom-nav { background: #050811; border-top: 1px solid #1e293b; }
+  body[data-design-template="executive-dark"] .nav-item.plus-btn .nav-icon { background: #38bdf8; color: #050811; }
 
-  /* 10. Creative Studio */
+  /* 10. Creative Studio — Sunset Coral & Warm Amber, Expressive Big Radius, Gradient Buttons */
   body[data-design-template="creative-studio"] {
     --bg: #fff7ed; --card: #ffffff; --surface: #ffedd5; --header-bg: #9a3412; --header-text: #fff7ed;
-    --accent: #f43f5e; --accent-soft: #ffe4e6; --accent-text: #be123c; --text: #431407; --muted: #9a3412; --border: #fed7aa;
-    --radius: 24px; --pad: 15px; --shadow: 0 8px 24px rgba(244,63,94,0.12);
+    --accent: #e11d48; --accent-soft: #ffe4e6; --accent-text: #be123c; --text: #431407; --muted: #9a3412; --border: #fed7aa;
+    --radius: 26px; --pad: 15px; --shadow: 0 8px 24px rgba(225,29,72,0.1);
   }
   body[data-design-template="creative-studio"] .topbar { background: linear-gradient(90deg, #9a3412 0%, #e11d48 100%); }
-  body[data-design-template="creative-studio"] .galla-card { background: linear-gradient(135deg, #be123c 0%, #f97316 100%); border: none; }
+  body[data-design-template="creative-studio"] .galla-card { background: linear-gradient(135deg, #be123c 0%, #f97316 100%); border: none; border-radius: 28px; }
+  body[data-design-template="creative-studio"] .btn-gold { background: linear-gradient(135deg, #f97316, #e11d48); color: #fff; border-radius: 18px; }
+  body[data-design-template="creative-studio"] .kpi-card { border-radius: 22px; border-width: 1.5px; }
+  body[data-design-template="creative-studio"] .bottom-nav { border-radius: 26px 26px 0 0; border-top: 2px solid #fdba74; }
 
-  /* 11. Royal Professional */
+  /* 11. Royal Professional — Heritage Sarafa Maroon & Antique Gold, Traditional Double Borders */
   body[data-design-template="royal-professional"] {
-    --bg: #fdf2f4; --card: #fffdfd; --surface: #fce7f3; --header-bg: #580b1f; --header-text: #fef3c7;
-    --accent: #b45309; --accent-soft: #fef3c7; --accent-text: #78350f; --text: #3b0712; --muted: #881337; --border: #f5c2d1;
-    --radius: 12px; --pad: 14px; --shadow: 0 3px 12px rgba(88,11,31,0.1);
+    --bg: #fdf2f4; --card: #fffdf9; --surface: #fce7f3; --header-bg: #580b1f; --header-text: #fef3c7;
+    --accent: #b45309; --accent-soft: #fef3c7; --accent-text: #78350f; --text: #3b0712; --muted: #881337; --border: #e5b887;
+    --radius: 10px; --pad: 14px; --shadow: 0 3px 12px rgba(88,11,31,0.12);
   }
+  body[data-design-template="royal-professional"] .topbar { border-bottom: 3px double #fbbf24; }
   body[data-design-template="royal-professional"] .card,
-  body[data-design-template="royal-professional"] .kpi-card { border: 1.5px solid #e5b887; }
+  body[data-design-template="royal-professional"] .kpi-card,
+  body[data-design-template="royal-professional"] .entry-item { border: 1.5px solid #d4a359; }
   body[data-design-template="royal-professional"] .galla-card { background: linear-gradient(135deg, #580b1f 0%, #881337 100%); border: 2px solid #fbbf24; }
+  body[data-design-template="royal-professional"] .btn-gold { background: linear-gradient(135deg, #fbbf24, #b45309); color: #3b0712; border: 1px solid #78350f; border-radius: 8px; }
+  body[data-design-template="royal-professional"] .bottom-nav { background: #580b1f; border-top: 2px solid #fbbf24; }
+  body[data-design-template="royal-professional"] .nav-item { color: #fecdd3; }
+  body[data-design-template="royal-professional"] .nav-item.active { color: #fbbf24; }
 
 </style>
 </head>
@@ -970,15 +1030,27 @@
       <div id="udharList"></div>
     </section>
 
-    <!-- TAB 3: खर्चा (With Clear Total Expense Summary) -->
+    <!-- TAB 3: खर्चा (Grouped by दुकान / बाहर / किसके नाम से) -->
     <section id="tab-3" class="tab-panel">
       <div id="notes-tab-3"></div>
-      <div class="card" style="background:var(--red-soft); border-color:#fca5a5; display:flex; justify-content:space-between; align-items:center;">
-        <div>
-          <div style="font-size:12px; font-weight:800; color:var(--red);">कुल खर्चा (Total Expense)</div>
-          <div style="font-size:11px; color:var(--muted);" id="expSummarySub">0 खर्चे दर्ज</div>
+      <div class="card" style="background:var(--red-soft); border-color:#fca5a5;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--red);">कुल खर्चा (Total Expense)</div>
+            <div style="font-size:11px; color:var(--muted);" id="expSummarySub">0 खर्चे दर्ज</div>
+          </div>
+          <div style="font-size:24px; font-weight:900; color:var(--red);" id="expTabTotal">₹0</div>
         </div>
-        <div style="font-size:24px; font-weight:900; color:var(--red);" id="expTabTotal">₹0</div>
+        <div class="row-2" style="font-size:12px;">
+          <div style="background:var(--card); padding:7px 9px; border-radius:10px; border:1px solid var(--border);">
+            <div style="color:var(--muted); font-size:11px; font-weight:700;">🏪 दुकान का खर्चा</div>
+            <div style="font-weight:900; font-size:15px; color:var(--red);" id="expDukanTotal">₹0</div>
+          </div>
+          <div style="background:var(--card); padding:7px 9px; border-radius:10px; border:1px solid var(--border);">
+            <div style="color:var(--muted); font-size:11px; font-weight:700;">🚶 बाहर का खर्चा</div>
+            <div style="font-weight:900; font-size:15px; color:var(--accent-text);" id="expBaharTotal">₹0</div>
+          </div>
+        </div>
       </div>
 
       <div class="card">
@@ -987,8 +1059,44 @@
           <div class="form-group"><label>तारीख</label><input type="date" id="expDate"></div>
           <div class="form-group"><label>राशि (₹)</label><input type="number" id="expAmt" placeholder="0"></div>
         </div>
+        <div class="row-2">
+          <div class="form-group">
+            <label>खर्चे की जगह</label>
+            <select id="expCategory">
+              <option value="dukan">🏪 दुकान का खर्चा</option>
+              <option value="bahar">🚶 बाहर का खर्चा</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>किसके नाम से</label>
+            <input type="text" id="expPerson" list="expPersonList" placeholder="जैसे: शरद, पापा, दुकान">
+            <datalist id="expPersonList"></datalist>
+          </div>
+        </div>
+        <div id="expPersonChips" class="chips-wrap" style="margin-top:-4px; margin-bottom:10px;"></div>
         <div class="form-group"><label>विवरण</label><input type="text" id="expDesc" placeholder="खर्चे का विवरण..."></div>
         <button type="button" id="btnSaveExpense" class="btn-dark" style="width:100%; padding:11px;">➕ खर्चा जोड़ें</button>
+      </div>
+
+      <div class="card" style="padding:10px 12px;">
+        <div class="row-2">
+          <div>
+            <label style="font-size:11px; margin-bottom:3px;">ग्रुप करके देखें</label>
+            <select id="expGroupMode" style="padding:7px 10px; font-size:12.5px;">
+              <option value="category">🏪 जगह अनुसार (दुकान / बाहर)</option>
+              <option value="person">👤 नाम अनुसार (किसके नाम से)</option>
+              <option value="all">📅 सभी खर्चे (तारीख अनुसार)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; margin-bottom:3px;">फ़िल्टर</label>
+            <select id="expFilterCat" style="padding:7px 10px; font-size:12.5px;">
+              <option value="all">सभी (दुकान + बाहर)</option>
+              <option value="dukan">🏪 सिर्फ़ दुकान</option>
+              <option value="bahar">🚶 सिर्फ़ बाहर</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       <div id="expenseList"></div>
@@ -1019,30 +1127,8 @@
       <div id="hisabList"></div>
     </section>
 
-    <!-- TAB 5: सेटिंग्स (11 Themes + Home Pin/Unpin) -->
+    <!-- TAB 5: सेटिंग्स (Clean — सभी थीम अब Admin Panel में) -->
     <section id="tab-5" class="tab-panel">
-      <div class="card">
-        <div style="font-weight:900; font-size:15px;">🎨 11 ऐप थीम चुनें (तुरंत लुक बदलें)</div>
-        <div class="theme-grid" id="mainThemeGrid">
-          <div class="theme-chip active" id="th-classic" data-theme-id="classic"><div class="swatch" style="background:#1e1b4b;"></div>1. Classic Indigo</div>
-          <div class="theme-chip" id="th-dark-gold" data-theme-id="dark-gold"><div class="swatch" style="background:#f59e0b;"></div>2. Dark Gold</div>
-          <div class="theme-chip" id="th-royal-maroon" data-theme-id="royal-maroon"><div class="swatch" style="background:#4c0519;"></div>3. Royal Maroon</div>
-          <div class="theme-chip" id="th-emerald-jewel" data-theme-id="emerald-jewel"><div class="swatch" style="background:#064e3b;"></div>4. Emerald</div>
-          <div class="theme-chip" id="th-kesariya-raj" data-theme-id="kesariya-raj"><div class="swatch" style="background:#7c2d12;"></div>5. केसरिया</div>
-          <div class="theme-chip" id="th-ocean-sapphire" data-theme-id="ocean-sapphire"><div class="swatch" style="background:#0c4a6e;"></div>6. Sapphire</div>
-          <div class="theme-chip" id="th-midnight-gold" data-theme-id="midnight-gold"><div class="swatch" style="background:#1c1917;"></div>7. Black Gold</div>
-          <div class="theme-chip" id="th-sandstone-bahi" data-theme-id="sandstone-bahi"><div class="swatch" style="background:#ca8a04;"></div>8. बही-खाता</div>
-          <div class="theme-chip" id="th-cyber-cyan" data-theme-id="cyber-cyan"><div class="swatch" style="background:#06b6d4;"></div>9. Cyber Cyan</div>
-          <div class="theme-chip" id="th-crimson-raj" data-theme-id="crimson-raj"><div class="swatch" style="background:#881337;"></div>10. Crimson</div>
-          <div class="theme-chip" id="th-mint-jade" data-theme-id="mint-jade"><div class="swatch" style="background:#0d9488;"></div>11. Mint Jade</div>
-          <div class="theme-chip" id="th-rose-gold" data-theme-id="rose-gold"><div class="swatch" style="background:#e11d48;"></div>12. Rose Gold</div>
-          <div class="theme-chip" id="th-olive-brass" data-theme-id="olive-brass"><div class="swatch" style="background:#365314;"></div>13. Olive Brass</div>
-          <div class="theme-chip" id="th-plum-velvet" data-theme-id="plum-velvet"><div class="swatch" style="background:#3b0764;"></div>14. Plum Velvet</div>
-          <div class="theme-chip" id="th-slate-copper" data-theme-id="slate-copper"><div class="swatch" style="background:#c2410c;"></div>15. Slate Copper</div>
-          <div class="theme-chip" id="th-teal-gold" data-theme-id="teal-gold"><div class="swatch" style="background:#115e59;"></div>16. Teal Gold</div>
-        </div>
-      </div>
-
       <div class="card">
         <div style="font-weight:900; font-size:15px; margin-bottom:8px;">👁️ होम स्क्रीन कार्ड दिखाएं / छुपाएं</div>
         <div class="toggle-row"><span>🙏 श्री धन कुबेर जी दर्शन</span><label class="switch"><input type="checkbox" id="vis-kuberBanner" data-vis-key="kuberBanner"><span class="slider"></span></label></div>
@@ -1176,7 +1262,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <div>
               <div style="font-weight:900; font-size:15px; color:#fbbf24;">✨ Advanced Design Studio</div>
-              <div style="font-size:11.5px; color:#e2e8f0; margin-top:2px;">11 नए प्रीमियम डिजाइन, Live Preview, Full UI Customize व Custom Save</div>
+              <div style="font-size:11.5px; color:#e2e8f0; margin-top:2px;">11 फुल-ऐप रीडिज़ाइन थीम्स (बटन, हेडर, नेविगेशन व लेआउट सहित) + Live Preview</div>
               <div style="font-size:11px; color:#a7f3d0; margin-top:4px;">वर्तमान डिजाइन: <b id="adminCurrentDesignName">Original Default Theme</b></div>
             </div>
             <button type="button" id="btnOpenDesignStudio" class="btn-gold" style="padding:10px 14px; font-size:12.5px;">🎨 Studio खोलें</button>
@@ -1358,7 +1444,7 @@
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <div>
-          <strong style="font-size:15px;">✨ Advanced Design Studio</strong>
+          <strong style="font-size:15px;">✨ Advanced Design Studio (11 फुल-ऐप थीम)</strong>
           <div style="font-size:11px; color:var(--muted);">सक्रिय थीम: <b id="dsActiveLabel">Original Default Theme</b></div>
         </div>
         <div style="display:flex; gap:6px;">
@@ -1367,137 +1453,11 @@
         </div>
       </div>
 
-      <div class="ds-tabs">
-        <button type="button" class="ds-tab-btn active" data-ds-tab="templates">🎨 11+ Templates</button>
-        <button type="button" class="ds-tab-btn" data-ds-tab="customize">🛠️ UI Customize</button>
-        <button type="button" class="ds-tab-btn" data-ds-tab="saved">💾 मेरे डिज़ाइन</button>
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">
+        हर थीम में पूरे ऐप के बटन, हेडर, नीचे की नेविगेशन बार, कार्ड, इनपुट बॉक्स और लेआउट का अपना अलग डिज़ाइन है। पहले <b>Live Preview</b> देखें या सीधे <b>Apply</b> करें।
       </div>
 
-      <!-- TAB A: 11+ PREMIUM DESIGN TEMPLATES -->
-      <div id="ds-panel-templates" class="ds-panel active">
-        <div id="dsTemplatesGrid" class="ds-grid"></div>
-      </div>
-
-      <!-- TAB B: COMPLETE UI CUSTOMIZATION -->
-      <div id="ds-panel-customize" class="ds-panel">
-        <div class="card" style="padding:12px;">
-          <div class="row-2">
-            <div class="form-group">
-              <label>Dashboard Layout</label>
-              <select id="dsCustLayout">
-                <option value="default">Standard Grid</option>
-                <option value="compact-grid">Compact Grid</option>
-                <option value="wide-list">Wide Single Column</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Navigation Style</label>
-              <select id="dsCustNav">
-                <option value="default">Bottom Bar Classic</option>
-                <option value="floating-pill">Floating Pill Bar</option>
-                <option value="compact-dock">Compact Dock</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label>Header & Toolbar</label>
-              <select id="dsCustHeader">
-                <option value="default">Solid Classic</option>
-                <option value="gradient">Gradient Header</option>
-                <option value="minimal">Minimal Light Bar</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Button Shape</label>
-              <select id="dsCustBtn">
-                <option value="default">Rounded (12px)</option>
-                <option value="pill">Pill Shape</option>
-                <option value="sharp">Sharp Corporate</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label>Form & Input Style</label>
-              <select id="dsCustInput">
-                <option value="default">Standard Border</option>
-                <option value="filled">Soft Filled</option>
-                <option value="underline">Underline Classic</option>
-                <option value="pill">Rounded Pill</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Spacing & Density</label>
-              <select id="dsCustSpacing">
-                <option value="default">Normal</option>
-                <option value="compact">Compact</option>
-                <option value="spacious">Spacious</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label>Font Family</label>
-              <select id="dsCustFont">
-                <option value="">System Default</option>
-                <option value="'Noto Sans Devanagari', sans-serif">Clean Devanagari</option>
-                <option value="Georgia, 'Times New Roman', serif">Royal Serif</option>
-                <option value="'Trebuchet MS', sans-serif">Modern Rounded</option>
-                <option value="'Courier New', monospace">Ledger Monospace</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Mobile / Desktop Width</label>
-              <select id="dsCustWidth">
-                <option value="680px">Standard (680px)</option>
-                <option value="520px">Mobile Compact (520px)</option>
-                <option value="960px">Desktop Wide (960px)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="form-group">
-              <label>Font Size: <b id="dsCustFontSizeVal">14px</b></label>
-              <input type="range" id="dsCustFontSize" min="12" max="17" step="1" value="14">
-            </div>
-            <div class="form-group">
-              <label>Card Radius: <b id="dsCustRadiusVal">16px</b></label>
-              <input type="range" id="dsCustRadius" min="0" max="28" step="2" value="16">
-            </div>
-          </div>
-
-          <div class="row-2" style="margin-bottom:10px;">
-            <div class="form-group"><label>Background Color</label><input type="color" id="dsCustBg" value="#f4f6fb" style="height:38px; padding:3px;"></div>
-            <div class="form-group"><label>Card Color</label><input type="color" id="dsCustCard" value="#ffffff" style="height:38px; padding:3px;"></div>
-          </div>
-          <div class="row-2" style="margin-bottom:10px;">
-            <div class="form-group"><label>Header Color</label><input type="color" id="dsCustHeaderBg" value="#1e1b4b" style="height:38px; padding:3px;"></div>
-            <div class="form-group"><label>Accent Color</label><input type="color" id="dsCustAccent" value="#d97706" style="height:38px; padding:3px;"></div>
-          </div>
-
-          <div class="row-2">
-            <button type="button" id="btnDsApplyCustom" class="btn-gold">✅ बदलाव लागू करें</button>
-            <button type="button" id="btnDsResetCustom" class="btn-outline">🔄 रीसेट करें</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB C: SAVE / MANAGE CUSTOM DESIGNS -->
-      <div id="ds-panel-saved" class="ds-panel">
-        <div class="card" style="padding:12px;">
-          <div style="font-weight:900; font-size:13.5px; margin-bottom:6px;">💾 वर्तमान डिज़ाइन को नए नाम से सेव करें</div>
-          <div class="row-2">
-            <input type="text" id="dsNewDesignName" placeholder="जैसे: मेरी दिवाली थीम">
-            <button type="button" id="btnDsSaveCustomDesign" class="btn-gold">💾 सेव करें</button>
-          </div>
-        </div>
-        <div id="dsSavedDesignsList"></div>
-      </div>
+      <div id="dsTemplatesGrid" class="ds-grid"></div>
     </div>
   </div>
 
@@ -2180,14 +2140,18 @@
     const amt = parseNum(document.getElementById('expAmt')?.value, 0);
     const desc = (document.getElementById('expDesc')?.value || '').trim();
     const d = document.getElementById('expDate')?.value || todayStr();
+    const category = document.getElementById('expCategory')?.value === 'bahar' ? 'bahar' : 'dukan';
+    const personRaw = (document.getElementById('expPerson')?.value || '').trim();
+    const person = personRaw || (category === 'dukan' ? 'दुकान' : 'बाहर');
     if (amt <= 0 || !desc) {
       toast('⚠️ कृपया खर्चे की राशि और विवरण लिखें');
       return;
     }
-    state.expenses.push({ id: Date.now(), date: d, amount: amt, desc });
+    state.expenses.push({ id: Date.now(), date: d, amount: amt, desc, category, person });
     saveState();
     document.getElementById('expAmt').value = '';
     document.getElementById('expDesc').value = '';
+    document.getElementById('expPerson').value = '';
     renderAll();
     toast('✅ खर्चा जुड़ गया');
   }
@@ -2286,35 +2250,114 @@
     )).join('');
   }
 
+  function renderExpensePersonChips() {
+    const dl = document.getElementById('expPersonList');
+    const chips = document.getElementById('expPersonChips');
+    const defaults = ['दुकान', 'शरद', 'पापा', 'लाला'];
+    const existing = state.expenses.map(x => (x.person || '').trim()).filter(Boolean);
+    const allNames = [...new Set([...defaults, ...existing])];
+    if (dl) dl.innerHTML = allNames.map(n => `<option value="${escHtml(n)}"></option>`).join('');
+    if (chips) {
+      chips.innerHTML = allNames.slice(0, 8).map(n => (
+        `<button type="button" class="btn-outline exp-person-chip" data-exp-person="${escHtml(n)}" style="padding:3px 9px; font-size:11px; border-radius:14px;">👤 ${escHtml(n)}</button>`
+      )).join('');
+    }
+  }
+
+  function renderExpenseRowHtml(x) {
+    const cat = x.category === 'bahar' ? 'bahar' : 'dukan';
+    const catBadge = cat === 'bahar'
+      ? '<span class="badge badge-packet">🚶 बाहर</span>'
+      : '<span class="badge badge-udhar">🏪 दुकान</span>';
+    const personName = (x.person || '').trim() || (cat === 'dukan' ? 'दुकान' : 'बाहर');
+    return `<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <div style="font-weight:800;">${escHtml(x.desc || '')}</div>
+        <div style="font-size:11px;color:var(--muted); margin-top:3px; display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+          <span>📅 ${escHtml(x.date || '')}</span>
+          ${catBadge}
+          <span class="badge" style="background:var(--blue-soft);color:var(--blue);">👤 ${escHtml(personName)}</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px; flex-shrink:0;">
+        <strong style="color:var(--red);">-₹${parseNum(x.amount, 0).toLocaleString('en-IN')}</strong>
+        <button type="button" class="btn-red" data-del-exp="${escHtml(String(x.id))}">🗑️</button>
+      </div>
+    </div>`;
+  }
+
   function renderExpenses() {
+    renderExpensePersonChips();
     const el = document.getElementById('expenseList');
     const totEl = document.getElementById('expTabTotal');
     const subEl = document.getElementById('expSummarySub');
+    const dukanEl = document.getElementById('expDukanTotal');
+    const baharEl = document.getElementById('expBaharTotal');
 
-    const sorted = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id));
-    const sumExp = sorted.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const allSorted = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id));
+    const sumExp = allSorted.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const sumDukan = allSorted.filter(x => x.category !== 'bahar').reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const sumBahar = allSorted.filter(x => x.category === 'bahar').reduce((s, x) => s + parseNum(x.amount, 0), 0);
 
     if (totEl) totEl.textContent = `₹${sumExp.toLocaleString('en-IN')}`;
-    if (subEl) subEl.textContent = `${sorted.length} खर्चे दर्ज`;
+    if (subEl) subEl.textContent = `${allSorted.length} खर्चे दर्ज`;
+    if (dukanEl) dukanEl.textContent = `₹${sumDukan.toLocaleString('en-IN')}`;
+    if (baharEl) baharEl.textContent = `₹${sumBahar.toLocaleString('en-IN')}`;
     if (!el) return;
 
-    if (!sorted.length) {
+    const filterCat = document.getElementById('expFilterCat')?.value || 'all';
+    const groupMode = document.getElementById('expGroupMode')?.value || 'category';
+
+    const list = allSorted.filter(x => {
+      const cat = x.category === 'bahar' ? 'bahar' : 'dukan';
+      return filterCat === 'all' || cat === filterCat;
+    });
+
+    if (!list.length) {
       el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">कोई खर्चा दर्ज नहीं है</div>';
       return;
     }
 
-    el.innerHTML = sorted.map(x => (
-      `<div class="entry-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <div>
-          <div style="font-weight:800;">${escHtml(x.desc || '')}</div>
-          <div style="font-size:11px;color:var(--muted);">📅 ${escHtml(x.date || '')}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <strong style="color:var(--red);">-₹${parseNum(x.amount, 0).toLocaleString('en-IN')}</strong>
-          <button type="button" class="btn-red" data-del-exp="${escHtml(String(x.id))}">🗑️</button>
-        </div>
-      </div>`
-    )).join('');
+    if (groupMode === 'category') {
+      const dukanItems = list.filter(x => x.category !== 'bahar');
+      const baharItems = list.filter(x => x.category === 'bahar');
+      let out = '';
+      if (dukanItems.length) {
+        const dSum = dukanItems.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+        out += `<div style="margin-bottom:14px;">
+          <div class="group-header"><span>🏪 दुकान का खर्चा (${dukanItems.length})</span><span>₹${dSum.toLocaleString('en-IN')}</span></div>
+          ${dukanItems.map(renderExpenseRowHtml).join('')}
+        </div>`;
+      }
+      if (baharItems.length) {
+        const bSum = baharItems.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+        out += `<div style="margin-bottom:14px;">
+          <div class="group-header"><span>🚶 बाहर का खर्चा (${baharItems.length})</span><span>₹${bSum.toLocaleString('en-IN')}</span></div>
+          ${baharItems.map(renderExpenseRowHtml).join('')}
+        </div>`;
+      }
+      el.innerHTML = out;
+    } else if (groupMode === 'person') {
+      const groups = new Map();
+      list.forEach(x => {
+        const cat = x.category === 'bahar' ? 'bahar' : 'dukan';
+        const pName = (x.person || '').trim() || (cat === 'dukan' ? 'दुकान' : 'बाहर');
+        const key = pName.toLowerCase();
+        if (!groups.has(key)) groups.set(key, { name: pName, sum: 0, items: [] });
+        const g = groups.get(key);
+        g.sum += parseNum(x.amount, 0);
+        g.items.push(x);
+      });
+      const sortedG = Array.from(groups.values()).sort((a, b) => b.sum - a.sum);
+      el.innerHTML = sortedG.map(g => (
+        `<div style="margin-bottom:14px;">
+          <div class="group-header"><span>👤 ${escHtml(g.name)} (${g.items.length} खर्चे)</span><span>₹${g.sum.toLocaleString('en-IN')}</span></div>
+          ${g.items.map(renderExpenseRowHtml).join('')}
+        </div>`
+      )).join('');
+    } else {
+      el.innerHTML = list.map(renderExpenseRowHtml).join('');
+    }
   }
 
   function renderHisab() {
@@ -2721,8 +2764,8 @@
     const phone = digits.length === 10 ? `91${digits}` : digits;
     const text = buildSummaryTextForWhatsApp();
     const url = phone
-      ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
-      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+      ? `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(text)}`
+      : `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 
@@ -3260,6 +3303,8 @@
     document.getElementById('cancelFormEditBtn')?.addEventListener('click', resetEntryForm);
 
     document.getElementById('btnSaveExpense')?.addEventListener('click', saveExpense);
+    document.getElementById('expGroupMode')?.addEventListener('change', renderExpenses);
+    document.getElementById('expFilterCat')?.addEventListener('change', renderExpenses);
 
     ['searchHisab', 'hisabSortMode', 'hisabFromDate', 'hisabToDate'].forEach(id => {
       document.getElementById(id)?.addEventListener('input', renderHisab);
@@ -3364,6 +3409,14 @@
       if (delWorkBtn) {
         ev.preventDefault();
         deleteWorkCatalogItem(delWorkBtn.getAttribute('data-del-work'));
+        return;
+      }
+
+      const expPersonChip = ev.target.closest('.exp-person-chip[data-exp-person]');
+      if (expPersonChip) {
+        ev.preventDefault();
+        const pInp = document.getElementById('expPerson');
+        if (pInp) pInp.value = expPersonChip.getAttribute('data-exp-person') || '';
         return;
       }
 
@@ -3546,27 +3599,27 @@
   }
 
   async function sendBackupViaWhatsAppOrShare() {
-    const fileName = `MB_Laser_Backup_${todayStr()}.json`;
+    const fileNameTxt = `MB_Laser_Backup_${todayStr()}.txt`;
     const jsonStr = JSON.stringify(state, null, 2);
     const shareTitle = `${state.shopTitle || 'MB Laser'} Backup (${todayStr()})`;
     const summaryText = buildSummaryTextForWhatsApp();
 
-    // 1. Direct native file share sheet (lets user pick either of their 2 WhatsApps with .json attached — NO download!)
+    // 1. Native Android/iOS file share using text/plain (.txt) — Android Chrome allows .txt to WhatsApp directly (unlike .json which it blocks), and Restore reads .txt JSON cleanly!
     try {
-      const f = new File([jsonStr], fileName, { type: 'application/json' });
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
-        await navigator.share({ title: shareTitle, text: summaryText, files: [f] });
-        toast('✅ बैकअप फ़ाइल WhatsApp शेयर में भेज दी गई');
+      const txtFile = new File([jsonStr], fileNameTxt, { type: 'text/plain' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [txtFile] })) {
+        await navigator.share({ title: shareTitle, text: summaryText, files: [txtFile] });
+        toast('✅ बैकअप फ़ाइल WhatsApp में शेयर हो गई');
         return;
       }
     } catch (err) {
       if (err && err.name === 'AbortError') return;
     }
 
-    // 2. Native text share sheet (still lets user choose between both WhatsApps — NO download!)
+    // 2. Native text share sheet (opens Android chooser for both WhatsApps without broken deep-link)
     try {
       if (navigator.share) {
-        await navigator.share({ title: shareTitle, text: `${summaryText}\n\n[Backup Entries: ${state.entries.length}]` });
+        await navigator.share({ title: shareTitle, text: summaryText });
         toast('✅ शेयर मेन्यू खुल गया — अपना WhatsApp चुनें');
         return;
       }
@@ -3574,10 +3627,15 @@
       if (err && err.name === 'AbortError') return;
     }
 
-    // 3. Direct WhatsApp app deep-link (NO download, NO download-whatsapp web redirect)
-    const waDeepLink = `whatsapp://send?text=${encodeURIComponent(summaryText)}`;
-    toast('📤 सीधे WhatsApp खुल रहा है...');
-    window.location.href = waDeepLink;
+    // 3. Clean api.whatsapp.com link with saved WhatsApp #1 number (never shows "can't open" error)
+    const rawPhone = state.wa1 || '';
+    const digits = String(rawPhone).replace(/\D/g, '');
+    const phone = digits.length === 10 ? `91${digits}` : digits;
+    const url = phone
+      ? `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(summaryText)}`
+      : `https://api.whatsapp.com/send?text=${encodeURIComponent(summaryText)}`;
+    toast('📤 WhatsApp खुल रहा है...');
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   function bindSmoothSlide() {
