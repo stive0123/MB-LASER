@@ -1494,18 +1494,23 @@
           <div id="customTabNotesList" style="margin-top:8px; font-size:12px;"></div>
         </div>
 
-        <!-- Kuber Ji Pin & Photo -->
+        <!-- Ganesh & Laxmi Banner Pin & 2 Photo Uploaders -->
         <div class="card" style="background:var(--accent-soft); color:var(--accent-text);">
-          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🙏 श्री धन कुबेर जी पिन व फोटो</div>
+          <div style="font-weight:900; font-size:14px; margin-bottom:6px;">🙏 श्री गणेश व मां लक्ष्मी जी पट्टी (2 फोटो)</div>
           <div class="toggle-row">
-            <span>होम स्क्रीन पर कुबेर जी पिन रखें</span>
+            <span>होम स्क्रीन पर गणेश-लक्ष्मी पट्टी पिन रखें</span>
             <label class="switch"><input type="checkbox" id="admKuberPin"><span class="slider"></span></label>
           </div>
           <div style="margin-top:8px;">
             <input type="file" id="kuberPhotoInput" accept="image/*" style="display:none;">
+            <input type="file" id="laxmiPhotoInput" accept="image/*" style="display:none;">
+            <div class="row-2" style="margin-bottom:6px;">
+              <button type="button" id="btnPickKuberPhoto" class="btn-dark">🖼️ गणेश जी फोटो लगाएं</button>
+              <button type="button" id="btnPickLaxmiPhoto" class="btn-gold">🖼️ लक्ष्मी जी फोटो लगाएं</button>
+            </div>
             <div class="row-2">
-              <button type="button" id="btnPickKuberPhoto" class="btn-dark">🖼️ अपनी कुबेर फोटो लगाएं</button>
-              <button type="button" id="btnResetKuberPhoto" class="btn-outline">🔄 डिफ़ॉल्ट फोटो</button>
+              <button type="button" id="btnResetKuberPhoto" class="btn-outline">🔄 गणेश डिफ़ॉल्ट</button>
+              <button type="button" id="btnResetLaxmiPhoto" class="btn-outline">🔄 लक्ष्मी डिफ़ॉल्ट</button>
             </div>
           </div>
         </div>
@@ -1752,6 +1757,7 @@
     shopSub: 'सोनी मणिलाल भुदरजी भाई • रायपुर',
     mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः',
     customKuberPhoto: '',
+    customLaxmiPhoto: '',
     lockedEntryDate: '',
     workCatalog: DEFAULT_WORKS.map(w => ({ ...w })),
     customWorkItems: [],
@@ -1933,7 +1939,11 @@
       }
     }
     if (lBox) {
-      lBox.innerHTML = DEFAULT_LAXMI_SVG;
+      if (state.customLaxmiPhoto) {
+        lBox.innerHTML = `<img src="${escHtml(state.customLaxmiPhoto)}" alt="मां लक्ष्मी जी" style="width:100%;height:100%;object-fit:cover;">`;
+      } else {
+        lBox.innerHTML = DEFAULT_LAXMI_SVG;
+      }
     }
   }
 
@@ -3312,16 +3322,38 @@
       state.customKuberPhoto = String(e.target?.result || '');
       saveState();
       renderKuberArt();
-      toast('🙏 कुबेर जी की फोटो लग गई');
+      toast('🙏 श्री गणेश जी की फोटो लग गई');
     };
     reader.readAsDataURL(file);
+    ev.target.value = '';
   }
 
   function resetKuberPhoto() {
     state.customKuberPhoto = '';
     saveState();
     renderKuberArt();
-    toast('🔄 डिफ़ॉल्ट फोटो सेट हो गई');
+    toast('🔄 श्री गणेश जी की डिफ़ॉल्ट फोटो सेट हो गई');
+  }
+
+  function uploadLaxmiPhoto(ev) {
+    const file = ev.target?.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      state.customLaxmiPhoto = String(e.target?.result || '');
+      saveState();
+      renderKuberArt();
+      toast('🙏 मां लक्ष्मी जी की फोटो लग गई');
+    };
+    reader.readAsDataURL(file);
+    ev.target.value = '';
+  }
+
+  function resetLaxmiPhoto() {
+    state.customLaxmiPhoto = '';
+    saveState();
+    renderKuberArt();
+    toast('🔄 मां लक्ष्मी जी की डिफ़ॉल्ट फोटो सेट हो गई');
   }
 
   function changeAdminPin() {
@@ -3541,6 +3573,9 @@
     document.getElementById('btnPickKuberPhoto')?.addEventListener('click', () => document.getElementById('kuberPhotoInput')?.click());
     document.getElementById('kuberPhotoInput')?.addEventListener('change', uploadKuberPhoto);
     document.getElementById('btnResetKuberPhoto')?.addEventListener('click', resetKuberPhoto);
+    document.getElementById('btnPickLaxmiPhoto')?.addEventListener('click', () => document.getElementById('laxmiPhotoInput')?.click());
+    document.getElementById('laxmiPhotoInput')?.addEventListener('change', uploadLaxmiPhoto);
+    document.getElementById('btnResetLaxmiPhoto')?.addEventListener('click', resetLaxmiPhoto);
     document.getElementById('btnUpdateSilverStock')?.addEventListener('click', updateSilverStock);
     document.getElementById('btnSaveNewPin')?.addEventListener('click', changeAdminPin);
     document.getElementById('btnClearAllData')?.addEventListener('click', clearAllSavedData);
