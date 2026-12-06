@@ -744,6 +744,131 @@
   body[data-design-template="royal-professional"] .nav-item { color: #fecdd3; }
   body[data-design-template="royal-professional"] .nav-item.active { color: #fbbf24; }
 
+
+  /* =========================================================
+     10 STRUCTURAL UI ARCHITECTURE ENGINES (50 TEMPLATES)
+     ========================================================= */
+
+  /* ARCH 1: Floating Dock + Rounded Hero */
+  body[data-ui-arch="arch-floating-dock"] .bottom-nav {
+    left: 12px; right: 12px; bottom: 10px; border-radius: 28px;
+    max-width: 656px; margin: 0 auto; border: 1.5px solid var(--accent);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+  }
+  body[data-ui-arch="arch-floating-dock"] .btn-gold,
+  body[data-ui-arch="arch-floating-dock"] .btn-dark,
+  body[data-ui-arch="arch-floating-dock"] .btn-green { border-radius: 999px; }
+  body[data-ui-arch="arch-floating-dock"] input,
+  body[data-ui-arch="arch-floating-dock"] select { border-radius: 18px; }
+
+  /* ARCH 2: Top Tab Navigation (Moves Nav to Top below Header!) */
+  body[data-ui-arch="arch-top-tabs"] { padding-bottom: 24px; }
+  body[data-ui-arch="arch-top-tabs"] .bottom-nav {
+    position: sticky; top: 58px; bottom: auto; left: 0; right: 0;
+    border-top: none; border-bottom: 2px solid var(--accent);
+    padding: 5px 4px; z-index: 38; box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  }
+  body[data-ui-arch="arch-top-tabs"] .nav-item.plus-btn .nav-icon {
+    margin-top: 0; width: 24px; height: 24px; font-size: 15px;
+  }
+  body[data-ui-arch="arch-top-tabs"] .main-5-grid { grid-template-columns: 1fr; gap: 8px; }
+  body[data-ui-arch="arch-top-tabs"] .kpi-card { display: flex; justify-content: space-between; align-items: center; border-left: 5px solid var(--accent); }
+
+  /* ARCH 3: ERP Sharp Register (Sharp 3px corners, 3-col dense KPIs, uppercase buttons) */
+  body[data-ui-arch="arch-erp-table"] .card,
+  body[data-ui-arch="arch-erp-table"] .kpi-card,
+  body[data-ui-arch="arch-erp-table"] .entry-item,
+  body[data-ui-arch="arch-erp-table"] .galla-card,
+  body[data-ui-arch="arch-erp-table"] .period-bar { border-radius: 3px; border: 1.5px solid var(--border); box-shadow: none; }
+  body[data-ui-arch="arch-erp-table"] .btn-gold,
+  body[data-ui-arch="arch-erp-table"] .btn-dark,
+  body[data-ui-arch="arch-erp-table"] .btn-green,
+  body[data-ui-arch="arch-erp-table"] .btn-outline { border-radius: 3px; text-transform: uppercase; letter-spacing: 0.4px; font-size: 11.5px; }
+  body[data-ui-arch="arch-erp-table"] input,
+  body[data-ui-arch="arch-erp-table"] select { border-radius: 3px; background: var(--surface); border-width: 1.5px; }
+  body[data-ui-arch="arch-erp-table"] .nav-item.plus-btn .nav-icon { border-radius: 5px; margin-top: 0; }
+
+  /* ARCH 4: Bento Grid (Big 26px Rounded Tiles, Chunky 3D Press Buttons) */
+  body[data-ui-arch="arch-bento-grid"] .card,
+  body[data-ui-arch="arch-bento-grid"] .kpi-card,
+  body[data-ui-arch="arch-bento-grid"] .galla-card { border-radius: 26px; padding: 16px; }
+  body[data-ui-arch="arch-bento-grid"] .kpi-val { font-size: 24px; }
+  body[data-ui-arch="arch-bento-grid"] .btn-gold,
+  body[data-ui-arch="arch-bento-grid"] .btn-dark,
+  body[data-ui-arch="arch-bento-grid"] .btn-green { border-radius: 16px; box-shadow: 0 4px 0 rgba(0,0,0,0.22); }
+  body[data-ui-arch="arch-bento-grid"] .bottom-nav { border-radius: 26px 26px 0 0; }
+
+  /* ARCH 5: Minimal Ink (Underline Inputs, Flat Zero-Shadow Hairlines, Clean Light Header) */
+  body[data-ui-arch="arch-minimal-ink"] .card,
+  body[data-ui-arch="arch-minimal-ink"] .kpi-card,
+  body[data-ui-arch="arch-minimal-ink"] .entry-item { box-shadow: none; border-width: 1.5px; }
+  body[data-ui-arch="arch-minimal-ink"] input,
+  body[data-ui-arch="arch-minimal-ink"] select,
+  body[data-ui-arch="arch-minimal-ink"] textarea {
+    border-radius: 0; border-top: none; border-left: none; border-right: none;
+    border-bottom: 2px solid var(--accent); background: transparent; padding-left: 2px;
+  }
+  body[data-ui-arch="arch-minimal-ink"] .logo-badge { border-radius: 50%; }
+
+  /* ARCH 6: Neo-Brutalist (Thick 2.5px Dark Borders + Hard Offset 4px Shadows) */
+  body[data-ui-arch="arch-neobrutal"] .card,
+  body[data-ui-arch="arch-neobrutal"] .kpi-card,
+  body[data-ui-arch="arch-neobrutal"] .entry-item,
+  body[data-ui-arch="arch-neobrutal"] .galla-card {
+    border: 2.5px solid var(--text); border-radius: 10px;
+    box-shadow: 4px 4px 0 var(--text);
+  }
+  body[data-ui-arch="arch-neobrutal"] .btn-gold,
+  body[data-ui-arch="arch-neobrutal"] .btn-dark,
+  body[data-ui-arch="arch-neobrutal"] .btn-green,
+  body[data-ui-arch="arch-neobrutal"] .btn-outline {
+    border: 2px solid var(--text); border-radius: 8px;
+    box-shadow: 3px 3px 0 var(--text);
+  }
+  body[data-ui-arch="arch-neobrutal"] .bottom-nav { border-top: 2.5px solid var(--text); }
+
+  /* ARCH 7: Luxury Heritage Frame (Double Borders, Serif Display Numbers, Royal Header) */
+  body[data-ui-arch="arch-luxury-frame"] .brand-title,
+  body[data-ui-arch="arch-luxury-frame"] .galla-amt,
+  body[data-ui-arch="arch-luxury-frame"] .kpi-val { font-family: Georgia, "Times New Roman", serif; }
+  body[data-ui-arch="arch-luxury-frame"] .topbar { border-bottom: 3px double var(--accent); }
+  body[data-ui-arch="arch-luxury-frame"] .card,
+  body[data-ui-arch="arch-luxury-frame"] .kpi-card,
+  body[data-ui-arch="arch-luxury-frame"] .entry-item { border: 1.5px solid var(--accent); border-radius: 12px; }
+  body[data-ui-arch="arch-luxury-frame"] .galla-card { border: 2px solid var(--accent); }
+
+  /* ARCH 8: Compact Pro Workspace (Tight High-Density View) */
+  body[data-ui-arch="arch-compact-pro"] { font-size: 12.5px; }
+  body[data-ui-arch="arch-compact-pro"] .container { padding: 8px; }
+  body[data-ui-arch="arch-compact-pro"] .card,
+  body[data-ui-arch="arch-compact-pro"] .entry-item { padding: 8px 10px; margin-bottom: 6px; border-radius: 8px; }
+  body[data-ui-arch="arch-compact-pro"] .galla-card { padding: 10px 12px; margin-bottom: 8px; }
+  body[data-ui-arch="arch-compact-pro"] .galla-amt { font-size: 24px; margin: 4px 0 6px; }
+  body[data-ui-arch="arch-compact-pro"] .main-5-grid { gap: 6px; margin-bottom: 8px; }
+  body[data-ui-arch="arch-compact-pro"] .kpi-card { padding: 8px; }
+  body[data-ui-arch="arch-compact-pro"] .kpi-val { font-size: 17px; }
+  body[data-ui-arch="arch-compact-pro"] .bottom-nav { padding: 4px 2px 5px; }
+
+  /* ARCH 9: Soft Glass / Neumorphic (Blurred Cards, Pill Inputs, Soft Elevation) */
+  body[data-ui-arch="arch-soft-neumorph"] .card,
+  body[data-ui-arch="arch-soft-neumorph"] .kpi-card,
+  body[data-ui-arch="arch-soft-neumorph"] .entry-item {
+    border-radius: 22px; border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 10px 26px rgba(15,23,42,0.1);
+  }
+  body[data-ui-arch="arch-soft-neumorph"] .btn-gold,
+  body[data-ui-arch="arch-soft-neumorph"] .btn-dark,
+  body[data-ui-arch="arch-soft-neumorph"] .btn-green { border-radius: 18px; }
+  body[data-ui-arch="arch-soft-neumorph"] input,
+  body[data-ui-arch="arch-soft-neumorph"] select { border-radius: 16px; background: var(--surface); border-color: transparent; }
+
+  /* ARCH 10: Split Ribbon Cards (Top Accent Bar on Cards, Segmented Controls) */
+  body[data-ui-arch="arch-split-ribbon"] .card,
+  body[data-ui-arch="arch-split-ribbon"] .kpi-card { border-top: 4px solid var(--accent); border-radius: 14px; }
+  body[data-ui-arch="arch-split-ribbon"] .entry-item { border-left: 5px solid var(--accent); border-radius: 12px; }
+  body[data-ui-arch="arch-split-ribbon"] .period-bar { border-radius: 999px; padding: 4px; }
+  body[data-ui-arch="arch-split-ribbon"] .period-btn { border-radius: 999px; }
+
 </style>
 </head>
 <body data-theme="classic" data-look="card-modern">
@@ -1216,21 +1341,63 @@
       </div>
 
       <div class="card" style="background:var(--green-soft); border-color:#6ee7b7;">
-        <div style="font-weight:900; font-size:14px; color:var(--green); margin-bottom:6px;">1️⃣ WhatsApp पर पूरा हिसाब समरी भेजें (2 WhatsApp के लिए)</div>
-        <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">समरी में चांदी ग्राम, चांदी का पैसा, कुल अमाउंट, कुल खर्चा और फाइनल अमाउंट साफ लिखा आएगा।</div>
+        <div style="font-weight:900; font-size:14px; color:var(--green); margin-bottom:6px;">1️⃣ WhatsApp बैकअप व समरी (2 WhatsApp के लिए)</div>
+        <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">नीचे बटन दबाते ही बैकअप डाउनलोड होगा और सीधे WhatsApp शेयर/चैट का विकल्प खुल जाएगा।</div>
         <div class="row-2" style="margin-bottom:8px;">
           <button type="button" id="btnSendWa1" class="btn-green">💬 WhatsApp #1 समरी</button>
           <button type="button" id="btnSendWa2" class="btn-dark">💬 WhatsApp #2 समरी</button>
         </div>
         <div class="row-2" style="margin-bottom:6px;">
-          <button type="button" id="btnSaveBackupJson" class="btn-gold">Backup (.JSON) Save</button>
-          <button type="button" id="btnSendBackupWaFile" class="btn-green">📤 WA शेयर</button>
+          <button type="button" id="btnSaveBackupJson" class="btn-gold">📥 Backup Save</button>
+          <button type="button" id="btnSendBackupWaFile" class="btn-green">📤 Download + WA शेयर</button>
+        </div>
+        <div id="waDirectFallbackWrap" style="display:none; margin-top:8px;">
+          <a id="waDirectFallbackLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-green" style="display:block; text-align:center; text-decoration:none; width:100%;">💬 अभी WhatsApp खोलें (फ़ाइल अटैच करें)</a>
         </div>
         <div id="backupSaveInfo" style="font-size:11.5px; color:var(--green); margin-top:6px; font-weight:800; display:none;"></div>
       </div>
 
+      <!-- ONLINE CLOUD BACKUP: GOOGLE DRIVE + FIREBASE + 10-HR AUTO -->
+      <div class="card" style="background:var(--accent-soft); border-color:var(--accent);">
+        <div style="font-weight:900; font-size:14px; color:var(--accent-text); margin-bottom:6px;">2️⃣ ऑनलाइन क्लाउड बैकअप (Google Drive + Firebase • हर 10 घंटे ऑटो)</div>
+        <div class="toggle-row" style="padding:4px 0 8px;">
+          <div>
+            <div style="font-weight:800; font-size:12.5px;">⏱️ हर 10 घंटे में ऑटो-बैकअप</div>
+            <div style="font-size:11px; color:var(--muted);" id="cloudLastSyncInfo">अभी कोई ऑनलाइन बैकअप नहीं हुआ</div>
+          </div>
+          <label class="switch"><input type="checkbox" id="cloudAuto10HrToggle"><span class="slider"></span></label>
+        </div>
+
+        <div style="background:var(--card); padding:9px; border-radius:10px; border:1px solid var(--border); margin-top:6px;">
+          <div style="font-weight:800; font-size:12.5px; margin-bottom:5px;">🔥 Firebase Realtime Database</div>
+          <div class="form-group" style="margin-bottom:6px;">
+            <input type="url" id="fbDbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com">
+          </div>
+          <div class="row-2" style="margin-bottom:6px;">
+            <input type="password" id="fbAuthTokenInput" placeholder="Auth Secret (वैकल्पिक)">
+            <button type="button" id="btnSaveCloudConfig" class="btn-outline">💾 सेटिंग सेव</button>
+          </div>
+          <div class="row-2">
+            <button type="button" id="btnFirebaseUpload" class="btn-gold">☁️ Firebase पर Save</button>
+            <button type="button" id="btnFirebaseRestore" class="btn-dark">📥 Firebase Restore</button>
+          </div>
+        </div>
+
+        <div style="background:var(--card); padding:9px; border-radius:10px; border:1px solid var(--border); margin-top:8px;">
+          <div style="font-weight:800; font-size:12.5px; margin-bottom:5px;">📁 Google Drive (चुने हुए फ़ोल्डर में Save)</div>
+          <div class="row-2" style="margin-bottom:6px;">
+            <input type="text" id="gdFolderIdInput" placeholder="Google Drive Folder ID">
+            <input type="password" id="gdAccessTokenInput" placeholder="Google OAuth Access Token">
+          </div>
+          <div class="row-2">
+            <button type="button" id="btnGDriveUpload" class="btn-green">📁 Drive फ़ोल्डर में Save</button>
+            <button type="button" id="btnGDriveOpenFolder" class="btn-outline">🔗 फ़ोल्डर खोलें</button>
+          </div>
+        </div>
+      </div>
+
       <div class="card" style="background:var(--blue-soft); border-color:#93c5fd;">
-        <div style="font-weight:900; font-size:14px; color:var(--blue); margin-bottom:6px;">2️⃣ सीधा फ़ाइल से Restore करें</div>
+        <div style="font-weight:900; font-size:14px; color:var(--blue); margin-bottom:6px;">3️⃣ सीधा फ़ाइल से Restore करें</div>
         <input type="file" id="restoreFileInput" accept=".json,.html,.txt,*/*" style="display:none;">
         <button type="button" id="btnPickRestoreFile" class="btn-dark" style="width:100%; padding:11px;">📂 फ़ाइल मैनेजर से बैकअप चुनें</button>
       </div>
@@ -1262,7 +1429,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <div>
               <div style="font-weight:900; font-size:15px; color:#fbbf24;">✨ Advanced Design Studio</div>
-              <div style="font-size:11.5px; color:#e2e8f0; margin-top:2px;">11 फुल-ऐप रीडिज़ाइन थीम्स (बटन, हेडर, नेविगेशन व लेआउट सहित) + Live Preview</div>
+              <div style="font-size:11.5px; color:#e2e8f0; margin-top:2px;">50 फुल-ऐप UI टेम्पलेट्स (10 अलग लेआउट + बटन + नेविगेशन) + Live Preview</div>
               <div style="font-size:11px; color:#a7f3d0; margin-top:4px;">वर्तमान डिजाइन: <b id="adminCurrentDesignName">Original Default Theme</b></div>
             </div>
             <button type="button" id="btnOpenDesignStudio" class="btn-gold" style="padding:10px 14px; font-size:12.5px;">🎨 Studio खोलें</button>
@@ -1444,7 +1611,7 @@
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
         <div>
-          <strong style="font-size:15px;">✨ Advanced Design Studio (11 फुल-ऐप थीम)</strong>
+          <strong style="font-size:15px;">✨ Advanced Design Studio (50 फुल-ऐप टेम्पलेट्स)</strong>
           <div style="font-size:11px; color:var(--muted);">सक्रिय थीम: <b id="dsActiveLabel">Original Default Theme</b></div>
         </div>
         <div style="display:flex; gap:6px;">
@@ -1453,8 +1620,21 @@
         </div>
       </div>
 
-      <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px;">
-        हर थीम में पूरे ऐप के बटन, हेडर, नीचे की नेविगेशन बार, कार्ड, इनपुट बॉक्स और लेआउट का अपना अलग डिज़ाइन है। पहले <b>Live Preview</b> देखें या सीधे <b>Apply</b> करें।
+      <div class="row-2" style="margin-bottom:10px;">
+        <input type="text" id="dsSearchInput" placeholder="🔍 50 टेम्पलेट्स में खोजें...">
+        <select id="dsArchFilter">
+          <option value="all">सभी 50 डिज़ाइन (10 लेआउट स्टाइल)</option>
+          <option value="arch-top-tabs">🔝 टॉप टैब नेविगेशन (5)</option>
+          <option value="arch-floating-dock">🛸 फ्लोटिंग डॉक UI (5)</option>
+          <option value="arch-erp-table">📊 ERP शार्प लेजर (5)</option>
+          <option value="arch-bento-grid">🧱 बेंटो 3D कार्ड (5)</option>
+          <option value="arch-minimal-ink">✒️ मिनिमल इंक (5)</option>
+          <option value="arch-neobrutal">⚡ नियो-ब्रूटल बोल्ड (5)</option>
+          <option value="arch-luxury-frame">👑 लग्ज़री गोल्ड फ्रेम (5)</option>
+          <option value="arch-compact-pro">📐 कॉम्पैक्ट प्रो (5)</option>
+          <option value="arch-soft-neumorph">🫧 सॉफ्ट ग्लास UI (5)</option>
+          <option value="arch-split-ribbon">🎀 रिबन कार्ड UI (5)</option>
+        </select>
       </div>
 
       <div id="dsTemplatesGrid" class="ds-grid"></div>
@@ -3599,43 +3779,52 @@
   }
 
   async function sendBackupViaWhatsAppOrShare() {
+    const fileNameJson = `MB_Laser_Backup_${todayStr()}.json`;
     const fileNameTxt = `MB_Laser_Backup_${todayStr()}.txt`;
     const jsonStr = JSON.stringify(state, null, 2);
     const shareTitle = `${state.shopTitle || 'MB Laser'} Backup (${todayStr()})`;
     const summaryText = buildSummaryTextForWhatsApp();
 
-    // 1. Native Android/iOS file share using text/plain (.txt) — Android Chrome allows .txt to WhatsApp directly (unlike .json which it blocks), and Restore reads .txt JSON cleanly!
+    // Step 1: Always download the backup file first as requested
+    downloadJsonBackup();
+
+    // Prepare direct WhatsApp URL (used both for fallback button and direct navigation)
+    const rawPhone = state.wa1 || '';
+    const digits = String(rawPhone).replace(/\D/g, '');
+    const phone = digits.length === 10 ? `91${digits}` : digits;
+    const waUrl = phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(summaryText + '\n\n📎 Backup File: ' + fileNameJson)}`
+      : `https://wa.me/?text=${encodeURIComponent(summaryText + '\n\n📎 Backup File: ' + fileNameJson)}`;
+
+    const fbWrap = document.getElementById('waDirectFallbackWrap');
+    const fbLink = document.getElementById('waDirectFallbackLink');
+    if (fbLink) fbLink.href = waUrl;
+    if (fbWrap) fbWrap.style.display = 'block';
+
+    // Step 2: Try native mobile share sheet (lets user pick either of their 2 WhatsApps with file attached)
     try {
       const txtFile = new File([jsonStr], fileNameTxt, { type: 'text/plain' });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [txtFile] })) {
         await navigator.share({ title: shareTitle, text: summaryText, files: [txtFile] });
-        toast('✅ बैकअप फ़ाइल WhatsApp में शेयर हो गई');
+        toast('✅ बैकअप डाउनलोड व WhatsApp शेयर हो गया');
         return;
       }
     } catch (err) {
       if (err && err.name === 'AbortError') return;
     }
 
-    // 2. Native text share sheet (opens Android chooser for both WhatsApps without broken deep-link)
     try {
       if (navigator.share) {
         await navigator.share({ title: shareTitle, text: summaryText });
-        toast('✅ शेयर मेन्यू खुल गया — अपना WhatsApp चुनें');
+        toast('✅ बैकअप सेव हो गया — WhatsApp चुनें');
         return;
       }
     } catch (err) {
       if (err && err.name === 'AbortError') return;
     }
 
-    // 3. Clean api.whatsapp.com link with saved WhatsApp #1 number (never shows "can't open" error)
-    const rawPhone = state.wa1 || '';
-    const digits = String(rawPhone).replace(/\D/g, '');
-    const phone = digits.length === 10 ? `91${digits}` : digits;
-    const url = phone
-      ? `https://api.whatsapp.com/send?phone=${phone}&text=${encodeURIComponent(summaryText)}`
-      : `https://api.whatsapp.com/send?text=${encodeURIComponent(summaryText)}`;
-    toast('📤 WhatsApp खुल रहा है...');
-    window.open(url, '_blank', 'noopener,noreferrer');
+    // Step 3: Direct navigation (never blocked by popup blocker like window.open after await!)
+    toast('📥 बैकअप डाउनलोड हो गया — अब नीचे हरा WhatsApp बटन दबाएं');
   }
 
   function bindSmoothSlide() {
@@ -3831,20 +4020,47 @@
      ========================================================= */
   const DS_STORAGE_KEY = 'mb_laser_design_studio_v1';
 
-  const DS_TEMPLATES = [
-    { id: 'original-default', name: 'Original Default Theme', desc: 'आपका असली वर्तमान डिज़ाइन (बिल्कुल सुरक्षित व बिना बदलाव)', bg: '#f4f6fb', hdr: '#1e1b4b', card: '#ffffff', acc: '#d97706' },
-    { id: 'premium-business', name: 'Premium Business', desc: 'नेवी कॉर्पोरेट हेडर, लेफ्ट एक्सेंट कार्ड और प्रोफेशनल लेआउट', bg: '#eef2f6', hdr: '#0f2942', card: '#ffffff', acc: '#0284c7' },
-    { id: 'modern-erp', name: 'Modern ERP', desc: 'शार्प एंटरप्राइज बॉर्डर, क्लियर ग्रिड और तेज़ डेटा एंट्री लुक', bg: '#f1f5f9', hdr: '#1e293b', card: '#ffffff', acc: '#2563eb' },
-    { id: 'glassmorphism', name: 'Glassmorphism', desc: 'ट्रांसलूसेंट ग्लास कार्ड, सॉफ्ट ग्रेडिएंट और मॉडर्न ब्लर इफ़ेक्ट', bg: '#e0e7ff', hdr: '#1e1b4b', card: '#ffffff', acc: '#6366f1' },
-    { id: 'minimal-pro', name: 'Minimal Pro', desc: 'अल्ट्रा-क्लीन व्हाइट व ब्लैक मिनिमल लुक, बिना भारी शैडो', bg: '#ffffff', hdr: '#111827', card: '#f9fafb', acc: '#111827' },
-    { id: 'luxury-gold', name: 'Luxury Gold', desc: 'ऑब्सीडियन ब्लैक और गोल्ड फ़ॉइल बॉर्डर — ज्वेलरी शोरूम लुक', bg: '#0b0907', hdr: '#120e0a', card: '#17130e', acc: '#d4af37' },
-    { id: 'fintech-dashboard', name: 'Fintech Dashboard', desc: 'मॉडर्न बैंकिंग स्टाइल, एमरल्ड एक्सेंट और पिल बटन', bg: '#f0fdf4', hdr: '#022c22', card: '#ffffff', acc: '#10b981' },
-    { id: 'material-modern', name: 'Material Modern', desc: 'एलिवेटेड मटेरियल 3 कार्ड, सॉफ्ट टोनल सरफेस और राउंडेड डॉक', bg: '#f5f3ff', hdr: '#4c1d95', card: '#ffffff', acc: '#7c3aed' },
-    { id: 'compact-workspace', name: 'Compact Workspace', desc: 'हाई-डेंसिटी बही-खाता व्यू — एक स्क्रीन में ज़्यादा एंट्री', bg: '#f8fafc', hdr: '#0f172a', card: '#ffffff', acc: '#ea580c' },
-    { id: 'executive-dark', name: 'Executive Dark', desc: 'डीप चारकोल डार्क मोड, स्काई ब्लू हाईलाइट और हाई कॉन्ट्रास्ट', bg: '#0b0f19', hdr: '#070a12', card: '#131a2a', acc: '#38bdf8' },
-    { id: 'creative-studio', name: 'Creative Studio', desc: 'वाइब्रेंट कोरल-केसरिया ग्रेडिएंट और एक्सप्रेसिव राउंडेड कार्ड', bg: '#fff7ed', hdr: '#9a3412', card: '#ffffff', acc: '#f43f5e' },
-    { id: 'royal-professional', name: 'Royal Professional', desc: 'रॉयल मरून और एंटीक गोल्ड बॉर्डर — पारंपरिक सराफा लुक', bg: '#fdf2f4', hdr: '#580b1f', card: '#fffdfd', acc: '#b45309' }
+  const DS_ARCHS = [
+    { arch: 'arch-top-tabs', label: 'Top-Tab Bar', desc: 'नेविगेशन ऊपर शिफ्ट + चौड़े लिस्ट कार्ड' },
+    { arch: 'arch-floating-dock', label: 'Floating Dock', desc: 'फ्लोटिंग पिल डॉक + गोल बटन व इनपुट' },
+    { arch: 'arch-erp-table', label: 'ERP Register', desc: 'शार्प कॉर्नर + कॉर्पोरेट लेजर ग्रिड' },
+    { arch: 'arch-bento-grid', label: 'Bento 3D', desc: 'बड़े गोल बेंटो टाइल + 3D बटन' },
+    { arch: 'arch-minimal-ink', label: 'Minimal Ink', desc: 'अंडरलाइन इनपुट + क्लीन फ़्लैट लुक' },
+    { arch: 'arch-neobrutal', label: 'Neo-Brutal', desc: 'मोटे बॉर्डर + बोल्ड 4px ऑफ़सेट शैडो' },
+    { arch: 'arch-luxury-frame', label: 'Luxury Frame', desc: 'डबल गोल्ड फ्रेम + सेरिफ़ रॉयल फ़ॉन्ट' },
+    { arch: 'arch-compact-pro', label: 'Compact Pro', desc: 'हाई-डेंसिटी व्यू — एक स्क्रीन में ज़्यादा काम' },
+    { arch: 'arch-soft-neumorph', label: 'Soft Glass', desc: 'सॉफ्ट एलिवेटेड कार्ड + पिल इनपुट' },
+    { arch: 'arch-split-ribbon', label: 'Ribbon Split', desc: 'टॉप रिबन कार्ड + सेगमेंटेड बार' }
   ];
+
+  const DS_PALETTES = [
+    { key: 'navy-sky', name: 'Corporate Navy', bg: '#edf2f7', card: '#ffffff', surface: '#f8fafc', hdr: '#0c2340', htxt: '#ffffff', acc: '#0284c7', asoft: '#e0f2fe', atxt: '#0369a1', txt: '#0f172a', mut: '#475569', brd: '#cbd5e1' },
+    { key: 'obsidian-gold', name: 'Obsidian Gold', bg: '#0b0907', card: '#17130e', surface: '#221c14', hdr: '#120e0a', htxt: '#fef3c7', acc: '#d4af37', asoft: 'rgba(212,175,55,0.18)', atxt: '#f3d26a', txt: '#fef9c3', mut: '#bfa970', brd: 'rgba(212,175,55,0.4)' },
+    { key: 'emerald-bank', name: 'Emerald Fintech', bg: '#ecfdf5', card: '#ffffff', surface: '#f0fdf4', hdr: '#022c22', htxt: '#ecfdf5', acc: '#059669', asoft: '#d1fae5', atxt: '#065f46', txt: '#022c22', mut: '#047857', brd: '#a7f3d0' },
+    { key: 'royal-maroon', name: 'Royal Sarafa', bg: '#fdf2f4', card: '#fffdf9', surface: '#fce7f3', hdr: '#580b1f', htxt: '#fef3c7', acc: '#b45309', asoft: '#fef3c7', atxt: '#78350f', txt: '#3b0712', mut: '#881337', brd: '#e5b887' },
+    { key: 'midnight-cyan', name: 'Executive Cyan', bg: '#070b14', card: '#111827', surface: '#1e293b', hdr: '#050811', htxt: '#f1f5f9', acc: '#38bdf8', asoft: 'rgba(56,189,248,0.18)', atxt: '#7dd3fc', txt: '#f1f5f9', mut: '#94a3b8', brd: '#253047' }
+  ];
+
+  const DS_TEMPLATES = [
+    { id: 'original-default', arch: '', name: '0. Original Default Theme', desc: 'आपका असली वर्तमान डिज़ाइन (बिल्कुल सुरक्षित व बिना बदलाव)', bg: '#f4f6fb', hdr: '#1e1b4b', card: '#ffffff', acc: '#d97706', palette: null }
+  ];
+  let _tplNum = 1;
+  DS_ARCHS.forEach(a => {
+    DS_PALETTES.forEach(p => {
+      DS_TEMPLATES.push({
+        id: `tpl_${_tplNum}_${a.arch}_${p.key}`,
+        arch: a.arch,
+        name: `${_tplNum}. ${p.name} • ${a.label}`,
+        desc: `${a.desc}`,
+        bg: p.bg,
+        hdr: p.hdr,
+        card: p.card,
+        acc: p.acc,
+        palette: p
+      });
+      _tplNum++;
+    });
+  });
 
   let dsState = {
     activeTemplate: 'original-default',
@@ -3915,8 +4131,31 @@
       body.style.removeProperty(v);
     });
 
+    body.removeAttribute('data-ui-arch');
+    ['--surface', '--header-text', '--accent-soft', '--accent-text', '--text', '--muted', '--border'].forEach(v => {
+      body.style.removeProperty(v);
+    });
     if (tpl !== 'original-default') {
-      body.setAttribute('data-design-template', tpl);
+      const foundTpl = DS_TEMPLATES.find(x => x.id === tpl);
+      if (foundTpl && foundTpl.arch) {
+        body.setAttribute('data-ui-arch', foundTpl.arch);
+      }
+      if (foundTpl && foundTpl.palette) {
+        const p = foundTpl.palette;
+        body.style.setProperty('--bg', p.bg);
+        body.style.setProperty('--card', p.card);
+        body.style.setProperty('--surface', p.surface);
+        body.style.setProperty('--header-bg', p.hdr);
+        body.style.setProperty('--header-text', p.htxt);
+        body.style.setProperty('--accent', p.acc);
+        body.style.setProperty('--accent-soft', p.asoft);
+        body.style.setProperty('--accent-text', p.atxt);
+        body.style.setProperty('--text', p.txt);
+        body.style.setProperty('--muted', p.mut);
+        body.style.setProperty('--border', p.brd);
+      } else {
+        body.setAttribute('data-design-template', tpl);
+      }
     }
 
     const c = customCfg || {};
@@ -3948,7 +4187,15 @@
   function renderDesignStudioTemplates() {
     const grid = document.getElementById('dsTemplatesGrid');
     if (!grid) return;
-    grid.innerHTML = DS_TEMPLATES.map(t => {
+    const q = (document.getElementById('dsSearchInput')?.value || '').trim().toLowerCase();
+    const af = document.getElementById('dsArchFilter')?.value || 'all';
+    const filtered = DS_TEMPLATES.filter(t => {
+      if (t.id === 'original-default') return !q && af === 'all';
+      if (af !== 'all' && t.arch !== af) return false;
+      if (q && !(t.name + ' ' + t.desc).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    grid.innerHTML = filtered.map(t => {
       const isSel = dsState.activeTemplate === t.id;
       return `<div class="ds-card ${isSel ? 'selected' : ''}">
         <div class="ds-mini-preview" style="background:${t.bg};">
@@ -4225,10 +4472,192 @@
   }
 
   loadState();
+
+  /* =========================================================
+     CLOUD BACKUP ENGINE (Firebase + Google Drive + 10-Hr Auto)
+     ========================================================= */
+  const CLOUD_CFG_KEY = 'mb_laser_cloud_cfg_v1';
+  let cloudCfg = {
+    auto10Hr: false,
+    lastSyncAt: 0,
+    lastSyncMsg: '',
+    fbUrl: '',
+    fbToken: '',
+    gdFolderId: '',
+    gdToken: ''
+  };
+
+  function loadCloudCfg() {
+    try {
+      const raw = localStorage.getItem(CLOUD_CFG_KEY);
+      if (raw) cloudCfg = { ...cloudCfg, ...JSON.parse(raw) };
+    } catch (_) {}
+  }
+
+  function saveCloudCfg() {
+    try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg)); } catch (_) {}
+  }
+
+  function syncCloudUI() {
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+    setVal('fbDbUrlInput', cloudCfg.fbUrl);
+    setVal('fbAuthTokenInput', cloudCfg.fbToken);
+    setVal('gdFolderIdInput', cloudCfg.gdFolderId);
+    setVal('gdAccessTokenInput', cloudCfg.gdToken);
+    const chk = document.getElementById('cloudAuto10HrToggle');
+    if (chk) chk.checked = !!cloudCfg.auto10Hr;
+    const info = document.getElementById('cloudLastSyncInfo');
+    if (info) {
+      info.textContent = cloudCfg.lastSyncAt
+        ? `आखिरी बैकअप: ${new Date(cloudCfg.lastSyncAt).toLocaleString('en-IN')} (${cloudCfg.lastSyncMsg || 'OK'})`
+        : 'अभी कोई ऑनलाइन बैकअप नहीं हुआ';
+    }
+  }
+
+  function readCloudInputsToCfg() {
+    cloudCfg.fbUrl = (document.getElementById('fbDbUrlInput')?.value || '').trim().replace(/\/+$/, '');
+    cloudCfg.fbToken = (document.getElementById('fbAuthTokenInput')?.value || '').trim();
+    cloudCfg.gdFolderId = (document.getElementById('gdFolderIdInput')?.value || '').trim();
+    cloudCfg.gdToken = (document.getElementById('gdAccessTokenInput')?.value || '').trim();
+    cloudCfg.auto10Hr = !!document.getElementById('cloudAuto10HrToggle')?.checked;
+    saveCloudCfg();
+  }
+
+  async function uploadBackupToFirebase(silent = false) {
+    readCloudInputsToCfg();
+    if (!cloudCfg.fbUrl) {
+      if (!silent) toast('⚠️ पहले Firebase Database URL डालें');
+      return false;
+    }
+    const authQ = cloudCfg.fbToken ? `?auth=${encodeURIComponent(cloudCfg.fbToken)}` : '';
+    const endpoint = `${cloudCfg.fbUrl}/mb_laser_backup.json${authQ}`;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ updatedAt: new Date().toISOString(), state })
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      cloudCfg.lastSyncAt = Date.now();
+      cloudCfg.lastSyncMsg = 'Firebase';
+      saveCloudCfg();
+      syncCloudUI();
+      if (!silent) toast('✅ Firebase पर ऑनलाइन बैकअप सेव हो गया');
+      return true;
+    } catch (err) {
+      if (!silent) toast('⚠️ Firebase बैकअप फ़ेल — URL या Rules चेक करें');
+      return false;
+    }
+  }
+
+  async function restoreBackupFromFirebase() {
+    readCloudInputsToCfg();
+    if (!cloudCfg.fbUrl) { toast('⚠️ पहले Firebase Database URL डालें'); return; }
+    const authQ = cloudCfg.fbToken ? `?auth=${encodeURIComponent(cloudCfg.fbToken)}` : '';
+    const endpoint = `${cloudCfg.fbUrl}/mb_laser_backup.json${authQ}`;
+    try {
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      const data = payload && payload.state ? payload.state : payload;
+      if (!data || typeof data !== 'object') { toast('⚠️ Firebase पर कोई बैकअप नहीं मिला'); return; }
+      state = {
+        ...state,
+        ...data,
+        entries: normalizeEntries(data.entries || []),
+        expenses: Array.isArray(data.expenses) ? data.expenses : [],
+        payments: Array.isArray(data.payments) ? data.payments : [],
+        silverPurchases: Array.isArray(data.silverPurchases) ? data.silverPurchases : []
+      };
+      recalcSilverStock();
+      saveState();
+      renderAll();
+      toast(`✅ Firebase से ${state.entries.length} एंट्री Restore हो गईं`);
+    } catch (_) {
+      toast('⚠️ Firebase से Restore नहीं हो सका');
+    }
+  }
+
+  async function uploadBackupToGoogleDrive(silent = false) {
+    readCloudInputsToCfg();
+    if (!cloudCfg.gdToken) {
+      if (!silent) toast('⚠️ पहले Google Drive Access Token डालें');
+      return false;
+    }
+    const fileName = `MB_Laser_Backup_${todayStr()}.json`;
+    const metadata = { name: fileName, mimeType: 'application/json' };
+    if (cloudCfg.gdFolderId) metadata.parents = [cloudCfg.gdFolderId];
+    const boundary = 'mb_laser_gd_boundary_99';
+    const body =
+      `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` +
+      JSON.stringify(metadata) +
+      `\r\n--${boundary}\r\nContent-Type: application/json\r\n\r\n` +
+      JSON.stringify(state, null, 2) +
+      `\r\n--${boundary}--`;
+    try {
+      const res = await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${cloudCfg.gdToken}`,
+          'Content-Type': `multipart/related; boundary=${boundary}`
+        },
+        body
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      cloudCfg.lastSyncAt = Date.now();
+      cloudCfg.lastSyncMsg = 'Google Drive';
+      saveCloudCfg();
+      syncCloudUI();
+      if (!silent) toast('✅ Google Drive फ़ोल्डर में बैकअप सेव हो गया');
+      return true;
+    } catch (_) {
+      if (!silent) toast('⚠️ Google Drive अपलोड फ़ेल — Token या Folder ID चेक करें');
+      return false;
+    }
+  }
+
+  async function checkAuto10HourCloudBackup() {
+    if (!cloudCfg.auto10Hr || !navigator.onLine) return;
+    const TEN_HOURS_MS = 10 * 60 * 60 * 1000;
+    if (Date.now() - (cloudCfg.lastSyncAt || 0) < TEN_HOURS_MS) return;
+    if (cloudCfg.fbUrl) await uploadBackupToFirebase(true);
+    if (cloudCfg.gdToken) await uploadBackupToGoogleDrive(true);
+  }
+
+  function bindCloudAndStudioExtras() {
+    document.getElementById('dsSearchInput')?.addEventListener('input', renderDesignStudioTemplates);
+    document.getElementById('dsArchFilter')?.addEventListener('change', renderDesignStudioTemplates);
+    document.getElementById('btnSaveCloudConfig')?.addEventListener('click', () => {
+      readCloudInputsToCfg();
+      syncCloudUI();
+      toast('✅ Cloud Backup सेटिंग सेव हो गई');
+    });
+    document.getElementById('cloudAuto10HrToggle')?.addEventListener('change', () => {
+      readCloudInputsToCfg();
+      toast(cloudCfg.auto10Hr ? '⏱️ हर 10 घंटे ऑटो-बैकअप चालू' : 'ऑटो-बैकअप बंद');
+      checkAuto10HourCloudBackup();
+    });
+    document.getElementById('btnFirebaseUpload')?.addEventListener('click', () => uploadBackupToFirebase(false));
+    document.getElementById('btnFirebaseRestore')?.addEventListener('click', restoreBackupFromFirebase);
+    document.getElementById('btnGDriveUpload')?.addEventListener('click', () => uploadBackupToGoogleDrive(false));
+    document.getElementById('btnGDriveOpenFolder')?.addEventListener('click', () => {
+      readCloudInputsToCfg();
+      const url = cloudCfg.gdFolderId
+        ? `https://drive.google.com/drive/folders/${encodeURIComponent(cloudCfg.gdFolderId)}`
+        : 'https://drive.google.com/drive/my-drive';
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+    setInterval(checkAuto10HourCloudBackup, 15 * 60 * 1000);
+  }
+
   loadDesignStudioState();
+  loadCloudCfg();
+  syncCloudUI();
   applyDesignConfig(dsState.activeTemplate, dsState.custom);
   renderShopTip();
   bindDesignStudioEvents();
+  bindCloudAndStudioExtras();
+  checkAuto10HourCloudBackup();
   initShortcutIconManifest();
   document.getElementById('eDate').value = state.lockedEntryDate || todayStr();
   syncOldDateLockUI();
