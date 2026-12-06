@@ -548,6 +548,13 @@
           </div>
           <div class="kpi-val" style="color:var(--red); font-size:22px; margin:0;" id="kpiExpenseTotal">₹0</div>
         </div>
+        <div class="kpi-card full-span" id="kpiDiscountCard" style="background:var(--blue-soft); border-color:#93c5fd;">
+          <div>
+            <div class="kpi-title" style="color:var(--blue);">🏷️ कुल छूट / छोड़ा पैसा (Discount) 👆</div>
+            <div class="kpi-sub" id="kpiDiscountCount">0 बिल • अलग हिसाब देखने के लिए टैप करें</div>
+          </div>
+          <div class="kpi-val" style="color:var(--blue); font-size:22px; margin:0;" id="kpiDiscountTotal">₹0</div>
+        </div>
       </div>
 
       <!-- Silver (Actual Rate vs +30/g Extra) + Majuri + Stock Breakdown -->
@@ -589,6 +596,13 @@
         <div class="row-2">
           <div class="form-group"><label>तारीख</label><input type="date" id="eDate"></div>
           <div class="form-group"><label>मोबाइल नंबर</label><input type="tel" id="ePhone" placeholder="98XXXXXXXX"></div>
+        </div>
+        <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--surface); border:1px dashed var(--accent); border-radius:10px; padding:7px 10px;">
+          <label for="eLockOldDate" style="margin:0; display:flex; align-items:center; gap:7px; cursor:pointer; font-size:12px; color:var(--accent-text);">
+            <input type="checkbox" id="eLockOldDate" style="width:auto; margin:0;">
+            <span>📌 पुरानी तारीख लॉक रखें (लगातार पुरानी एंट्री के लिए)</span>
+          </label>
+          <span id="eLockDateBadge" style="font-size:11px; font-weight:800; color:var(--muted); white-space:nowrap;">बंद</span>
         </div>
 
         <div class="form-group">
@@ -995,6 +1009,24 @@
     </div>
   </div>
 
+  <!-- DISCOUNT (छूट) SEPARATE HISAB MODAL -->
+  <div id="discountModal" class="modal-backdrop" data-modal-id="discountModal">
+    <div class="modal-sheet">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>🏷️ छूट / छोड़े गए पैसे का अलग हिसाब</strong>
+        <button type="button" class="btn-outline" data-close-modal="discountModal">✕</button>
+      </div>
+      <div class="card" style="background:var(--blue-soft); border-color:#93c5fd; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <div style="font-size:12px; font-weight:800; color:var(--blue);">कुल छूट (अब तक छोड़ा गया पैसा)</div>
+          <div style="font-size:11px; color:var(--muted);" id="discountModalSub">0 बिल</div>
+        </div>
+        <div style="font-size:22px; font-weight:900; color:var(--blue);" id="discountModalTotal">₹0</div>
+      </div>
+      <div id="discountQuickList"></div>
+    </div>
+  </div>
+
   <!-- UDHAR JAMA MODAL -->
   <div id="jamaModal" class="modal-backdrop" data-modal-id="jamaModal">
     <div class="modal-sheet">
@@ -1130,6 +1162,7 @@
     shopSub: 'सोनी मणिलाल भुदरजी भाई • रायपुर',
     mantra: 'ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद महालक्ष्म्यै नमः',
     customKuberPhoto: '',
+    lockedEntryDate: '',
     workCatalog: DEFAULT_WORKS.map(w => ({ ...w })),
     customWorkItems: [],
     customTabNotes: [],
@@ -1191,10 +1224,15 @@
         total: tot,
         initialPaid: initPd,
         paid: pd,
+        discount: Math.max(0, parseNum(obj.discount, 0)),
         status: obj.status === 'packet' ? 'packet' : 'delivered',
         note: String(obj.note || '')
       };
     });
+  }
+
+  function getEntryDue(e) {
+    return Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0) - parseNum(e.discount, 0));
   }
 
   function loadState() {
@@ -1460,17 +1498,29 @@
     document.getElementById('eTotal').value = totalCost;
   }
 
+  function syncOldDateLockUI() {
+    const chk = document.getElementById('eLockOldDate');
+    const badge = document.getElementById('eLockDateBadge');
+    const locked = Boolean(state.lockedEntryDate);
+    if (chk) chk.checked = locked;
+    if (badge) {
+      badge.textContent = locked ? `लॉक: ${state.lockedEntryDate}` : 'बंद';
+      badge.style.color = locked ? 'var(--green)' : 'var(--muted)';
+    }
+  }
+
   function resetEntryForm() {
     pendingDeleteEntryId = null;
     document.getElementById('eEditId').value = '';
     document.getElementById('formHeading').textContent = '➕ नया काम / बिल एंट्री';
     document.getElementById('cancelFormEditBtn').style.display = 'none';
     document.getElementById('eSubmitBtn').textContent = '💾 बिल सेव करें';
-    ['eName', 'ePhone', 'eItem', 'eWeight', 'ePaid', 'eTotal', 'eNote'].forEach(id => {
+    ['eName', 'ePhone', 'eItem', 'eWeight', 'ePaid', 'eDiscount', 'eTotal', 'eNote'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
-    document.getElementById('eDate').value = todayStr();
+    document.getElementById('eDate').value = state.lockedEntryDate || todayStr();
+    syncOldDateLockUI();
     document.getElementById('eRate').value = state.rate;
     document.getElementById('eExtra').value = state.markup;
     document.getElementById('eLabor').value = 300;
@@ -1644,6 +1694,8 @@
     document.getElementById('jamaCustInfo').textContent = `${e.name} • बकाया: ₹${due.toLocaleString('en-IN')}`;
     document.getElementById('jamaDate').value = todayStr();
     document.getElementById('jamaAmt').value = due;
+    const jDisc = document.getElementById('jamaDiscAmt');
+    if (jDisc) jDisc.value = '';
     document.getElementById('jamaDeliverCheck').checked = e.status === 'packet';
     openModal('jamaModal');
   }
@@ -1708,6 +1760,9 @@
     const badge = due > 0
       ? `<span class="badge badge-udhar">उधार ₹${due.toLocaleString('en-IN')}</span>`
       : `<span class="badge badge-paid">जमा ₹${paidAmt.toLocaleString('en-IN')}</span>`;
+    const discBadge = discAmt > 0
+      ? `<span class="badge" style="background:var(--blue-soft);color:var(--blue);">छूट ₹${discAmt.toLocaleString('en-IN')}</span>`
+      : '';
     const pkt = e.status === 'packet' ? `<span class="badge badge-packet">📦 पैकेट</span>` : '';
     const silLine = e.metal === 'silver_own'
       ? `🥈 चांदी (${parseNum(e.weight, 0).toFixed(2)}g): <b style="color:var(--accent-text);">₹${silAmt.toLocaleString('en-IN')}</b>`
@@ -1718,7 +1773,7 @@
         <div>
           <div style="font-weight:800;font-size:14px;">${custName} <span style="font-size:11px;color:var(--muted);">(${escHtml(e.date || '')})</span></div>
           <div style="font-size:12px;color:var(--muted);">${escHtml(e.item || '')}</div>
-          <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${badge} ${pkt}</div>
+          <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap;">${badge} ${discBadge} ${pkt}</div>
         </div>
         <div style="text-align:right;">
           <div style="font-weight:900;font-size:15px;">कुल: ₹${totalAmt.toLocaleString('en-IN')}</div>
@@ -1743,8 +1798,8 @@
     const totEl = document.getElementById('udharTabTotal');
     const dotEl = document.getElementById('udharDot');
 
-    const dueEntries = state.entries.filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0);
-    const totalDue = dueEntries.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+    const dueEntries = state.entries.filter(e => getEntryDue(e) > 0);
+    const totalDue = dueEntries.reduce((s, e) => s + getEntryDue(e), 0);
 
     if (totEl) totEl.textContent = `₹${totalDue.toLocaleString('en-IN')}`;
     if (dotEl) dotEl.style.display = dueEntries.length ? 'block' : 'none';
@@ -1762,7 +1817,7 @@
         groups.set(key, { displayName: (e.name || 'ग्राहक').trim(), sumDue: 0, items: [] });
       }
       const g = groups.get(key);
-      g.sumDue += Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0));
+      g.sumDue += getEntryDue(e);
       g.items.push(e);
     });
 
@@ -1911,14 +1966,21 @@
     renderCashBreakdown();
 
     const packets = state.entries.filter(e => e.status === 'packet');
-    const packetAmt = packets.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+    const packetAmt = packets.reduce((s, e) => s + getEntryDue(e), 0);
     document.getElementById('kpiPacketAmt').textContent = `₹${packetAmt.toLocaleString('en-IN')}`;
     document.getElementById('kpiPacketCount').textContent = `${packets.length} पैकेट →`;
 
-    const udharList = state.entries.filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0);
-    const udharAmt = udharList.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+    const udharList = state.entries.filter(e => getEntryDue(e) > 0);
+    const udharAmt = udharList.reduce((s, e) => s + getEntryDue(e), 0);
     document.getElementById('kpiUdharAmt').textContent = `₹${udharAmt.toLocaleString('en-IN')}`;
     document.getElementById('kpiUdharCount').textContent = `${udharList.length} ग्राहक →`;
+
+    const pDiscountEntries = pEntries.filter(e => parseNum(e.discount, 0) > 0);
+    const pDiscountAmt = pDiscountEntries.reduce((s, e) => s + parseNum(e.discount, 0), 0);
+    const kDiscTot = document.getElementById('kpiDiscountTotal');
+    const kDiscCnt = document.getElementById('kpiDiscountCount');
+    if (kDiscTot) kDiscTot.textContent = `₹${pDiscountAmt.toLocaleString('en-IN')}`;
+    if (kDiscCnt) kDiscCnt.textContent = `${pDiscountEntries.length} बिल • अलग हिसाब देखने के लिए टैप करें`;
 
     const silverWt = pEntries.reduce((s, e) => s + (e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0), 0);
     const silverAmt = pEntries.reduce((s, e) => s + getEntrySilverAmount(e), 0);
@@ -2647,6 +2709,10 @@
       e.stopPropagation();
       openPacketModal();
     });
+    document.getElementById('kpiDiscountCard')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      openDiscountModal();
+    });
     document.getElementById('btnTopBackup')?.addEventListener('click', () => openModal('backupModal'));
     document.getElementById('btnTopAdmin')?.addEventListener('click', openAdminModal);
     document.getElementById('btnSettingsAdmin')?.addEventListener('click', openAdminModal);
@@ -2709,6 +2775,29 @@
       });
     });
 
+    document.getElementById('eLockOldDate')?.addEventListener('change', () => {
+      const chk = document.getElementById('eLockOldDate');
+      const dInp = document.getElementById('eDate');
+      if (chk && chk.checked) {
+        state.lockedEntryDate = (dInp && dInp.value) ? dInp.value : todayStr();
+        toast(`📌 तारीख लॉक हो गई: ${state.lockedEntryDate}`);
+      } else {
+        state.lockedEntryDate = '';
+        if (dInp && !document.getElementById('eEditId')?.value) dInp.value = todayStr();
+        toast('🔓 तारीख लॉक हटा दिया गया');
+      }
+      saveState();
+      syncOldDateLockUI();
+    });
+    document.getElementById('eDate')?.addEventListener('change', () => {
+      const chk = document.getElementById('eLockOldDate');
+      const dInp = document.getElementById('eDate');
+      if (chk && chk.checked && dInp && dInp.value && !document.getElementById('eEditId')?.value) {
+        state.lockedEntryDate = dInp.value;
+        saveState();
+        syncOldDateLockUI();
+      }
+    });
     document.getElementById('eName')?.addEventListener('input', renderCustomerSuggestChips);
     document.getElementById('eName')?.addEventListener('focus', renderCustomerSuggestChips);
     document.getElementById('eItem')?.addEventListener('input', renderWorkSuggestionChips);
@@ -3118,10 +3207,43 @@
     openModal('packetModal');
   }
 
-  
+  function openDiscountModal() {
+    const box = document.getElementById('discountQuickList');
+    const totEl = document.getElementById('discountModalTotal');
+    const subEl = document.getElementById('discountModalSub');
+    if (!box) return;
+    const discList = state.entries
+      .filter(e => parseNum(e.discount, 0) > 0)
+      .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (Number(b.id) - Number(a.id)));
+    const totalDisc = discList.reduce((s, e) => s + parseNum(e.discount, 0), 0);
+    if (totEl) totEl.textContent = `₹${totalDisc.toLocaleString('en-IN')}`;
+    if (subEl) subEl.textContent = `${discList.length} बिल में छूट दी गई`;
+    if (!discList.length) {
+      box.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">अभी किसी बिल में छूट दर्ज नहीं है</div>';
+      openModal('discountModal');
+      return;
+    }
+    box.innerHTML = discList.map(e => {
+      const discAmt = parseNum(e.discount, 0);
+      return `<div class="entry-item" data-entry-id="${escHtml(String(e.id))}">
+        <div class="entry-head">
+          <div>
+            <div style="font-weight:900;font-size:14px;">🏷️ ${escHtml(e.name)} <span style="font-size:11px;color:var(--muted);">(${escHtml(e.date || '')})</span></div>
+            <div style="font-size:12px;color:var(--muted);">${escHtml(e.item || '')} • बिल: ₹${parseNum(e.total, 0).toLocaleString('en-IN')} • जमा: ₹${parseNum(e.paid, 0).toLocaleString('en-IN')}</div>
+            <div style="margin-top:4px;"><span class="badge" style="background:var(--blue-soft);color:var(--blue);">छूट / छोड़ा पैसा: ₹${discAmt.toLocaleString('en-IN')}</span></div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            <button type="button" class="btn-blue" data-action="edit" data-id="${escHtml(String(e.id))}">✏️ एडिट</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    openModal('discountModal');
+  }
+
   function runSmartUdharAlert() {
-    const dueList = state.entries.filter(e => (parseNum(e.total, 0) - parseNum(e.paid, 0)) > 0);
-    const totalDue = dueList.reduce((s, e) => s + Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0)), 0);
+    const dueList = state.entries.filter(e => getEntryDue(e) > 0);
+    const totalDue = dueList.reduce((s, e) => s + getEntryDue(e), 0);
     const st = document.getElementById('smartFeatureStatus');
     if (st) {
       st.innerHTML = dueList.length
@@ -3146,7 +3268,8 @@
 
   loadState();
   initShortcutIconManifest();
-  document.getElementById('eDate').value = todayStr();
+  document.getElementById('eDate').value = state.lockedEntryDate || todayStr();
+  syncOldDateLockUI();
   document.getElementById('expDate').value = todayStr();
   document.getElementById('customFilterDate').value = todayStr();
   document.getElementById('eRate').value = state.rate;
