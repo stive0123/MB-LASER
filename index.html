@@ -1235,6 +1235,15 @@
     return Math.max(0, parseNum(e.total, 0) - parseNum(e.paid, 0) - parseNum(e.discount, 0));
   }
 
+  function recalcSilverStock() {
+    const totalPurchased = (state.silverPurchases || []).reduce((s, p) => s + parseNum(p.grams, 0), 0);
+    const totalUsed = (state.entries || []).reduce((s, e) => s + (e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0), 0);
+    if ((state.silverPurchases || []).length > 0 || parseNum(state.silverStock, 0) <= 0) {
+      state.silverStock = +(totalPurchased - totalUsed).toFixed(2);
+    }
+    return state.silverStock;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
@@ -1271,6 +1280,7 @@
         }
       });
     }
+    recalcSilverStock();
   }
 
   function saveState() {
@@ -1590,11 +1600,7 @@
     if (editId) {
       const target = state.entries.find(e => String(e.id) === editId);
       if (target) {
-        const oldWt = target.metal === 'silver_own' ? parseNum(target.weight, 0) : 0;
-        const newWt = metalVal === 'silver_own' ? wtVal : 0;
-        if (oldWt - newWt !== 0) {
-          state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) + (oldWt - newWt)).toFixed(2));
-        }
+
         const prevPaid = parseNum(target.paid, 0);
         target.date = dateVal;
         target.name = name;
@@ -1617,6 +1623,7 @@
         target.status = statusVal;
         target.note = noteVal;
       }
+      recalcSilverStock();
       const savedId = target ? String(target.id) : editId;
       saveState();
       resetEntryForm();
@@ -1650,9 +1657,7 @@
       note: noteVal
     });
 
-    if (metalVal === 'silver_own' && wtVal > 0) {
-      state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) - wtVal).toFixed(2));
-    }
+    recalcSilverStock();
 
     saveState();
     resetEntryForm();
@@ -1675,12 +1680,9 @@
       return;
     }
     pendingDeleteEntryId = null;
-    const target = state.entries.find(e => String(e.id) === sid);
-    if (target && target.metal === 'silver_own' && parseNum(target.weight, 0) > 0) {
-      state.silverStock = +(parseNum(state.silverStock, 0) + parseNum(target.weight, 0)).toFixed(2);
-    }
     state.entries = state.entries.filter(e => String(e.id) !== sid);
     state.payments = state.payments.filter(p => String(p.entryId) !== sid);
+    recalcSilverStock();
     saveState();
     renderAll();
     toast('🗑️ एंट्री डिलीट हो गई');
@@ -2000,6 +2002,7 @@
     document.getElementById('sumActualSilverAmt').textContent = `₹${actualSilverAmt.toLocaleString('en-IN')}`;
     document.getElementById('sumExtraSilverAmt').textContent = `₹${extraSilverAmt.toLocaleString('en-IN')}`;
     document.getElementById('sumLabor').textContent = `₹${laborTot.toLocaleString('en-IN')}`;
+    recalcSilverStock();
     document.getElementById('sumStockLeft').textContent = `${parseNum(state.silverStock, 0).toFixed(2)} g`;
 
     const recent = [...state.entries]
@@ -2147,10 +2150,8 @@
     const count = batchParsedItems.length;
     batchParsedItems.forEach((item, idx) => {
       state.entries.push({ ...item, id: Date.now() + idx });
-      if (item.metal === 'silver_own' && item.weight > 0) {
-        state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) - item.weight).toFixed(2));
-      }
     });
+    recalcSilverStock();
     saveState();
     closeModal('voiceBatchModal');
     renderAll();
@@ -2341,6 +2342,7 @@
         if (Array.isArray(data.workCatalog) && data.workCatalog.length) {
           state.workCatalog = data.workCatalog;
         }
+        recalcSilverStock();
         saveState();
         renderAll();
         closeModal('backupModal');
@@ -2541,9 +2543,8 @@
   function deleteStockLog(logId) {
     const idx = state.silverPurchases.findIndex(x => String(x.id) === String(logId));
     if (idx === -1) return;
-    const removed = state.silverPurchases[idx];
-    state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) - parseNum(removed.grams, 0)).toFixed(2));
     state.silverPurchases.splice(idx, 1);
+    recalcSilverStock();
     saveState();
     renderSilverStockAdmin();
     renderAll();
@@ -2564,19 +2565,17 @@
     if (editingStockLogId) {
       const target = state.silverPurchases.find(x => String(x.id) === String(editingStockLogId));
       if (target) {
-        const oldG = parseNum(target.grams, 0);
         target.grams = delta;
         target.buyRate = buyRate;
         target.date = buyDate;
         target.note = buyNote;
-        state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) + (delta - oldG)).toFixed(2));
       }
       editingStockLogId = null;
       document.getElementById('btnUpdateSilverStock').textContent = '+ स्टॉक अपडेट करें';
     } else {
-      state.silverStock = Math.max(0, +(parseNum(state.silverStock, 0) + delta).toFixed(2));
       state.silverPurchases.push({ id: Date.now(), grams: delta, buyRate, date: buyDate, note: buyNote });
     }
+    recalcSilverStock();
 
     if (delta > 0 && buyRateInp > 0) {
       state.rate = buyRateInp;
