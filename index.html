@@ -1877,6 +1877,12 @@
         }
       });
     }
+    try {
+      const gSaved = localStorage.getItem('mb_laser_ganesh_photo_v1');
+      const lSaved = localStorage.getItem('mb_laser_laxmi_photo_v1');
+      if (gSaved) state.customKuberPhoto = gSaved;
+      if (lSaved) state.customLaxmiPhoto = lSaved;
+    } catch (_) {}
     recalcSilverStock();
   }
 
@@ -3314,22 +3320,49 @@
     )).join('');
   }
 
+  function compressBannerPhoto(file, onDone) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const rawUrl = String(e.target?.result || '');
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const size = 180;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          onDone(canvas.toDataURL('image/jpeg', 0.82));
+        } catch (_) {
+          onDone(rawUrl);
+        }
+      };
+      img.onerror = () => onDone(rawUrl);
+      img.src = rawUrl;
+    };
+    reader.readAsDataURL(file);
+  }
+
   function uploadKuberPhoto(ev) {
     const file = ev.target?.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      state.customKuberPhoto = String(e.target?.result || '');
+    compressBannerPhoto(file, (smallUrl) => {
+      state.customKuberPhoto = smallUrl;
+      try { localStorage.setItem('mb_laser_ganesh_photo_v1', smallUrl); } catch (_) {}
       saveState();
       renderKuberArt();
-      toast('🙏 श्री गणेश जी की फोटो लग गई');
-    };
-    reader.readAsDataURL(file);
+      toast('🙏 श्री गणेश जी की फोटो परमानेंट सेव हो गई');
+    });
     ev.target.value = '';
   }
 
   function resetKuberPhoto() {
     state.customKuberPhoto = '';
+    try { localStorage.removeItem('mb_laser_ganesh_photo_v1'); } catch (_) {}
     saveState();
     renderKuberArt();
     toast('🔄 श्री गणेश जी की डिफ़ॉल्ट फोटो सेट हो गई');
@@ -3338,19 +3371,19 @@
   function uploadLaxmiPhoto(ev) {
     const file = ev.target?.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      state.customLaxmiPhoto = String(e.target?.result || '');
+    compressBannerPhoto(file, (smallUrl) => {
+      state.customLaxmiPhoto = smallUrl;
+      try { localStorage.setItem('mb_laser_laxmi_photo_v1', smallUrl); } catch (_) {}
       saveState();
       renderKuberArt();
-      toast('🙏 मां लक्ष्मी जी की फोटो लग गई');
-    };
-    reader.readAsDataURL(file);
+      toast('🙏 मां लक्ष्मी जी की फोटो परमानेंट सेव हो गई');
+    });
     ev.target.value = '';
   }
 
   function resetLaxmiPhoto() {
     state.customLaxmiPhoto = '';
+    try { localStorage.removeItem('mb_laser_laxmi_photo_v1'); } catch (_) {}
     saveState();
     renderKuberArt();
     toast('🔄 मां लक्ष्मी जी की डिफ़ॉल्ट फोटो सेट हो गई');
