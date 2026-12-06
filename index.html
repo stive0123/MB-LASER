@@ -835,7 +835,7 @@
         </div>
         <div class="row-2" style="margin-bottom:6px;">
           <button type="button" id="btnSaveBackupJson" class="btn-gold">Backup (.JSON) Save</button>
-          <button type="button" id="btnSendBackupWaFile" class="btn-green">Backup WhatsApp Bhejein</button>
+          <button type="button" id="btnSendBackupWaFile" class="btn-green">📤 WA शेयर</button>
         </div>
         <div id="backupSaveInfo" style="font-size:11.5px; color:var(--green); margin-top:6px; font-weight:800; display:none;"></div>
       </div>
@@ -973,6 +973,12 @@
             <input type="password" id="newAdminPin" inputmode="numeric" placeholder="नया PIN">
             <button type="button" id="btnSaveNewPin" class="btn-outline">सेव</button>
           </div>
+        </div>
+
+        <div class="card" style="background:var(--red-soft); border-color:#fca5a5;">
+          <div style="font-weight:900; font-size:13.5px; color:var(--red); margin-bottom:4px;">⚠️ सारा डेटा साफ़ करें (Reset)</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">इससे आपकी सभी एंट्री, उधार, खर्चे, जमा और चांदी स्टॉक एक बार में डिलीट हो जाएंगे।</div>
+          <button type="button" id="btnClearAllData" class="btn-red" style="width:100%; padding:10px; font-size:13px;">🗑️ सारा डेटा डिलीट करें</button>
         </div>
       </div>
     </div>
@@ -2595,6 +2601,37 @@
     toast('✅ नया PIN सेव हो गया');
   }
 
+  let clearAllConfirmArmed = false;
+  function clearAllSavedData() {
+    const btn = document.getElementById('btnClearAllData');
+    if (!clearAllConfirmArmed) {
+      clearAllConfirmArmed = true;
+      if (btn) btn.textContent = '⚠️ पक्का? फिर दबाएं (सारा डेटा हटेगा)';
+      toast('⚠️ पक्का करने के लिए बटन फिर से दबाएं');
+      clearTimeout(window._mbClearAllTimer);
+      window._mbClearAllTimer = setTimeout(() => {
+        clearAllConfirmArmed = false;
+        if (btn) btn.textContent = '🗑️ सारा डेटा डिलीट करें';
+      }, 5000);
+      return;
+    }
+    clearAllConfirmArmed = false;
+    clearTimeout(window._mbClearAllTimer);
+    if (btn) btn.textContent = '🗑️ सारा डेटा डिलीट करें';
+
+    state.entries = [];
+    state.expenses = [];
+    state.payments = [];
+    state.silverStock = 0;
+    state.silverPurchases = [];
+    saveState();
+    renderSilverStockAdmin();
+    renderAll();
+    const pktBox = document.getElementById('adminPacketList');
+    if (pktBox) pktBox.innerHTML = '<div style="font-size:12px;color:var(--muted);">कोई पेंडिंग पैकेट नहीं है</div>';
+    toast('✅ सारा डेटा साफ़ हो गया');
+  }
+
   function openModal(id) {
     const m = document.getElementById(id);
     if (m) m.classList.add('open');
@@ -2742,6 +2779,7 @@
     document.getElementById('btnResetKuberPhoto')?.addEventListener('click', resetKuberPhoto);
     document.getElementById('btnUpdateSilverStock')?.addEventListener('click', updateSilverStock);
     document.getElementById('btnSaveNewPin')?.addEventListener('click', changeAdminPin);
+    document.getElementById('btnClearAllData')?.addEventListener('click', clearAllSavedData);
     document.getElementById('btnSubmitJama')?.addEventListener('click', submitJama);
 
     document.querySelectorAll('button[data-close-modal]').forEach(btn => {
@@ -2971,25 +3009,30 @@
   async function sendBackupViaWhatsAppOrShare() {
     const fileName = `MB_Laser_Backup_${todayStr()}.json`;
     const jsonStr = JSON.stringify(state, null, 2);
-    const f = new File([jsonStr], fileName, { type: 'application/json' });
     try {
-      if (navigator.share) {
-        if (navigator.canShare && navigator.canShare({ files: [f] })) {
-          await navigator.share({
-            title: `${state.shopTitle} Backup`,
-            text: `${state.shopTitle} Backup (${todayStr()})`,
-            files: [f]
-          });
-          toast('✅ बैकअप फ़ाइल WhatsApp शेयर में खुल गई');
-          return;
-        }
+      const f = new File([jsonStr], fileName, { type: 'application/json' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({
+          title: `${state.shopTitle} Backup`,
+          text: `${state.shopTitle} Backup (${todayStr()})`,
+          files: [f]
+        });
+        toast('✅ बैकअप फ़ाइल शेयर हो गई');
+        return;
       }
     } catch (err) {
       if (err && err.name === 'AbortError') return;
     }
     downloadJsonBackup();
-    toast('📥 फ़ाइल सेव हो गई — अब WhatsApp में अटैच करके भेज दें');
-    sendToWhatsAppSlot(1);
+    const rawPhone = state.wa1 || '';
+    const digits = String(rawPhone).replace(/\D/g, '');
+    const phone = digits.length === 10 ? `91${digits}` : digits;
+    const msg = `${state.shopTitle} Backup (${todayStr()}) — डाउनलोड फ़ोल्डर से ${fileName} अटैच करें।`;
+    const waDeepLink = phone
+      ? `whatsapp://send?phone=${phone}&text=${encodeURIComponent(msg)}`
+      : `whatsapp://send?text=${encodeURIComponent(msg)}`;
+    toast('📥 बैकअप सेव हो गया — WhatsApp खुल रहा है');
+    window.location.href = waDeepLink;
   }
 
   function bindSmoothSlide() {
