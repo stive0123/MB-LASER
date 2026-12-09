@@ -2318,10 +2318,12 @@
         const amt = parseNum(t.amount, 0);
         if (amt > 0) {
           const isDep = t.type === 'deposit';
+          const isRec = Boolean(t.isReconcile) || String(t.note || '').includes('गल्ला मिलान');
           allEvents.push({
             id: `c_${t.id}`, rawId: t.id, date: t.date || '', sortId: Number(t.id) || 0,
             type: isDep ? 'deposit' : 'withdrawal',
-            label: isDep ? 'Cash Deposit' : 'Cash Withdrawal',
+            isReconcile: isRec,
+            label: isRec ? 'गल्ला मिलान (Adjustment)' : (isDep ? 'Cash Deposit' : 'Cash Withdrawal'),
             desc: t.note || (isDep ? 'गल्ले में जमा' : 'गल्ले से निकासी'),
             inAmt: isDep ? amt : 0,
             outAmt: isDep ? 0 : amt
@@ -2345,10 +2347,15 @@
         if (beforeStart) {
           openingForPeriod += delta;
         } else if (inRange) {
-          if (ev.type === 'cash_in' || ev.type === 'udhar_in') periodCashIn += ev.inAmt;
-          else if (ev.type === 'expense') periodExpense += ev.outAmt;
-          else if (ev.type === 'deposit') periodDeposit += ev.inAmt;
-          else if (ev.type === 'withdrawal') periodWithdrawal += ev.outAmt;
+          if (ev.isReconcile) {
+            // Reconciliation adjusts Opening/Running Galla without showing fake minus on Today's Net Cash
+            openingForPeriod += delta;
+          } else {
+            if (ev.type === 'cash_in' || ev.type === 'udhar_in') periodCashIn += ev.inAmt;
+            else if (ev.type === 'expense') periodExpense += ev.outAmt;
+            else if (ev.type === 'deposit') periodDeposit += ev.inAmt;
+            else if (ev.type === 'withdrawal') periodWithdrawal += ev.outAmt;
+          }
           periodRows.push({ ...ev, runningBalance: runningAll });
         }
       });
@@ -3445,6 +3452,7 @@
       id: Date.now(),
       date: todayStr(),
       type: isDep ? 'deposit' : 'withdrawal',
+      isReconcile: true,
       amount: amt,
       note: isDep ? `गल्ला मिलान जमा (लक्ष्य ₹${target})` : `गल्ला मिलान निकासी / पुरानी निकासी (लक्ष्य ₹${target})`
     });
