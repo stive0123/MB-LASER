@@ -2470,35 +2470,53 @@
         }
       });
 
-      // 2. Duplicate Payments
+      // 2. Smart Duplicate Payments (Ignore orphaned payments whose bill was deleted; only flag if saved within 5 mins)
+      const validEntryIds = new Set((state.entries || []).map(e => String(e.id)));
       const payMap = new Map();
       (state.payments || []).forEach(p => {
-        const key = `${p.entryId}|${p.date || ''}|${parseNum(p.amount, 0)}`;
-        if (payMap.has(key)) {
+        if (!validEntryIds.has(String(p.entryId))) {
           pushIssue({
-            level: 'err', cat: 'Duplicate Payment',
-            title: `डुप्लीकेट भुगतान: ${p.custName || 'ग्राहक'} (${p.date})`,
-            detail: `एक ही तारीख में ₹${parseNum(p.amount, 0).toLocaleString('en-IN')} का भुगतान दो बार दर्ज है।`,
-            fixType: 'edit_entry', targetId: String(p.entryId)
+            level: 'warn', cat: 'पुराना/अनाथ Payment (बिल नहीं है)',
+            title: `बिल डिलीट हो चुका है पर पेमेंट पड़ा है: ${p.custName || 'ग्राहक'} (${p.date})`,
+            detail: `₹${parseNum(p.amount, 0).toLocaleString('en-IN')} का यह पेमेंट किसी डिलीट हुए बिल का बचा हुआ रिकॉर्ड है। इसे हटाने के लिए "सुधारें" दबाएं।`,
+            fixType: 'del_orphan_payment', targetId: String(p.id)
           });
+          return;
+        }
+        const key = `${p.entryId}|${p.date || ''}|${parseNum(p.amount, 0)}`;
+        const prevP = payMap.get(key);
+        if (prevP) {
+          const timeDiffMs = Math.abs(Number(p.id || 0) - Number(prevP.id || 0));
+          if (timeDiffMs < 5 * 60 * 1000) {
+            pushIssue({
+              level: 'warn', cat: 'संभावित Duplicate Payment',
+              title: `एकदम एक जैसा भुगतान (5 मिनट के अंदर): ${p.custName || 'ग्राहक'} (${p.date})`,
+              detail: `₹${parseNum(p.amount, 0).toLocaleString('en-IN')} दो बार जमा हुआ है। अगर सही है तो "सही है" दबाएं।`,
+              fixType: 'edit_entry', targetId: String(p.entryId)
+            });
+          }
         } else {
-          payMap.set(key, p.id);
+          payMap.set(key, p);
         }
       });
 
-      // 3. Duplicate Expenses
+      // 3. Smart Duplicate Expenses (Same person can have ₹50 tea morning & evening! Only flag if saved within 5 mins)
       const expMap = new Map();
       (state.expenses || []).forEach(x => {
-        const key = `${x.date || ''}|${parseNum(x.amount, 0)}|${(x.desc || '').trim().toLowerCase()}`;
-        if (expMap.has(key)) {
-          pushIssue({
-            level: 'warn', cat: 'Duplicate Expense',
-            title: `डुप्लीकेट खर्चा: ${x.desc} (${x.date})`,
-            detail: `₹${parseNum(x.amount, 0).toLocaleString('en-IN')} (${x.person || 'दुकान'}) का खर्चा दो बार दर्ज है।`,
-            fixType: 'goto_expense', targetId: String(x.id)
-          });
+        const key = `${x.date || ''}|${parseNum(x.amount, 0)}|${(x.desc || '').trim().toLowerCase()}|${(x.person || '').trim().toLowerCase()}`;
+        const prevX = expMap.get(key);
+        if (prevX) {
+          const timeDiffMs = Math.abs(Number(x.id || 0) - Number(prevX.id || 0));
+          if (timeDiffMs < 5 * 60 * 1000) {
+            pushIssue({
+              level: 'warn', cat: 'संभावित Duplicate Expense',
+              title: `एकदम एक जैसा खर्चा (5 मिनट के अंदर): ${x.desc} (${x.date})`,
+              detail: `₹${parseNum(x.amount, 0).toLocaleString('en-IN')} (${x.person || 'दुकान'}) दो बार दर्ज हुआ है। अगर सही है तो "सही है" दबाएं।`,
+              fixType: 'goto_expense', targetId: String(x.id)
+            });
+          }
         } else {
-          expMap.set(key, x.id);
+          expMap.set(key, x);
         }
       });
 
@@ -3530,6 +3548,15 @@ Closing Balance: ₹${cl.periodClosing}`, '');
     } else if (fixType === 'goto_expense') {
       switchTab(3);
       toast('💸 कृपया खर्चा लिस्ट में जाकर सुधार करें');
+    } else if (fixType === 'del_orphan_payment' && targetId) {
+      const target = (state.payments || []).find(p => String(p.id) === String(targetId));
+      state.payments = (state.payments || []).filter(p => String(p.id) !== String(targetId));
+      if (target) {
+        logAudit('DELETE', 'Orphan Payment', target.custName || 'ग्राहक', `₹${target.amount}`, 'DELETED', `ता. ${target.date} • डिलीट हुए बिल का बचा पेमेंट हटाया गया`);
+      }
+      if (!saveState()) return;
+      renderAll();
+      toast('🗑️ पुराना बचा हुआ पेमेंट हट गया');
     } else if (fixType === 'open_cash_ledger') {
       openCashLedgerModal();
     }
