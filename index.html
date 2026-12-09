@@ -869,6 +869,26 @@
   body[data-ui-arch="arch-split-ribbon"] .period-bar { border-radius: 999px; padding: 4px; }
   body[data-ui-arch="arch-split-ribbon"] .period-btn { border-radius: 999px; }
 
+
+  /* =========================================================
+     ERP ACCOUNTING, CASH LEDGER, AUDIT & REPORT STYLES
+     ========================================================= */
+  .period-bar { flex-wrap: nowrap; overflow-x: auto; gap: 4px; }
+  .period-btn { white-space: nowrap; font-size: 11.5px; padding: 7px 6px; }
+  .quick-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  @media (max-width: 420px) { .quick-3 { grid-template-columns: 1fr; } }
+  .ledger-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .ledger-table th, .ledger-table td { border: 1px solid var(--border); padding: 6px 5px; text-align: left; }
+  .ledger-table th { background: var(--surface); font-weight: 800; color: var(--text); }
+  .audit-card { border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; border: 1.5px solid var(--border); background: var(--card); }
+  .audit-card.err { border-color: #f87171; background: var(--red-soft); }
+  .audit-card.warn { border-color: #fbbf24; background: var(--accent-soft); }
+  .audit-card.ok { border-color: #34d399; background: var(--green-soft); }
+  .erp-kpi-summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .erp-kpi-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 12px; }
+  .erp-kpi-mini b { font-size: 14px; display: block; margin-top: 2px; }
+  .audit-badge-count { background: var(--red); color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 10px; font-weight: 900; margin-left: 3px; }
+
 </style>
 </head>
 <body data-theme="classic" data-look="card-modern">
@@ -938,7 +958,8 @@
 
       <div class="period-bar">
         <button type="button" class="period-btn active" data-period="today">Today</button>
-        <button type="button" class="period-btn" data-period="month">Month</button>
+        <button type="button" class="period-btn" data-period="week">Weekly</button>
+        <button type="button" class="period-btn" data-period="month">Monthly</button>
         <button type="button" class="period-btn" data-period="date">Pick Date</button>
         <button type="button" class="period-btn" data-period="all">All Time</button>
       </div>
@@ -948,13 +969,19 @@
 
       <div id="w-gallaHero" class="galla-card">
         <div class="galla-top">
-          <span class="galla-label">गल्ले में नकद (टैप करें विवरण देखें)</span>
+          <span class="galla-label" id="gallaHeroTitle">💰 इस अवधि का नेट कैश (टैप करें Cash Ledger)</span>
           <span class="galla-tag" id="periodBadge">आज का</span>
         </div>
         <div class="galla-amt" id="gallaNet">₹0</div>
+        <div style="font-size:11.5px; color:#fde68a; margin-bottom:7px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span>कुल गल्ला (Running): <b id="gallaTotalRunning">₹0</b></span>
+          <span>Opening: <b id="gallaOpening">₹0</b></span>
+          <span id="gallaReconcileStatus">वास्तविक गल्ला (₹12,500) मिलान</span>
+        </div>
         <div class="galla-foot">
-          <span style="color:#6ee7b7;">पैसा आ गया: <b id="gallaIn">₹0</b></span>
-          <span style="color:#fca5a5;">गल्ले से खर्चा: <b id="gallaOut">₹0</b></span>
+          <span style="color:#6ee7b7;">नकद प्राप्ति: <b id="gallaIn">₹0</b></span>
+          <span style="color:#fca5a5;">नकद खर्चा: <b id="gallaOut">₹0</b></span>
+          <span style="color:#93c5fd;">जमा/निकासी: <b id="gallaDepWith">₹0</b></span>
         </div>
       </div>
 
@@ -987,9 +1014,10 @@
         </div>
       </div>
 
-      <div id="w-quickActions" class="quick-2">
-        <button type="button" id="btnOpenBatchVoice" class="btn-gold">🎤 बोलकर एंट्री (Batch)</button>
-        <button type="button" id="btnOpenA4Report" class="btn-dark" style="border-radius:12px;">📄 A4 रिपोर्ट / PDF</button>
+      <div id="w-quickActions" class="quick-3">
+        <button type="button" id="btnOpenCashLedger" class="btn-gold" style="padding:10px 8px; font-size:12px;">💰 गल्ला / Cash Ledger</button>
+        <button type="button" id="btnOpenA4Report" class="btn-dark" style="border-radius:12px; padding:10px 8px; font-size:12px;">📊 कमाई व A4 रिपोर्ट</button>
+        <button type="button" id="btnOpenSmartAudit" class="btn-outline" style="border-radius:12px; padding:10px 8px; font-size:12px; border-color:var(--accent);">🛡️ Smart Audit <span id="dashAuditBadge" class="audit-badge-count" style="display:none;">0</span></button>
       </div>
 
       <!-- 5 Main Summary Cards (Includes Total Expense Card) -->
@@ -1145,12 +1173,23 @@
       </div>
     </section>
 
-    <!-- TAB 2: उधार (Grouped by Customer Name) -->
+    <!-- TAB 2: उधार (Customer Udhar Report + Statement PDF/Print/WhatsApp) -->
     <section id="tab-2" class="tab-panel">
       <div id="notes-tab-2"></div>
       <div class="card" style="background:var(--red-soft); border-color:#fca5a5;">
-        <div style="font-size:12px; font-weight:800; color:var(--red);">कुल उधार बकाया (ग्राहक ग्रुप अनुसार)</div>
-        <div style="font-size:24px; font-weight:900; color:var(--red);" id="udharTabTotal">₹0</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div>
+            <div style="font-size:12px; font-weight:800; color:var(--red);">कुल उधार बकाया (<span id="udharPeriodLabel">सभी बकाया</span>)</div>
+            <div style="font-size:24px; font-weight:900; color:var(--red);" id="udharTabTotal">₹0</div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <select id="udharScopeMode" style="padding:5px 8px; font-size:11.5px;">
+              <option value="all">सभी बकाया (All Pending)</option>
+              <option value="period">चुनी हुई अवधि (Dashboard Filter)</option>
+            </select>
+            <button type="button" id="btnPrintAllUdharReport" class="btn-dark" style="padding:6px 9px; font-size:11px;">🖨️ कुल उधार रिपोर्ट PDF</button>
+          </div>
+        </div>
       </div>
       <div id="udharList"></div>
     </section>
@@ -1204,24 +1243,32 @@
       </div>
 
       <div class="card" style="padding:10px 12px;">
-        <div class="row-2">
+        <div class="row-3" style="margin-bottom:8px;">
           <div>
             <label style="font-size:11px; margin-bottom:3px;">ग्रुप करके देखें</label>
-            <select id="expGroupMode" style="padding:7px 10px; font-size:12.5px;">
-              <option value="category">🏪 जगह अनुसार (दुकान / बाहर)</option>
-              <option value="person">👤 नाम अनुसार (किसके नाम से)</option>
-              <option value="all">📅 सभी खर्चे (तारीख अनुसार)</option>
+            <select id="expGroupMode" style="padding:7px 8px; font-size:12px;">
+              <option value="person" selected>👤 व्यक्ति अनुसार</option>
+              <option value="category">🏪 दुकान / बाहर</option>
+              <option value="all">📅 तारीख अनुसार</option>
             </select>
           </div>
           <div>
-            <label style="font-size:11px; margin-bottom:3px;">फ़िल्टर</label>
-            <select id="expFilterCat" style="padding:7px 10px; font-size:12.5px;">
-              <option value="all">सभी (दुकान + बाहर)</option>
-              <option value="dukan">🏪 सिर्फ़ दुकान</option>
-              <option value="bahar">🚶 सिर्फ़ बाहर</option>
+            <label style="font-size:11px; margin-bottom:3px;">जगह फ़िल्टर</label>
+            <select id="expFilterCat" style="padding:7px 8px; font-size:12px;">
+              <option value="all">सभी</option>
+              <option value="dukan">🏪 दुकान</option>
+              <option value="bahar">🚶 बाहर</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; margin-bottom:3px;">अवधि (Date Filter)</label>
+            <select id="expPeriodScope" style="padding:7px 8px; font-size:12px;">
+              <option value="period">चुनी अवधि</option>
+              <option value="all">सभी (All Time)</option>
             </select>
           </div>
         </div>
+        <button type="button" id="btnPrintFullExpenseReport" class="btn-gold" style="width:100%; padding:8px; font-size:12px;">🖨️ पूरा Expense Report (व्यक्ति ग्रुप अनुसार PDF / Print)</button>
       </div>
 
       <div id="expenseList"></div>
@@ -1259,7 +1306,7 @@
         <div class="toggle-row"><span>🙏 श्री धन कुबेर जी दर्शन</span><label class="switch"><input type="checkbox" id="vis-kuberBanner" data-vis-key="kuberBanner"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>💰 गल्ले में नकद बॉक्स</span><label class="switch"><input type="checkbox" id="vis-gallaHero" data-vis-key="gallaHero"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>🥈 चांदी भाव पट्टी</span><label class="switch"><input type="checkbox" id="vis-silverRateBar" data-vis-key="silverRateBar"><span class="slider"></span></label></div>
-        <div class="toggle-row"><span>🎤 बोलकर एंट्री व A4 रिपोर्ट बटन</span><label class="switch"><input type="checkbox" id="vis-quickActions" data-vis-key="quickActions"><span class="slider"></span></label></div>
+        <div class="toggle-row"><span>💰 गल्ला, मुख्य रिपोर्ट व Smart Audit बटन</span><label class="switch"><input type="checkbox" id="vis-quickActions" data-vis-key="quickActions"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>📊 5 मुख्य कार्ड (कमाई, जमा, पैकेट, उधार, खर्चा)</span><label class="switch"><input type="checkbox" id="vis-kpiCards" data-vis-key="kpiCards"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>⚖️ चांदी व मजदूरी का अलग-अलग हिसाब</span><label class="switch"><input type="checkbox" id="vis-silverAvgCard" data-vis-key="silverAvgCard"><span class="slider"></span></label></div>
         <div class="toggle-row"><span>📋 हाल की एंट्री</span><label class="switch"><input type="checkbox" id="vis-recentEntries" data-vis-key="recentEntries"><span class="slider"></span></label></div>
@@ -1284,30 +1331,111 @@
     <button type="button" class="nav-item" data-nav-tab="5"><span class="nav-icon">⚙️</span><span>सेटिंग्स</span></button>
   </nav>
 
-  <!-- BATCH VOICE MODAL -->
-  <div id="voiceBatchModal" class="modal-backdrop" data-modal-id="voiceBatchModal">
-    <div class="modal-sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong>🎤 एडवांस बैच वॉइस एंट्री (4–12 ग्राहक एक साथ)</strong>
-        <button type="button" class="btn-outline" data-close-modal="voiceBatchModal">✕</button>
+  <!-- CASH LEDGER & RECONCILIATION MODAL -->
+  <div id="cashLedgerModal" class="modal-backdrop" data-modal-id="cashLedgerModal">
+    <div class="modal-sheet" style="max-width:860px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>💰 वास्तविक गल्ला (Cash Ledger & Reconciliation)</strong>
+        <button type="button" class="btn-outline" data-close-modal="cashLedgerModal">✕</button>
       </div>
-      <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
-        एक साथ कई ग्राहकों का नाम और वजन बोलें या लिखें (जैसे: <i>राहुल 4.5 ग्राम, सोनू 3ग्राम मजदूरी 400, दीपक 6.2 ग्राम, अमित 2.5ग्राम</i>) — चांदी भाव में +₹<span id="voiceExtraLabel">30</span> अपने आप जुड़ेगा।
+
+      <div class="erp-kpi-summary-grid">
+        <div class="erp-kpi-mini"><span>Opening Balance (अवधि शुरू)</span><b id="clOpeningVal">₹0</b></div>
+        <div class="erp-kpi-mini" style="background:var(--green-soft);"><span>नकद प्राप्ति (Cash + Udhar Jama)</span><b id="clCashInVal" style="color:var(--green);">₹0</b></div>
+        <div class="erp-kpi-mini" style="background:var(--red-soft);"><span>नकद खर्चा (Cash Expense)</span><b id="clExpenseVal" style="color:var(--red);">₹0</b></div>
+        <div class="erp-kpi-mini" style="background:var(--blue-soft);"><span>Deposit / Withdrawal</span><b id="clDepWithVal" style="color:var(--blue);">₹0 / ₹0</b></div>
+      </div>
+
+      <div class="card" style="background:var(--accent-soft); border-color:var(--accent); padding:10px 12px;">
+        <div style="font-weight:900; font-size:13px; color:var(--accent-text); margin-bottom:6px;">🎯 वास्तविक गल्ला मिलान व कारण (Why Cash Differs)</div>
+        <div style="font-size:12px; margin-bottom:6px;">
+          सिस्टम गल्ला (All-Time): <b id="clSystemClosing">₹0</b> | वास्तविक गल्ला: <b id="clActualTargetDisp">₹12,500</b> | अंतर: <b id="clDiffDisp">₹0</b>
+        </div>
+        <div id="clDiffReasonBox" style="font-size:11.5px; background:var(--card); border:1px dashed var(--accent); border-radius:8px; padding:7px 9px; margin-bottom:8px; line-height:1.45;"></div>
+        <div class="row-3" style="margin-bottom:6px;">
+          <div><label style="font-size:11px;">Base Opening (₹)</label><input type="number" id="clBaseOpeningInput" placeholder="0" style="padding:7px 8px;"></div>
+          <div><label style="font-size:11px;">वास्तविक गल्ला (₹)</label><input type="number" id="clActualTargetInput" value="12500" style="padding:7px 8px;"></div>
+          <div style="display:flex; align-items:flex-end;"><button type="button" id="btnSaveCashOpeningTarget" class="btn-dark" style="width:100%; padding:8px;">💾 सेव</button></div>
+        </div>
+        <div class="row-2">
+          <button type="button" id="btnReconcileViaTxn" class="btn-gold" style="padding:8px; font-size:11.5px;">⚖️ अंतर को निकासी/जमा में डालकर मिलाएं</button>
+          <button type="button" id="btnReconcileCashToTarget" class="btn-outline" style="padding:8px; font-size:11.5px;">🔄 Opening Balance से मिलाएं</button>
+        </div>
+      </div>
+
+      <div class="card" style="padding:10px 12px;">
+        <div style="font-weight:900; font-size:13px; margin-bottom:6px;">➕ गल्ले में Cash Deposit / Cash Withdrawal लिखें</div>
+        <div class="row-3" style="margin-bottom:6px;">
+          <input type="date" id="clTxnDate" style="padding:7px 8px;">
+          <select id="clTxnType" style="padding:7px 8px;">
+            <option value="deposit">➕ Cash Deposit (गल्ले में डाला)</option>
+            <option value="withdrawal">➖ Cash Withdrawal (गल्ले से निकाला)</option>
+          </select>
+          <input type="number" id="clTxnAmt" placeholder="राशि ₹" style="padding:7px 8px;">
+        </div>
+        <div class="row-2">
+          <input type="text" id="clTxnNote" placeholder="विवरण (जैसे: घर से डाला / बैंक जमा)" style="padding:7px 8px;">
+          <button type="button" id="btnAddCashTxn" class="btn-green">➕ लेजर में जोड़ें</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong style="font-size:13px;">📒 Cash Ledger Running Balance (<span id="clPeriodTag">आज का</span>)</strong>
+        <button type="button" id="btnPrintCashLedger" class="btn-outline" style="padding:5px 9px; font-size:11px;">🖨️ PDF / Print</button>
+      </div>
+      <div style="overflow-x:auto; max-height:280px; overflow-y:auto;">
+        <table class="ledger-table">
+          <thead><tr><th>तारीख</th><th>विवरण</th><th>प्रकार</th><th>जमा (+)</th><th>निकासी (-)</th><th>Running Balance</th><th></th></tr></thead>
+          <tbody id="cashLedgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SMART AUDIT & AUDIT HISTORY MODAL -->
+  <div id="smartAuditModal" class="modal-backdrop" data-modal-id="smartAuditModal">
+    <div class="modal-sheet" style="max-width:860px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong>🛡️ Smart Error Detection & Audit History</strong>
+        <button type="button" class="btn-outline" data-close-modal="smartAuditModal">✕</button>
+      </div>
+      <div class="ds-tabs">
+        <button type="button" class="ds-tab-btn active" data-audit-tab="errors">🔍 Smart Audit जाँच</button>
+        <button type="button" class="ds-tab-btn" data-audit-tab="history">📜 Audit History लॉग</button>
+      </div>
+
+      <div id="audit-panel-errors" class="ds-panel active">
+        <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+          सिस्टम अपने आप कोई डेटा डिलीट या नहीं बदलता। किसी भी सुधार के लिए पहले <b>Admin PIN</b> अनुमति ली जाएगी।
+        </div>
+        <div id="smartAuditSummaryBar" class="card" style="padding:10px 12px; margin-bottom:8px;"></div>
+        <div id="smartAuditList"></div>
+      </div>
+
+      <div id="audit-panel-history" class="ds-panel">
+        <div class="row-2" style="margin-bottom:8px;">
+          <input type="text" id="auditHistorySearch" placeholder="🔍 नाम, कार्रवाई या रकम खोजें...">
+          <button type="button" id="btnPrintAuditHistory" class="btn-outline">🖨️ Audit Log Print / PDF</button>
+        </div>
+        <div id="auditHistoryList" style="max-height:360px; overflow-y:auto;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT / STATEMENT PREVIEW MODAL (Used for Customer Udhar Statement & Group Expense PDF) -->
+  <div id="statementModal" class="modal-backdrop" data-modal-id="statementModal">
+    <div class="modal-sheet" style="max-width:880px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong id="statementModalTitle">📄 स्टेटमेंट / रिपोर्ट</strong>
+        <button type="button" class="btn-outline" data-close-modal="statementModal">✕</button>
       </div>
       <div class="row-2" style="margin-bottom:8px;">
-        <button type="button" id="micBatchBtn" class="btn-gold">🎙️ माइक से बोलें</button>
-        <button type="button" id="btnParseBatch" class="btn-outline">🔍 लिस्ट तैयार करें</button>
+        <button type="button" id="btnPrintStatement" class="btn-gold" style="padding:10px;">🖨️ PDF / Print करें</button>
+        <button type="button" id="btnShareStatementWa" class="btn-green" style="padding:10px;">💬 WhatsApp पर भेजें</button>
       </div>
-      <div class="form-group">
-        <label>तारीख (सभी एंट्री के लिए)</label>
-        <input type="date" id="voiceBatchDate">
+      <div class="a4-paper-wrap">
+        <div id="statementPreviewSheet" class="a4-sheet"></div>
       </div>
-      <div class="form-group">
-        <label>बोला / लिखा हुआ टेक्स्ट (4 से 12+ ग्राहक):</label>
-        <textarea id="voiceBatchRaw" rows="3" placeholder="जैसे: राहुल 5 ग्राम, सोनू 3.2ग्राम मजदूरी 500, दीपक 4 ग्राम..."></textarea>
-      </div>
-      <div id="voiceBatchPreviewList" style="margin-bottom:10px; max-height:220px; overflow-y:auto;"></div>
-      <button type="button" id="btnSaveBatchVoice" class="btn-green" style="width:100%; font-size:14px; padding:12px;">✅ सभी पहचानी गई एंट्री एक साथ सेव करें</button>
     </div>
   </div>
 
@@ -1315,10 +1443,18 @@
   <div id="a4ReportModal" class="modal-backdrop" data-modal-id="a4ReportModal">
     <div class="modal-sheet">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong>📄 A4 साइज हिसाब रिपोर्ट (चांदी व मजदूरी अलग-अलग योग)</strong>
+        <strong>📊 मुख्य कमाई रिपोर्ट व A4 लेजर (Central Filter Synced)</strong>
         <button type="button" class="btn-outline" data-close-modal="a4ReportModal">✕</button>
       </div>
-      <div class="row-2" style="margin-bottom:8px;">
+      <div class="row-3" style="margin-bottom:8px;">
+        <select id="a4PeriodSelect">
+          <option value="sync">🔗 Dashboard अवधि के अनुसार</option>
+          <option value="today">Today (आज)</option>
+          <option value="week">Weekly (इस सप्ताह)</option>
+          <option value="month">Monthly (इस महीने)</option>
+          <option value="all">All Time (कुल)</option>
+          <option value="custom">📅 कस्टम तारीख (From - To)</option>
+        </select>
         <input type="date" id="a4FromDate">
         <input type="date" id="a4ToDate">
       </div>
@@ -1762,6 +1898,11 @@
     workCatalog: DEFAULT_WORKS.map(w => ({ ...w })),
     customWorkItems: [],
     customTabNotes: [],
+    cashOpeningBalance: 0,
+    actualCashTarget: 12500,
+    cashTxns: [],
+    auditLogs: [],
+    ignoredAuditKeys: [],
     entries: [],
     expenses: [],
     payments: [],
@@ -1782,9 +1923,8 @@
   let userDismissedCashBox = false;
   let pendingDeleteEntryId = null;
   let editingWorkCatalogId = null;
-  let batchParsedItems = [];
-  let batchRecognizer = null;
-  let batchListening = false;
+  let currentStatementWaText = '';
+  let currentStatementWaPhone = '';
 
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -1862,6 +2002,11 @@
     state.markup = parseNum(state.markup, 30);
     state.silverStock = parseNum(state.silverStock, 0);
     state.entries = normalizeEntries(state.entries);
+    state.cashOpeningBalance = parseNum(state.cashOpeningBalance, 0);
+    state.actualCashTarget = parseNum(state.actualCashTarget, 12500);
+    state.cashTxns = Array.isArray(state.cashTxns) ? state.cashTxns : [];
+    state.auditLogs = Array.isArray(state.auditLogs) ? state.auditLogs : [];
+    state.ignoredAuditKeys = Array.isArray(state.ignoredAuditKeys) ? state.ignoredAuditKeys : [];
     state.expenses = Array.isArray(state.expenses) ? state.expenses : [];
     state.payments = Array.isArray(state.payments) ? state.payments : [];
     state.silverPurchases = Array.isArray(state.silverPurchases) ? state.silverPurchases : [];
@@ -1886,13 +2031,36 @@
     recalcSilverStock();
   }
 
+  function logAudit(action, target, name, oldVal, newVal, detail) {
+    if (!Array.isArray(state.auditLogs)) state.auditLogs = [];
+    state.auditLogs.unshift({
+      id: Date.now() + Math.floor(Math.random() * 999),
+      at: new Date().toLocaleString('en-IN'),
+      action: String(action || 'UPDATE'),
+      target: String(target || 'System'),
+      name: String(name || ''),
+      oldVal: oldVal !== undefined && oldVal !== null ? String(oldVal) : '-',
+      newVal: newVal !== undefined && newVal !== null ? String(newVal) : '-',
+      detail: String(detail || '')
+    });
+    if (state.auditLogs.length > 500) state.auditLogs.length = 500;
+  }
+
   function saveState() {
     try {
       const serialized = JSON.stringify(state);
       localStorage.setItem(STORAGE_KEY, serialized);
-      localStorage.setItem(LEGACY_KEY, serialized);
+      try { localStorage.setItem(LEGACY_KEY, serialized); } catch (_) {}
+      const verify = localStorage.getItem(STORAGE_KEY);
+      if (!verify || verify.length < 10) {
+        toast('❌ सेव सत्यापित नहीं हुआ! कृपया स्टोरेज चेक करें');
+        return false;
+      }
+      return true;
     } catch (err) {
-      console.warn('Error saving state:', err);
+      console.error('Error saving state:', err);
+      toast('❌ डेटा सेव फ़ेल! ब्राउज़र स्टोरेज भरा या बंद है — तुरंत Backup लें');
+      return false;
     }
   }
 
@@ -2018,6 +2186,400 @@
     renderWorkSuggestionChips();
   }
 
+  /* =========================================================
+     CENTRAL ACCOUNTING ENGINE (Single Source of Truth)
+     ========================================================= */
+  const AccountingEngine = {
+    getWeekStartStr(refDateStr) {
+      const parts = (refDateStr || todayStr()).split('-').map(Number);
+      const dt = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+      const day = dt.getDay(); // 0=Sun, 1=Mon
+      const diff = (day === 0 ? -6 : 1 - day);
+      dt.setDate(dt.getDate() + diff);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    },
+
+    getPeriodBounds(period, customDate) {
+      const t = todayStr();
+      const p = period || currentFilter || 'today';
+      if (p === 'today') return { start: t, end: t, label: `आज का (${t})` };
+      if (p === 'week') {
+        const ws = this.getWeekStartStr(t);
+        return { start: ws, end: t, label: `इस सप्ताह (${ws} से ${t})` };
+      }
+      if (p === 'month') {
+        const ym = t.slice(0, 7);
+        return { start: `${ym}-01`, end: `${ym}-31`, label: `इस महीने का (${ym})` };
+      }
+      if (p === 'date') {
+        const picked = customDate || document.getElementById('customFilterDate')?.value || t;
+        return { start: picked, end: picked, label: `चुनी तारीख (${picked})` };
+      }
+      return { start: '', end: '', label: 'अब तक का कुल (All Time)' };
+    },
+
+    isDateInRange(dateStr, start, end) {
+      if (!dateStr) return false;
+      const d = String(dateStr).slice(0, 10);
+      if (start && d < start) return false;
+      if (end && d > end) return false;
+      return true;
+    },
+
+    isDateInPeriod(dateStr, period, customDate) {
+      const b = this.getPeriodBounds(period, customDate);
+      return this.isDateInRange(dateStr, b.start, b.end);
+    },
+
+    getCashInList(start, end) {
+      const list = [];
+      (state.entries || []).forEach(e => {
+        const initPaid = parseNum(e.initialPaid !== undefined ? e.initialPaid : e.paid, 0);
+        if (initPaid > 0 && this.isDateInRange(e.date, start, end)) {
+          list.push({
+            id: `init_${e.id}`,
+            name: e.name || 'ग्राहक',
+            payDate: e.date,
+            amount: initPaid,
+            type: 'cash_in',
+            tag: `नकद बिल जमा (ता. ${e.date})`
+          });
+        }
+      });
+      (state.payments || []).forEach(p => {
+        const amt = parseNum(p.amount, 0);
+        if (amt > 0 && this.isDateInRange(p.date, start, end)) {
+          const parent = (state.entries || []).find(e => String(e.id) === String(p.entryId));
+          list.push({
+            id: `pay_${p.id}`,
+            name: parent ? parent.name : (p.custName || 'ग्राहक'),
+            payDate: p.date,
+            amount: amt,
+            type: 'udhar_in',
+            tag: parent ? `उधार/पैकेट जमा (बिल ता. ${parent.date})` : 'उधार जमा'
+          });
+        }
+      });
+      return list;
+    },
+
+    computeCashLedger(period, customDate) {
+      const bounds = this.getPeriodBounds(period, customDate);
+      const allEvents = [];
+      (state.entries || []).forEach(e => {
+        const initPaid = parseNum(e.initialPaid !== undefined ? e.initialPaid : e.paid, 0);
+        if (initPaid > 0) {
+          allEvents.push({
+            id: `e_${e.id}`, rawId: null, date: e.date || '', sortId: Number(e.id) || 0,
+            type: 'cash_in', label: 'नकद प्राप्ति (बिल)', desc: `${e.name || 'ग्राहक'} — ${e.item || ''}`,
+            inAmt: initPaid, outAmt: 0
+          });
+        }
+      });
+      (state.payments || []).forEach(p => {
+        const amt = parseNum(p.amount, 0);
+        if (amt > 0) {
+          const parent = (state.entries || []).find(e => String(e.id) === String(p.entryId));
+          allEvents.push({
+            id: `p_${p.id}`, rawId: null, date: p.date || '', sortId: Number(p.id) || 0,
+            type: 'udhar_in', label: 'उधार जमा', desc: `${parent ? parent.name : (p.custName || 'ग्राहक')}`,
+            inAmt: amt, outAmt: 0
+          });
+        }
+      });
+      (state.expenses || []).forEach(x => {
+        const amt = parseNum(x.amount, 0);
+        if (amt > 0) {
+          allEvents.push({
+            id: `x_${x.id}`, rawId: null, date: x.date || '', sortId: Number(x.id) || 0,
+            type: 'expense', label: 'नकद खर्चा', desc: `${x.desc || 'खर्चा'} (${x.person || 'दुकान'})`,
+            inAmt: 0, outAmt: amt
+          });
+        }
+      });
+      (state.cashTxns || []).forEach(t => {
+        const amt = parseNum(t.amount, 0);
+        if (amt > 0) {
+          const isDep = t.type === 'deposit';
+          allEvents.push({
+            id: `c_${t.id}`, rawId: t.id, date: t.date || '', sortId: Number(t.id) || 0,
+            type: isDep ? 'deposit' : 'withdrawal',
+            label: isDep ? 'Cash Deposit' : 'Cash Withdrawal',
+            desc: t.note || (isDep ? 'गल्ले में जमा' : 'गल्ले से निकासी'),
+            inAmt: isDep ? amt : 0,
+            outAmt: isDep ? 0 : amt
+          });
+        }
+      });
+
+      allEvents.sort((a, b) => (a.date || '').localeCompare(b.date || '') || (a.sortId - b.sortId));
+
+      let baseOpening = parseNum(state.cashOpeningBalance, 0);
+      let runningAll = baseOpening;
+      let openingForPeriod = baseOpening;
+      let periodRows = [];
+      let periodCashIn = 0, periodExpense = 0, periodDeposit = 0, periodWithdrawal = 0;
+
+      allEvents.forEach(ev => {
+        const delta = ev.inAmt - ev.outAmt;
+        const beforeStart = bounds.start && ev.date && ev.date < bounds.start;
+        const inRange = this.isDateInRange(ev.date, bounds.start, bounds.end);
+        runningAll += delta;
+        if (beforeStart) {
+          openingForPeriod += delta;
+        } else if (inRange) {
+          if (ev.type === 'cash_in' || ev.type === 'udhar_in') periodCashIn += ev.inAmt;
+          else if (ev.type === 'expense') periodExpense += ev.outAmt;
+          else if (ev.type === 'deposit') periodDeposit += ev.inAmt;
+          else if (ev.type === 'withdrawal') periodWithdrawal += ev.outAmt;
+          periodRows.push({ ...ev, runningBalance: runningAll });
+        }
+      });
+
+      const periodNet = periodCashIn + periodDeposit - periodExpense - periodWithdrawal;
+      const periodClosing = openingForPeriod + periodNet;
+      const actualTarget = parseNum(state.actualCashTarget, 12500);
+      const reconcileDiff = actualTarget - runningAll;
+
+      const allCashIn = allEvents.filter(e => e.type === 'cash_in' || e.type === 'udhar_in').reduce((s, e) => s + e.inAmt, 0);
+      const allExpense = allEvents.filter(e => e.type === 'expense').reduce((s, e) => s + e.outAmt, 0);
+      const allDeposit = allEvents.filter(e => e.type === 'deposit').reduce((s, e) => s + e.inAmt, 0);
+      const allWithdrawal = allEvents.filter(e => e.type === 'withdrawal').reduce((s, e) => s + e.outAmt, 0);
+
+      return {
+        bounds,
+        baseOpening,
+        openingForPeriod,
+        periodCashIn,
+        periodExpense,
+        periodDeposit,
+        periodWithdrawal,
+        periodNet,
+        periodClosing,
+        currentSystemCash: runningAll,
+        actualTarget,
+        reconcileDiff,
+        allCashIn,
+        allExpense,
+        allDeposit,
+        allWithdrawal,
+        rows: periodRows
+      };
+    },
+
+    computePeriodMetrics(period, customDate, explicitStart, explicitEnd) {
+      const bounds = (explicitStart !== undefined || explicitEnd !== undefined)
+        ? { start: explicitStart || '', end: explicitEnd || '', label: `${explicitStart || 'शुरू'} से ${explicitEnd || 'आज'}` }
+        : this.getPeriodBounds(period, customDate);
+
+      const pEntries = (state.entries || []).filter(e => this.isDateInRange(e.date, bounds.start, bounds.end));
+      const pExpenses = (state.expenses || []).filter(x => this.isDateInRange(x.date, bounds.start, bounds.end));
+      const cashList = this.getCashInList(bounds.start, bounds.end);
+
+      const totalBillAmount = pEntries.reduce((s, e) => s + parseNum(e.total, 0), 0);
+      const actualCashReceived = cashList.reduce((s, c) => s + parseNum(c.amount, 0), 0);
+      const totalExpense = pExpenses.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+      const netEarningsAfterExpense = actualCashReceived - totalExpense;
+      const billedNetAfterExpense = totalBillAmount - totalExpense;
+
+      const silverWeight = pEntries.reduce((s, e) => s + (e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0), 0);
+      const silverAmount = pEntries.reduce((s, e) => s + getEntrySilverAmount(e), 0);
+      const actualSilverAmount = pEntries.reduce((s, e) => {
+        if (e.metal !== 'silver_own') return s;
+        return s + Math.round(parseNum(e.weight, 0) * parseNum(e.rate, state.rate));
+      }, 0);
+      const extraSilverAmount = pEntries.reduce((s, e) => {
+        if (e.metal !== 'silver_own') return s;
+        const ex = e.extra !== undefined ? parseNum(e.extra, 30) : parseNum(state.markup, 30);
+        return s + Math.round(parseNum(e.weight, 0) * ex);
+      }, 0);
+      const totalLabor = pEntries.reduce((s, e) => s + getEntryMajuriAmount(e), 0);
+
+      const pDiscountEntries = pEntries.filter(e => parseNum(e.discount, 0) > 0);
+      const totalDiscount = pDiscountEntries.reduce((s, e) => s + parseNum(e.discount, 0), 0);
+
+      const pUdharEntries = pEntries.filter(e => getEntryDue(e) > 0);
+      const periodUdharAmount = pUdharEntries.reduce((s, e) => s + getEntryDue(e), 0);
+
+      const pPacketEntries = pEntries.filter(e => e.status === 'packet');
+      const periodPacketAmount = pPacketEntries.reduce((s, e) => s + getEntryDue(e), 0);
+
+      const allUdharEntries = (state.entries || []).filter(e => getEntryDue(e) > 0);
+      const allTimeUdharAmount = allUdharEntries.reduce((s, e) => s + getEntryDue(e), 0);
+
+      return {
+        bounds,
+        pEntries,
+        pExpenses,
+        cashList,
+        billCount: pEntries.length,
+        totalBillAmount,
+        actualCashReceived,
+        totalExpense,
+        expenseCount: pExpenses.length,
+        netEarningsAfterExpense,
+        billedNetAfterExpense,
+        silverWeight,
+        silverAmount,
+        actualSilverAmount,
+        extraSilverAmount,
+        totalLabor,
+        discountCount: pDiscountEntries.length,
+        totalDiscount,
+        periodUdharCount: pUdharEntries.length,
+        periodUdharAmount,
+        periodPacketCount: pPacketEntries.length,
+        periodPacketAmount,
+        allTimeUdharCount: allUdharEntries.length,
+        allTimeUdharAmount
+      };
+    },
+
+    runSmartAudit() {
+      const issues = [];
+      const today = todayStr();
+
+      const ignoredSet = new Set(state.ignoredAuditKeys || []);
+      const pushIssue = (iss) => {
+        const iKey = `${iss.cat}|${iss.targetId}|${iss.title}`;
+        if (ignoredSet.has(iKey)) return;
+        issues.push({ ...iss, issueKey: iKey });
+      };
+
+      // 1. Smart Duplicate Bills (Same customer CAN visit twice in a day!
+      //    Only flag if Name + Date + Item + Weight + Total are ALL 100% identical AND saved within 5 minutes of each other)
+      const billListMap = new Map();
+      (state.entries || []).forEach(e => {
+        const key = `${(e.name || '').trim().toLowerCase()}|${e.date || ''}|${(e.item || '').trim().toLowerCase()}|${parseNum(e.total, 0)}|${parseNum(e.weight, 0)}`;
+        const prev = billListMap.get(key);
+        if (prev) {
+          const timeDiffMs = Math.abs(Number(e.id || 0) - Number(prev.id || 0));
+          if (timeDiffMs < 5 * 60 * 1000) {
+            pushIssue({
+              level: 'warn', cat: 'संभावित Duplicate Bill',
+              title: `एकदम एक जैसा बिल (5 मिनट के अंदर): ${e.name} (${e.date})`,
+              detail: `${e.item} • ₹${parseNum(e.total, 0).toLocaleString('en-IN')} (${e.weight}g) दो बार सेव हुआ है। अगर ग्राहक ने सच में 2 बार काम कराया है तो "सही है" दबाएं।`,
+              fixType: 'edit_entry', targetId: String(e.id)
+            });
+          }
+        } else {
+          billListMap.set(key, e);
+        }
+      });
+
+      // 2. Duplicate Payments
+      const payMap = new Map();
+      (state.payments || []).forEach(p => {
+        const key = `${p.entryId}|${p.date || ''}|${parseNum(p.amount, 0)}`;
+        if (payMap.has(key)) {
+          pushIssue({
+            level: 'err', cat: 'Duplicate Payment',
+            title: `डुप्लीकेट भुगतान: ${p.custName || 'ग्राहक'} (${p.date})`,
+            detail: `एक ही तारीख में ₹${parseNum(p.amount, 0).toLocaleString('en-IN')} का भुगतान दो बार दर्ज है।`,
+            fixType: 'edit_entry', targetId: String(p.entryId)
+          });
+        } else {
+          payMap.set(key, p.id);
+        }
+      });
+
+      // 3. Duplicate Expenses
+      const expMap = new Map();
+      (state.expenses || []).forEach(x => {
+        const key = `${x.date || ''}|${parseNum(x.amount, 0)}|${(x.desc || '').trim().toLowerCase()}`;
+        if (expMap.has(key)) {
+          pushIssue({
+            level: 'warn', cat: 'Duplicate Expense',
+            title: `डुप्लीकेट खर्चा: ${x.desc} (${x.date})`,
+            detail: `₹${parseNum(x.amount, 0).toLocaleString('en-IN')} (${x.person || 'दुकान'}) का खर्चा दो बार दर्ज है।`,
+            fixType: 'goto_expense', targetId: String(x.id)
+          });
+        } else {
+          expMap.set(key, x.id);
+        }
+      });
+
+      // 4, 5, 7, 8: Entry-level validations
+      (state.entries || []).forEach(e => {
+        const wt = parseNum(e.weight, 0);
+        const tot = parseNum(e.total, 0);
+        const paid = parseNum(e.paid, 0);
+        const disc = parseNum(e.discount, 0);
+        const sil = getEntrySilverAmount(e);
+        const lab = getEntryMajuriAmount(e);
+
+        if (!e.name || !String(e.name).trim() || !e.date || tot <= 0) {
+          pushIssue({
+            level: 'warn', cat: 'अधूरी एंट्री',
+            title: `अधूरा बिल: ${e.name || 'बिना नाम'} (${e.date || 'बिना तारीख'})`,
+            detail: `बिल की कुल रकम ₹${tot} या जरूरी जानकारी अधूरी है।`,
+            fixType: 'edit_entry', targetId: String(e.id)
+          });
+        }
+        if (wt < 0 || tot < 0 || paid < 0 || disc < 0) {
+          pushIssue({
+            level: 'err', cat: 'गलत वजन/रकम',
+            title: `नेगेटिव मान: ${e.name} (${e.date})`,
+            detail: `वजन (${wt}g) या राशि नेगेटिव दर्ज है।`,
+            fixType: 'edit_entry', targetId: String(e.id)
+          });
+        }
+        if (e.metal === 'silver_own' && wt > 0 && Math.abs((sil + lab) - tot) > 5) {
+          pushIssue({
+            level: 'warn', cat: 'वजन व रकम मिलान',
+            title: `बिल गणित अंतर: ${e.name} (${e.date})`,
+            detail: `चांदी (₹${sil}) + मजदूरी (₹${lab}) = ₹${sil + lab}, लेकिन बिल कुल ₹${tot} लिखा है।`,
+            fixType: 'edit_entry', targetId: String(e.id)
+          });
+        }
+        if (paid + disc > tot) {
+          pushIssue({
+            level: 'err', cat: 'Total/Paid/Discount मिलान',
+            title: `ज़्यादा जमा/छूट: ${e.name} (${e.date})`,
+            detail: `जमा (₹${paid}) + छूट (₹${disc}) = ₹${paid + disc}, जो कुल बिल (₹${tot}) से ज़्यादा है।`,
+            fixType: 'edit_entry', targetId: String(e.id)
+          });
+        }
+        if ((e.date && e.date > today) || tot > 50000 || wt > 500 || (tot > 0 && disc >= tot)) {
+          pushIssue({
+            level: 'warn', cat: 'संदिग्ध एंट्री',
+            title: `संदिग्ध बिल जाँचें: ${e.name} (${e.date})`,
+            detail: `राशि ₹${tot.toLocaleString('en-IN')}, वजन ${wt}g, छूट ₹${disc} — कृपया सत्यापित करें।`,
+            fixType: 'edit_entry', targetId: String(e.id)
+          });
+        }
+      });
+
+      // Expense incomplete check
+      (state.expenses || []).forEach(x => {
+        if (!x.desc || !String(x.desc).trim() || parseNum(x.amount, 0) <= 0 || !x.date) {
+          pushIssue({
+            level: 'warn', cat: 'अधूरा खर्चा',
+            title: `अधूरा खर्चा (${x.date || 'बिना तारीख'})`,
+            detail: `विवरण या राशि सही नहीं है।`,
+            fixType: 'goto_expense', targetId: String(x.id)
+          });
+        }
+      });
+
+      // 6. Cash Ledger vs Actual Cash reconciliation
+      const cl = this.computeCashLedger('all');
+      if (Math.round(cl.reconcileDiff) !== 0) {
+        pushIssue({
+          level: 'warn', cat: 'गल्ला मिलान अंतर',
+          title: `Cash Ledger और वास्तविक गल्ला (₹${cl.actualTarget.toLocaleString('en-IN')}) में अंतर`,
+          detail: `सिस्टम गल्ला: ₹${cl.currentSystemCash.toLocaleString('en-IN')} | अंतर: ₹${Math.abs(cl.reconcileDiff).toLocaleString('en-IN')} (${cl.reconcileDiff > 0 ? 'सिस्टम में कम' : 'सिस्टम में ज़्यादा'})।`,
+          fixType: 'open_cash_ledger', targetId: ''
+        });
+      }
+
+      return issues;
+    }
+  };
+
   function setPeriod(p, btn) {
     currentFilter = p;
     userDismissedCashBox = false;
@@ -2025,49 +2587,19 @@
     if (btn) btn.classList.add('active');
     const pickRow = document.getElementById('pickDateRow');
     if (pickRow) pickRow.style.display = p === 'date' ? 'block' : 'none';
-    const labels = { today: 'आज का', month: 'इस महीने का', date: 'चुनी तारीख', all: 'अब तक का कुल' };
-    document.getElementById('periodBadge').textContent = labels[p] || 'आज का';
+    const b = AccountingEngine.getPeriodBounds(p);
+    const badge = document.getElementById('periodBadge');
+    if (badge) badge.textContent = b.label;
     renderAll();
   }
 
   function matchesPeriod(d) {
-    if (!d) return false;
-    const t = todayStr();
-    if (currentFilter === 'today') return d === t;
-    if (currentFilter === 'month') return d.slice(0, 7) === t.slice(0, 7);
-    if (currentFilter === 'date') {
-      const picked = document.getElementById('customFilterDate')?.value || t;
-      return d === picked;
-    }
-    return true;
+    return AccountingEngine.isDateInPeriod(d, currentFilter);
   }
 
   function getCashInBreakdown() {
-    const list = [];
-    state.entries.forEach(e => {
-      const initPaid = parseNum(e.initialPaid !== undefined ? e.initialPaid : e.paid, 0);
-      if (initPaid > 0 && matchesPeriod(e.date)) {
-        list.push({
-          name: e.name || 'ग्राहक',
-          payDate: e.date,
-          amount: initPaid,
-          tag: `बिल ता. ${e.date} का जमा`
-        });
-      }
-    });
-    state.payments.forEach(p => {
-      const amt = parseNum(p.amount, 0);
-      if (amt > 0 && matchesPeriod(p.date)) {
-        const parent = state.entries.find(e => String(e.id) === String(p.entryId));
-        list.push({
-          name: parent ? parent.name : (p.custName || 'ग्राहक'),
-          payDate: p.date,
-          amount: amt,
-          tag: parent ? `बिल ता. ${parent.date} का उधार/पैकेट जमा` : 'उधार जमा'
-        });
-      }
-    });
-    return list;
+    const b = AccountingEngine.getPeriodBounds(currentFilter);
+    return AccountingEngine.getCashInList(b.start, b.end);
   }
 
   function toggleCashBreakdown() {
@@ -2232,7 +2764,8 @@
       }
       recalcSilverStock();
       const savedId = target ? String(target.id) : editId;
-      saveState();
+      logAudit('EDIT', 'Bill', name, `Old Paid ₹${prevPaid}`, `Total ₹${totalVal} / Paid ₹${paidVal} / Disc ₹${discVal}`, `ता. ${dateVal} • ${itemVal}`);
+      if (!saveState()) return;
       resetEntryForm();
       renderAll();
       toast('✅ एंट्री अपडेट हो गई');
@@ -2265,8 +2798,8 @@
     });
 
     recalcSilverStock();
-
-    saveState();
+    logAudit('ADD', 'Bill', name, '-', `Total ₹${totalVal} / Paid ₹${paidVal}`, `ता. ${dateVal} • ${itemVal} (${wtVal}g)`);
+    if (!saveState()) return;
     resetEntryForm();
     renderAll();
     toast('✅ नया बिल सेव हो गया');
@@ -2287,10 +2820,14 @@
       return;
     }
     pendingDeleteEntryId = null;
+    const deletedObj = state.entries.find(e => String(e.id) === sid);
     state.entries = state.entries.filter(e => String(e.id) !== sid);
     state.payments = state.payments.filter(p => String(p.entryId) !== sid);
     recalcSilverStock();
-    saveState();
+    if (deletedObj) {
+      logAudit('DELETE', 'Bill', deletedObj.name, `Total ₹${deletedObj.total} / Paid ₹${deletedObj.paid}`, 'DELETED', `ता. ${deletedObj.date} • ${deletedObj.item}`);
+    }
+    if (!saveState()) return;
     renderAll();
     toast('🗑️ एंट्री डिलीट हो गई');
   }
@@ -2326,7 +2863,8 @@
     if (document.getElementById('jamaDeliverCheck')?.checked) {
       e.status = 'delivered';
     }
-    saveState();
+    logAudit('PAYMENT', 'Udhar Jama', e.name, `Bill ₹${e.total}`, `Jama +₹${amt} / Disc +₹${discExtra}`, `ता. ${d} • नया बकाया ₹${getEntryDue(e)}`);
+    if (!saveState()) return;
     closeModal('jamaModal');
     renderAll();
     toast('✅ जमा व छूट अपडेट हो गई');
@@ -2344,7 +2882,8 @@
       return;
     }
     state.expenses.push({ id: Date.now(), date: d, amount: amt, desc, category, person });
-    saveState();
+    logAudit('EXPENSE_ADD', 'Expense', person, '-', `₹${amt}`, `ता. ${d} • ${desc} (${category === 'bahar' ? 'बाहर' : 'दुकान'})`);
+    if (!saveState()) return;
     document.getElementById('expAmt').value = '';
     document.getElementById('expDesc').value = '';
     document.getElementById('expPerson').value = '';
@@ -2353,8 +2892,12 @@
   }
 
   function deleteExpense(id) {
+    const target = state.expenses.find(x => String(x.id) === String(id));
     state.expenses = state.expenses.filter(x => String(x.id) !== String(id));
-    saveState();
+    if (target) {
+      logAudit('EXPENSE_DEL', 'Expense', target.person || 'दुकान', `₹${target.amount}`, 'DELETED', `ता. ${target.date} • ${target.desc}`);
+    }
+    if (!saveState()) return;
     renderAll();
     toast('🗑️ खर्चा हटाया गया');
   }
@@ -2410,12 +2953,19 @@
     const el = document.getElementById('udharList');
     const totEl = document.getElementById('udharTabTotal');
     const dotEl = document.getElementById('udharDot');
+    const lblEl = document.getElementById('udharPeriodLabel');
+    const scope = document.getElementById('udharScopeMode')?.value || 'all';
+    const b = AccountingEngine.getPeriodBounds(currentFilter);
 
-    const dueEntries = state.entries.filter(e => getEntryDue(e) > 0);
+    const allDue = state.entries.filter(e => getEntryDue(e) > 0);
+    const dueEntries = scope === 'period'
+      ? allDue.filter(e => AccountingEngine.isDateInRange(e.date, b.start, b.end))
+      : allDue;
     const totalDue = dueEntries.reduce((s, e) => s + getEntryDue(e), 0);
 
     if (totEl) totEl.textContent = `₹${totalDue.toLocaleString('en-IN')}`;
-    if (dotEl) dotEl.style.display = dueEntries.length ? 'block' : 'none';
+    if (lblEl) lblEl.textContent = scope === 'period' ? b.label : 'सभी बकाया (All Time)';
+    if (dotEl) dotEl.style.display = allDue.length ? 'block' : 'none';
     if (!el) return;
 
     if (!dueEntries.length) {
@@ -2427,9 +2977,10 @@
     dueEntries.forEach(e => {
       const key = (e.name || 'ग्राहक').trim().toLowerCase();
       if (!groups.has(key)) {
-        groups.set(key, { displayName: (e.name || 'ग्राहक').trim(), sumDue: 0, items: [] });
+        groups.set(key, { key, displayName: (e.name || 'ग्राहक').trim(), phone: e.phone || '', sumDue: 0, items: [] });
       }
       const g = groups.get(key);
+      if (!g.phone && e.phone) g.phone = e.phone;
       g.sumDue += getEntryDue(e);
       g.items.push(e);
     });
@@ -2437,9 +2988,15 @@
     const sortedGroups = Array.from(groups.values()).sort((a, b) => b.sumDue - a.sumDue);
     el.innerHTML = sortedGroups.map(g => (
       `<div style="margin-bottom:14px;">
-        <div class="group-header">
-          <span>👤 ${escHtml(g.displayName)} (${g.items.length} एंट्री)</span>
-          <span>कुल उधार: ₹${g.sumDue.toLocaleString('en-IN')}</span>
+        <div class="group-header" style="flex-wrap:wrap; gap:6px;">
+          <div>
+            <span>👤 ${escHtml(g.displayName)} (${g.items.length} बिल)</span>
+            <span style="margin-left:8px; color:#fde68a;">बकाया: ₹${g.sumDue.toLocaleString('en-IN')}</span>
+          </div>
+          <div style="display:flex; gap:5px;">
+            <button type="button" class="btn-gold" style="padding:4px 8px; font-size:11px;" data-udhar-stmt="${escHtml(g.key)}">📄 Statement PDF</button>
+            <button type="button" class="btn-green" style="padding:4px 8px; font-size:11px;" data-udhar-wa="${escHtml(g.key)}">💬 WA</button>
+          </div>
         </div>
         ${g.items.map(renderEntryCard).join('')}
       </div>`
@@ -2482,6 +3039,19 @@
     </div>`;
   }
 
+  function getFilteredExpensesForTab() {
+    const scope = document.getElementById('expPeriodScope')?.value || 'period';
+    const filterCat = document.getElementById('expFilterCat')?.value || 'all';
+    const b = AccountingEngine.getPeriodBounds(currentFilter);
+    return [...state.expenses]
+      .filter(x => {
+        if (scope === 'period' && !AccountingEngine.isDateInRange(x.date, b.start, b.end)) return false;
+        const cat = x.category === 'bahar' ? 'bahar' : 'dukan';
+        return filterCat === 'all' || cat === filterCat;
+      })
+      .sort((a, b2) => (b2.date || '').localeCompare(a.date || '') || Number(b2.id) - Number(a.id));
+  }
+
   function renderExpenses() {
     renderExpensePersonChips();
     const el = document.getElementById('expenseList');
@@ -2490,27 +3060,24 @@
     const dukanEl = document.getElementById('expDukanTotal');
     const baharEl = document.getElementById('expBaharTotal');
 
-    const allSorted = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.id) - Number(a.id));
-    const sumExp = allSorted.reduce((s, x) => s + parseNum(x.amount, 0), 0);
-    const sumDukan = allSorted.filter(x => x.category !== 'bahar').reduce((s, x) => s + parseNum(x.amount, 0), 0);
-    const sumBahar = allSorted.filter(x => x.category === 'bahar').reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const scope = document.getElementById('expPeriodScope')?.value || 'period';
+    const b = AccountingEngine.getPeriodBounds(currentFilter);
+    const list = getFilteredExpensesForTab();
+
+    const sumExp = list.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const sumDukan = list.filter(x => x.category !== 'bahar').reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const sumBahar = list.filter(x => x.category === 'bahar').reduce((s, x) => s + parseNum(x.amount, 0), 0);
 
     if (totEl) totEl.textContent = `₹${sumExp.toLocaleString('en-IN')}`;
-    if (subEl) subEl.textContent = `${allSorted.length} खर्चे दर्ज`;
+    if (subEl) subEl.textContent = `${list.length} खर्चे (${scope === 'period' ? b.label : 'All Time'})`;
     if (dukanEl) dukanEl.textContent = `₹${sumDukan.toLocaleString('en-IN')}`;
     if (baharEl) baharEl.textContent = `₹${sumBahar.toLocaleString('en-IN')}`;
     if (!el) return;
 
-    const filterCat = document.getElementById('expFilterCat')?.value || 'all';
-    const groupMode = document.getElementById('expGroupMode')?.value || 'category';
-
-    const list = allSorted.filter(x => {
-      const cat = x.category === 'bahar' ? 'bahar' : 'dukan';
-      return filterCat === 'all' || cat === filterCat;
-    });
+    const groupMode = document.getElementById('expGroupMode')?.value || 'person';
 
     if (!list.length) {
-      el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">कोई खर्चा दर्ज नहीं है</div>';
+      el.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">इस अवधि में कोई खर्चा दर्ज नहीं है</div>';
       return;
     }
 
@@ -2521,14 +3088,20 @@
       if (dukanItems.length) {
         const dSum = dukanItems.reduce((s, x) => s + parseNum(x.amount, 0), 0);
         out += `<div style="margin-bottom:14px;">
-          <div class="group-header"><span>🏪 दुकान का खर्चा (${dukanItems.length})</span><span>₹${dSum.toLocaleString('en-IN')}</span></div>
+          <div class="group-header">
+            <span>🏪 दुकान का खर्चा (${dukanItems.length}) • ₹${dSum.toLocaleString('en-IN')}</span>
+            <button type="button" class="btn-gold" style="padding:3px 8px; font-size:11px;" data-exp-print-cat="dukan">🖨️ PDF</button>
+          </div>
           ${dukanItems.map(renderExpenseRowHtml).join('')}
         </div>`;
       }
       if (baharItems.length) {
         const bSum = baharItems.reduce((s, x) => s + parseNum(x.amount, 0), 0);
         out += `<div style="margin-bottom:14px;">
-          <div class="group-header"><span>🚶 बाहर का खर्चा (${baharItems.length})</span><span>₹${bSum.toLocaleString('en-IN')}</span></div>
+          <div class="group-header">
+            <span>🚶 बाहर का खर्चा (${baharItems.length}) • ₹${bSum.toLocaleString('en-IN')}</span>
+            <button type="button" class="btn-gold" style="padding:3px 8px; font-size:11px;" data-exp-print-cat="bahar">🖨️ PDF</button>
+          </div>
           ${baharItems.map(renderExpenseRowHtml).join('')}
         </div>`;
       }
@@ -2539,15 +3112,18 @@
         const cat = x.category === 'bahar' ? 'bahar' : 'dukan';
         const pName = (x.person || '').trim() || (cat === 'dukan' ? 'दुकान' : 'बाहर');
         const key = pName.toLowerCase();
-        if (!groups.has(key)) groups.set(key, { name: pName, sum: 0, items: [] });
+        if (!groups.has(key)) groups.set(key, { key, name: pName, sum: 0, items: [] });
         const g = groups.get(key);
         g.sum += parseNum(x.amount, 0);
         g.items.push(x);
       });
-      const sortedG = Array.from(groups.values()).sort((a, b) => b.sum - a.sum);
+      const sortedG = Array.from(groups.values()).sort((a, b2) => b2.sum - a.sum);
       el.innerHTML = sortedG.map(g => (
         `<div style="margin-bottom:14px;">
-          <div class="group-header"><span>👤 ${escHtml(g.name)} (${g.items.length} खर्चे)</span><span>₹${g.sum.toLocaleString('en-IN')}</span></div>
+          <div class="group-header" style="flex-wrap:wrap; gap:6px;">
+            <span>👤 ${escHtml(g.name)} (${g.items.length} खर्चे) • कुल: ₹${g.sum.toLocaleString('en-IN')}</span>
+            <button type="button" class="btn-gold" style="padding:3px 8px; font-size:11px;" data-exp-print-person="${escHtml(g.key)}">🖨️ Group PDF</button>
+          </div>
           ${g.items.map(renderExpenseRowHtml).join('')}
         </div>`
       )).join('');
@@ -2632,66 +3208,72 @@
     const admKuber = document.getElementById('admKuberPin');
     if (admKuber) admKuber.checked = !!state.visibility.kuberBanner;
 
-    const pEntries = state.entries.filter(e => matchesPeriod(e.date));
-    const pExpenses = state.expenses.filter(x => matchesPeriod(x.date));
-    const cashList = getCashInBreakdown();
+    const m = AccountingEngine.computePeriodMetrics(currentFilter);
+    const cl = AccountingEngine.computeCashLedger(currentFilter);
 
-    const totalWork = pEntries.reduce((s, e) => s + parseNum(e.total, 0), 0);
-    const totalCashIn = cashList.reduce((s, c) => s + parseNum(c.amount, 0), 0);
-    const totalExpense = pExpenses.reduce((s, x) => s + parseNum(x.amount, 0), 0);
-    const netGalla = totalCashIn - totalExpense;
+    const pbEl = document.getElementById('periodBadge');
+    if (pbEl) pbEl.textContent = m.bounds.label;
 
-    document.getElementById('gallaNet').textContent = `₹${netGalla.toLocaleString('en-IN')}`;
-    document.getElementById('gallaIn').textContent = `₹${totalCashIn.toLocaleString('en-IN')}`;
-    document.getElementById('gallaOut').textContent = `₹${totalExpense.toLocaleString('en-IN')}`;
+    const gTitleEl = document.getElementById('gallaHeroTitle');
+    if (currentFilter === 'all') {
+      if (gTitleEl) gTitleEl.textContent = '💰 कुल वास्तविक गल्ला (All Time • टैप करें Cash Ledger)';
+      document.getElementById('gallaNet').textContent = `₹${cl.currentSystemCash.toLocaleString('en-IN')}`;
+    } else {
+      if (gTitleEl) gTitleEl.textContent = '💰 इस अवधि का नेट कैश (टैप करें Cash Ledger)';
+      const sign = cl.periodNet < 0 ? '-' : '';
+      document.getElementById('gallaNet').textContent = `${sign}₹${Math.abs(cl.periodNet).toLocaleString('en-IN')}`;
+    }
+    const gtrEl = document.getElementById('gallaTotalRunning');
+    if (gtrEl) gtrEl.textContent = `₹${cl.currentSystemCash.toLocaleString('en-IN')}`;
+    const goEl = document.getElementById('gallaOpening');
+    if (goEl) goEl.textContent = `₹${cl.openingForPeriod.toLocaleString('en-IN')}`;
+    const grEl = document.getElementById('gallaReconcileStatus');
+    if (grEl) {
+      grEl.textContent = Math.round(cl.reconcileDiff) === 0
+        ? `✅ वास्तविक गल्ला ₹${cl.actualTarget.toLocaleString('en-IN')} से मिला`
+        : `🎯 लक्ष्य ₹${cl.actualTarget.toLocaleString('en-IN')} | अंतर ₹${Math.abs(cl.reconcileDiff).toLocaleString('en-IN')}`;
+    }
+    document.getElementById('gallaIn').textContent = `₹${cl.periodCashIn.toLocaleString('en-IN')}`;
+    document.getElementById('gallaOut').textContent = `₹${cl.periodExpense.toLocaleString('en-IN')}`;
+    const gdwEl = document.getElementById('gallaDepWith');
+    if (gdwEl) gdwEl.textContent = `+₹${cl.periodDeposit.toLocaleString('en-IN')} / -₹${cl.periodWithdrawal.toLocaleString('en-IN')}`;
 
-    document.getElementById('kpiWorkTotal').textContent = `₹${totalWork.toLocaleString('en-IN')}`;
-    document.getElementById('kpiWorkCount').textContent = `${pEntries.length} बिल`;
-    document.getElementById('kpiCashIn').textContent = `₹${totalCashIn.toLocaleString('en-IN')}`;
+    document.getElementById('kpiWorkTotal').textContent = `₹${m.totalBillAmount.toLocaleString('en-IN')}`;
+    document.getElementById('kpiWorkCount').textContent = `${m.billCount} बिल`;
+    document.getElementById('kpiCashIn').textContent = `₹${m.actualCashReceived.toLocaleString('en-IN')}`;
 
-    document.getElementById('kpiExpenseTotal').textContent = `₹${totalExpense.toLocaleString('en-IN')}`;
-    document.getElementById('kpiExpenseCount').textContent = `${pExpenses.length} खर्चे • विवरण के लिए टैप करें`;
+    document.getElementById('kpiExpenseTotal').textContent = `₹${m.totalExpense.toLocaleString('en-IN')}`;
+    document.getElementById('kpiExpenseCount').textContent = `${m.expenseCount} खर्चे • विवरण के लिए टैप करें`;
 
-    if (!userDismissedCashBox && currentFilter === 'today' && pEntries.length === 0 && totalCashIn > 0) {
+    if (!userDismissedCashBox && currentFilter === 'today' && m.billCount === 0 && m.actualCashReceived > 0) {
       document.getElementById('cashTraceBox').style.display = 'block';
     }
     renderCashBreakdown();
 
-    const packets = state.entries.filter(e => e.status === 'packet');
-    const packetAmt = packets.reduce((s, e) => s + getEntryDue(e), 0);
-    document.getElementById('kpiPacketAmt').textContent = `₹${packetAmt.toLocaleString('en-IN')}`;
-    document.getElementById('kpiPacketCount').textContent = `${packets.length} पैकेट →`;
+    // Every Dashboard card strictly reflects the selected period filter
+    document.getElementById('kpiPacketAmt').textContent = `₹${m.periodPacketAmount.toLocaleString('en-IN')}`;
+    document.getElementById('kpiPacketCount').textContent = `${m.periodPacketCount} पैकेट (इस अवधि में) →`;
 
-    const udharList = state.entries.filter(e => getEntryDue(e) > 0);
-    const udharAmt = udharList.reduce((s, e) => s + getEntryDue(e), 0);
-    document.getElementById('kpiUdharAmt').textContent = `₹${udharAmt.toLocaleString('en-IN')}`;
-    document.getElementById('kpiUdharCount').textContent = `${udharList.length} ग्राहक →`;
+    document.getElementById('kpiUdharAmt').textContent = `₹${m.periodUdharAmount.toLocaleString('en-IN')}`;
+    document.getElementById('kpiUdharCount').textContent = `${m.periodUdharCount} बिल (कुल बकाया ₹${m.allTimeUdharAmount.toLocaleString('en-IN')}) →`;
 
-    const pDiscountEntries = pEntries.filter(e => parseNum(e.discount, 0) > 0);
-    const pDiscountAmt = pDiscountEntries.reduce((s, e) => s + parseNum(e.discount, 0), 0);
     const kDiscTot = document.getElementById('kpiDiscountTotal');
     const kDiscCnt = document.getElementById('kpiDiscountCount');
-    if (kDiscTot) kDiscTot.textContent = `₹${pDiscountAmt.toLocaleString('en-IN')}`;
-    if (kDiscCnt) kDiscCnt.textContent = `${pDiscountEntries.length} बिल • अलग हिसाब देखने के लिए टैप करें`;
+    if (kDiscTot) kDiscTot.textContent = `₹${m.totalDiscount.toLocaleString('en-IN')}`;
+    if (kDiscCnt) kDiscCnt.textContent = `${m.discountCount} बिल • अलग हिसाब देखने के लिए टैप करें`;
 
-    const silverWt = pEntries.reduce((s, e) => s + (e.metal === 'silver_own' ? parseNum(e.weight, 0) : 0), 0);
-    const silverAmt = pEntries.reduce((s, e) => s + getEntrySilverAmount(e), 0);
-    const actualSilverAmt = pEntries.reduce((s, e) => {
-      if (e.metal !== 'silver_own') return s;
-      return s + Math.round(parseNum(e.weight, 0) * parseNum(e.rate, state.rate));
-    }, 0);
-    const extraSilverAmt = pEntries.reduce((s, e) => {
-      if (e.metal !== 'silver_own') return s;
-      const ex = e.extra !== undefined ? parseNum(e.extra, 30) : parseNum(state.markup, 30);
-      return s + Math.round(parseNum(e.weight, 0) * ex);
-    }, 0);
-    const laborTot = pEntries.reduce((s, e) => s + getEntryMajuriAmount(e), 0);
+    document.getElementById('sumSilverWt').textContent = `${m.silverWeight.toFixed(2)} g`;
+    document.getElementById('sumSilverAmt').textContent = `₹${m.silverAmount.toLocaleString('en-IN')}`;
+    document.getElementById('sumActualSilverAmt').textContent = `₹${m.actualSilverAmount.toLocaleString('en-IN')}`;
+    document.getElementById('sumExtraSilverAmt').textContent = `₹${m.extraSilverAmount.toLocaleString('en-IN')}`;
+    document.getElementById('sumLabor').textContent = `₹${m.totalLabor.toLocaleString('en-IN')}`;
 
-    document.getElementById('sumSilverWt').textContent = `${silverWt.toFixed(2)} g`;
-    document.getElementById('sumSilverAmt').textContent = `₹${silverAmt.toLocaleString('en-IN')}`;
-    document.getElementById('sumActualSilverAmt').textContent = `₹${actualSilverAmt.toLocaleString('en-IN')}`;
-    document.getElementById('sumExtraSilverAmt').textContent = `₹${extraSilverAmt.toLocaleString('en-IN')}`;
-    document.getElementById('sumLabor').textContent = `₹${laborTot.toLocaleString('en-IN')}`;
+    const auditIssues = AccountingEngine.runSmartAudit();
+    const auditBadge = document.getElementById('dashAuditBadge');
+    if (auditBadge) {
+      auditBadge.textContent = String(auditIssues.length);
+      auditBadge.style.display = auditIssues.length > 0 ? 'inline-block' : 'none';
+    }
     recalcSilverStock();
     document.getElementById('sumStockLeft').textContent = `${parseNum(state.silverStock, 0).toFixed(2)} g`;
 
@@ -2707,160 +3289,406 @@
     renderHisab();
   }
 
-  function openVoiceBatchModal() {
-    document.getElementById('voiceBatchDate').value = todayStr();
-    document.getElementById('voiceExtraLabel').textContent = state.markup;
-    document.getElementById('voiceBatchRaw').value = '';
-    batchParsedItems = [];
-    document.getElementById('voiceBatchPreviewList').innerHTML = '<div style="font-size:12px;color:var(--muted);">ऊपर बोलें या लिखें (जैसे: राहुल 4 ग्राम, सोनू 3ग्राम मजदूरी 400, दीपक 6.2 ग्राम)</div>';
-    openModal('voiceBatchModal');
+  /* =========================================================
+     CASH LEDGER, SMART AUDIT, AUDIT HISTORY & STATEMENTS UI
+     ========================================================= */
+  function openCashLedgerModal() {
+    document.getElementById('clTxnDate').value = todayStr();
+    renderCashLedgerModal();
+    openModal('cashLedgerModal');
   }
 
-  function toggleBatchVoiceListen() {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const btn = document.getElementById('micBatchBtn');
-    if (!SpeechRec) {
-      toast('⚠️ इस ब्राउज़र में माइक उपलब्ध नहीं है — कृपया बॉक्स में लिखें');
-      return;
+  function renderCashLedgerModal() {
+    const cl = AccountingEngine.computeCashLedger(currentFilter);
+    document.getElementById('clOpeningVal').textContent = `₹${cl.openingForPeriod.toLocaleString('en-IN')}`;
+    document.getElementById('clCashInVal').textContent = `₹${cl.periodCashIn.toLocaleString('en-IN')}`;
+    document.getElementById('clExpenseVal').textContent = `₹${cl.periodExpense.toLocaleString('en-IN')}`;
+    document.getElementById('clDepWithVal').textContent = `+₹${cl.periodDeposit.toLocaleString('en-IN')} / -₹${cl.periodWithdrawal.toLocaleString('en-IN')}`;
+    document.getElementById('clSystemClosing').textContent = `₹${cl.currentSystemCash.toLocaleString('en-IN')}`;
+    document.getElementById('clActualTargetDisp').textContent = `₹${cl.actualTarget.toLocaleString('en-IN')}`;
+    const diffEl = document.getElementById('clDiffDisp');
+    const reasonBox = document.getElementById('clDiffReasonBox');
+    if (diffEl) {
+      if (Math.round(cl.reconcileDiff) === 0) {
+        diffEl.textContent = '₹0 (बिल्कुल सही मिला ✅)';
+        diffEl.style.color = 'var(--green)';
+      } else {
+        diffEl.textContent = `₹${Math.abs(cl.reconcileDiff).toLocaleString('en-IN')} (${cl.reconcileDiff > 0 ? 'सिस्टम में कम' : 'सिस्टम में ज़्यादा'})`;
+        diffEl.style.color = 'var(--red)';
+      }
     }
-    if (batchListening && batchRecognizer) {
-      try { batchRecognizer.stop(); } catch (_) {}
-      batchListening = false;
-      if (btn) btn.textContent = '🎙️ माइक से बोलें';
-      return;
+    if (reasonBox) {
+      const absD = Math.abs(Math.round(cl.reconcileDiff)).toLocaleString('en-IN');
+      const formulaLine = `<b>हिसाब:</b> Opening ₹${cl.baseOpening.toLocaleString('en-IN')} + नकद प्राप्ति ₹${cl.allCashIn.toLocaleString('en-IN')} + जमा ₹${cl.allDeposit.toLocaleString('en-IN')} − खर्चा ₹${cl.allExpense.toLocaleString('en-IN')} − निकासी ₹${cl.allWithdrawal.toLocaleString('en-IN')} = <b>₹${cl.currentSystemCash.toLocaleString('en-IN')}</b>`;
+      if (Math.round(cl.reconcileDiff) === 0) {
+        reasonBox.innerHTML = `${formulaLine}<br><span style="color:var(--green); font-weight:800;">✅ आपका सिस्टम गल्ला और हाथ का असली गल्ला (₹${cl.actualTarget.toLocaleString('en-IN')}) 100% मिल गया है।</span>`;
+      } else if (cl.reconcileDiff < 0) {
+        reasonBox.innerHTML = `${formulaLine}<br><span style="color:var(--red); font-weight:800;">❓ ₹${absD} ज़्यादा क्यों दिख रहा है:</span> इतना पैसा गल्ले से बाहर गया है (जैसे: घर ले गए, बैंक में डाला, चाँदी खरीदी, या कोई खर्चा लिखना छूट गया) जो अभी <b>Cash Withdrawal</b> या <b>खर्चा</b> में दर्ज नहीं है। नीचे पीला बटन दबाकर तुरंत ₹${cl.actualTarget.toLocaleString('en-IN')} से मिला लें।`;
+      } else {
+        reasonBox.innerHTML = `${formulaLine}<br><span style="color:var(--blue); font-weight:800;">❓ ₹${absD} कम क्यों दिख रहा है:</span> गल्ले में ₹${absD} अतिरिक्त नकद है (जैसे: पुराना Opening Balance या घर से डाला गया पैसा दर्ज नहीं हुआ)।`;
+      }
     }
-    try {
-      batchRecognizer = new SpeechRec();
-      batchRecognizer.lang = 'hi-IN';
-      batchRecognizer.continuous = true;
-      batchRecognizer.interimResults = true;
-      batchListening = true;
-      if (btn) btn.textContent = '⏹️ सुनना रोकें';
-      toast('🎙️ बोलना शुरू करें...');
-      batchRecognizer.onresult = (event) => {
-        let txt = '';
-        for (let i = 0; i < event.results.length; i++) {
-          txt += `${event.results[i][0].transcript} `;
-        }
-        document.getElementById('voiceBatchRaw').value = txt.trim();
-        parseBatchVoiceText();
-      };
-      batchRecognizer.onerror = () => {
-        batchListening = false;
-        if (btn) btn.textContent = '🎙️ माइक से बोलें';
-      };
-      batchRecognizer.onend = () => {
-        batchListening = false;
-        if (btn) btn.textContent = '🎙️ माइक से बोलें';
-      };
-      batchRecognizer.start();
-    } catch (_) {
-      batchListening = false;
-      if (btn) btn.textContent = '🎙️ माइक से बोलें';
-      toast('⚠️ माइक शुरू नहीं हो सका');
+    const baseInp = document.getElementById('clBaseOpeningInput');
+    const tgtInp = document.getElementById('clActualTargetInput');
+    if (baseInp) baseInp.value = parseNum(state.cashOpeningBalance, 0);
+    if (tgtInp) tgtInp.value = parseNum(state.actualCashTarget, 12500);
+    const pTag = document.getElementById('clPeriodTag');
+    if (pTag) pTag.textContent = cl.bounds.label;
+
+    const tbody = document.getElementById('cashLedgerBody');
+    if (!tbody) return;
+    let html = `<tr style="background:var(--surface); font-weight:800;">
+      <td>-</td><td>Opening Balance (प्रारंभिक शेष)</td><td>Opening</td><td>-</td><td>-</td>
+      <td><b>₹${cl.openingForPeriod.toLocaleString('en-IN')}</b></td><td></td>
+    </tr>`;
+    if (!cl.rows.length) {
+      html += `<tr><td colspan="7" style="text-align:center; color:var(--muted);">इस अवधि में कोई नकद लेन-देन नहीं है</td></tr>`;
+    } else {
+      html += cl.rows.map(r => `<tr>
+        <td>${escHtml(r.date)}</td>
+        <td>${escHtml(r.desc)}</td>
+        <td>${escHtml(r.label)}</td>
+        <td style="color:var(--green); font-weight:800;">${r.inAmt > 0 ? '+₹' + r.inAmt.toLocaleString('en-IN') : '-'}</td>
+        <td style="color:var(--red); font-weight:800;">${r.outAmt > 0 ? '-₹' + r.outAmt.toLocaleString('en-IN') : '-'}</td>
+        <td><b>₹${r.runningBalance.toLocaleString('en-IN')}</b></td>
+        <td>${r.rawId ? `<button type="button" class="btn-red" style="padding:2px 6px; font-size:10px;" data-del-cashtxn="${escHtml(String(r.rawId))}">✕</button>` : ''}</td>
+      </tr>`).join('');
     }
+    html += `<tr style="background:var(--accent-soft); font-weight:900;">
+      <td colspan="3">अवधि का अंतिम शेष (Closing Running Balance)</td>
+      <td style="color:var(--green);">+₹${(cl.periodCashIn + cl.periodDeposit).toLocaleString('en-IN')}</td>
+      <td style="color:var(--red);">-₹${(cl.periodExpense + cl.periodWithdrawal).toLocaleString('en-IN')}</td>
+      <td><b>₹${cl.periodClosing.toLocaleString('en-IN')}</b></td><td></td>
+    </tr>`;
+    tbody.innerHTML = html;
   }
 
-  function parseBatchVoiceText() {
-    const raw = (document.getElementById('voiceBatchRaw')?.value || '').trim();
-    const preview = document.getElementById('voiceBatchPreviewList');
-    if (!preview) return;
-    if (!raw) {
-      batchParsedItems = [];
-      preview.innerHTML = '';
-      return;
-    }
-    const chunks = raw
-      .split(/[\n,;|]+|\s+(?:और|अगला|next)\s+/i)
-      .map(s => s.trim())
-      .filter(Boolean);
-
-    const baseRate = parseNum(state.rate, 159);
-    const extraRate = parseNum(state.markup, 30);
-    const effRate = baseRate + extraRate;
-    const dateVal = document.getElementById('voiceBatchDate')?.value || todayStr();
-
-    batchParsedItems = chunks.map((seg, idx) => {
-      const wtMatch = seg.match(/(\d+(?:\.\d+)?)\s*(?:ग्राम|gram|grams|gm|g)(?=\s|$|[^a-zA-Z])/i);
-      const majMatch = seg.match(/(?:मजदूरी|majuri|चार्ज|charge)\s*[:\-]?\s*(\d+(?:\.\d+)?)/i);
-      const nums = [...seg.matchAll(/(\d+(?:\.\d+)?)/g)].map(m => parseFloat(m[1]));
-
-      let wt = wtMatch ? parseFloat(wtMatch[1]) : 0;
-      let maj = majMatch ? parseFloat(majMatch[1]) : 0;
-      if (!wtMatch && nums.length > 0) wt = nums[0];
-      if (!majMatch && nums.length > 1) maj = nums[nums.length - 1];
-
-      let nm = seg
-        .replace(/(?:मजदूरी|majuri|चार्ज|charge)\s*[:\-]?\s*\d+(?:\.\d+)?/gi, '')
-        .replace(/\d+(?:\.\d+)?\s*(?:ग्राम|gram|grams|gm|g|रुपये|रु|rs|₹)?/gi, '')
-        .replace(/\b(का|की|के|वजन|रेट|भाव|बिल)\b/gi, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!nm) nm = `ग्राहक #${idx + 1}`;
-      if (!maj && majMatch === null) maj = 300;
-
-      const silverAmt = wt > 0 ? Math.round(wt * effRate) : 0;
-      const totalAmt = silverAmt + Math.round(maj);
-
-      return {
-        id: Date.now() + idx,
-        date: dateVal,
-        name: nm,
-        phone: '',
-        item: wt > 0 ? 'Single Cut' : 'Custom Cutting',
-        metal: wt > 0 ? 'silver_own' : 'silver_cust',
-        weight: wt,
-        rate: baseRate,
-        extra: extraRate,
-        silverAmount: silverAmt,
-        labor: Math.round(maj),
-        total: totalAmt,
-        initialPaid: 0,
-        paid: 0,
-        status: 'delivered',
-        note: 'Batch Voice Entry'
-      };
-    });
-
-    preview.innerHTML = batchParsedItems.map((p, i) => (
-      `<div class="trace-item" style="font-size:12px;">
-        <div><b>${i + 1}. ${escHtml(p.name)}</b> • चांदी: <b>${p.weight}g</b> (₹${p.silverAmount.toLocaleString('en-IN')}) • मजदूरी: <b>₹${p.labor}</b></div>
-        <div style="font-weight:900;color:var(--green);">कुल ₹${p.total.toLocaleString('en-IN')}</div>
-      </div>`
-    )).join('');
-  }
-
-  function saveAllParsedVoiceEntries() {
-    if (!batchParsedItems.length) parseBatchVoiceText();
-    if (!batchParsedItems.length) {
-      toast('⚠️ पहले नाम व वजन लिखें या बोलें');
-      return;
-    }
-    const count = batchParsedItems.length;
-    batchParsedItems.forEach((item, idx) => {
-      state.entries.push({ ...item, id: Date.now() + idx });
-    });
-    recalcSilverStock();
-    saveState();
-    closeModal('voiceBatchModal');
+  function saveCashOpeningAndTarget() {
+    const oldOpen = parseNum(state.cashOpeningBalance, 0);
+    const newOpen = parseNum(document.getElementById('clBaseOpeningInput')?.value, 0);
+    const newTarget = parseNum(document.getElementById('clActualTargetInput')?.value, 12500);
+    state.cashOpeningBalance = newOpen;
+    state.actualCashTarget = newTarget;
+    logAudit('RECONCILE', 'Cash Ledger', 'Opening/Target', `Open ₹${oldOpen}`, `Open ₹${newOpen} / Target ₹${newTarget}`, 'गल्ला सेटिंग अपडेट');
+    if (!saveState()) return;
+    renderCashLedgerModal();
     renderAll();
-    toast(`✅ ${count} एंट्री सेव हो गईं`);
+    toast('✅ गल्ला Opening Balance व लक्ष्य सेव हो गया');
+  }
+
+  function reconcileCashToActualTarget() {
+    const target = parseNum(document.getElementById('clActualTargetInput')?.value, 12500);
+    state.actualCashTarget = target;
+    const cl = AccountingEngine.computeCashLedger('all');
+    const diff = target - cl.currentSystemCash;
+    if (Math.round(diff) === 0) {
+      toast('✅ गल्ला पहले से ही वास्तविक रकम से मिला हुआ है');
+      return;
+    }
+    const oldOpen = parseNum(state.cashOpeningBalance, 0);
+    state.cashOpeningBalance = Math.round(oldOpen + diff);
+    logAudit('RECONCILE', 'Cash Ledger', 'Actual Cash Match', `System ₹${cl.currentSystemCash}`, `Matched ₹${target}`, `Opening Balance ₹${oldOpen} → ₹${state.cashOpeningBalance}`);
+    if (!saveState()) return;
+    renderCashLedgerModal();
+    renderAll();
+    toast(`✅ गल्ला वास्तविक ₹${target.toLocaleString('en-IN')} से मिल गया`);
+  }
+
+  function reconcileCashViaTxn() {
+    const target = parseNum(document.getElementById('clActualTargetInput')?.value, 12500);
+    state.actualCashTarget = target;
+    const cl = AccountingEngine.computeCashLedger('all');
+    const diff = Math.round(target - cl.currentSystemCash);
+    if (diff === 0) {
+      toast('✅ गल्ला पहले से ही ₹' + target.toLocaleString('en-IN') + ' से मिला हुआ है');
+      return;
+    }
+    const isDep = diff > 0;
+    const amt = Math.abs(diff);
+    state.cashTxns.push({
+      id: Date.now(),
+      date: todayStr(),
+      type: isDep ? 'deposit' : 'withdrawal',
+      amount: amt,
+      note: isDep ? `गल्ला मिलान जमा (लक्ष्य ₹${target})` : `गल्ला मिलान निकासी / पुरानी निकासी (लक्ष्य ₹${target})`
+    });
+    logAudit('RECONCILE', 'Cash Ledger', isDep ? 'Cash Deposit Match' : 'Cash Withdrawal Match', `System ₹${cl.currentSystemCash}`, `Matched ₹${target}`, `${isDep ? '+' : '-'}₹${amt} एंट्री जोड़ी गई`);
+    if (!saveState()) return;
+    renderCashLedgerModal();
+    renderAll();
+    toast(`✅ ₹${amt.toLocaleString('en-IN')} ${isDep ? 'जमा' : 'निकासी'} जुड़ गई — गल्ला अब ₹${target.toLocaleString('en-IN')} है`);
+  }
+
+  function addManualCashTxn() {
+    const date = document.getElementById('clTxnDate')?.value || todayStr();
+    const type = document.getElementById('clTxnType')?.value === 'withdrawal' ? 'withdrawal' : 'deposit';
+    const amount = parseNum(document.getElementById('clTxnAmt')?.value, 0);
+    const note = (document.getElementById('clTxnNote')?.value || '').trim();
+    if (amount <= 0) { toast('⚠️ कृपया सही राशि लिखें'); return; }
+    state.cashTxns.push({ id: Date.now(), date, type, amount, note: note || (type === 'deposit' ? 'गल्ले में जमा' : 'गल्ले से निकासी') });
+    logAudit('CASH_TXN', 'Cash Ledger', type === 'deposit' ? 'Cash Deposit' : 'Cash Withdrawal', '-', `₹${amount}`, `ता. ${date} • ${note}`);
+    if (!saveState()) return;
+    document.getElementById('clTxnAmt').value = '';
+    document.getElementById('clTxnNote').value = '';
+    renderCashLedgerModal();
+    renderAll();
+    toast(type === 'deposit' ? '✅ Cash Deposit जुड़ गया' : '✅ Cash Withdrawal जुड़ गया');
+  }
+
+  function deleteManualCashTxn(id) {
+    const target = state.cashTxns.find(t => String(t.id) === String(id));
+    state.cashTxns = state.cashTxns.filter(t => String(t.id) !== String(id));
+    if (target) logAudit('DELETE', 'Cash Ledger', target.type, `₹${target.amount}`, 'DELETED', `ता. ${target.date} • ${target.note}`);
+    if (!saveState()) return;
+    renderCashLedgerModal();
+    renderAll();
+    toast('🗑️ कैश एंट्री हटा दी गई');
+  }
+
+  function printCashLedgerReport() {
+    const cl = AccountingEngine.computeCashLedger(currentFilter);
+    const html = `
+      <div style="text-align:center; margin-bottom:10px;">
+        <div style="font-size:17px; font-weight:900;">${escHtml(state.shopTitle)} — Cash Ledger (गल्ला रिपोर्ट)</div>
+        <div style="font-size:11px;">${escHtml(state.shopSub)} • अवधि: ${escHtml(cl.bounds.label)} • प्रिंट: ${todayStr()}</div>
+      </div>
+      <table class="a4-table">
+        <thead><tr><th>तारीख</th><th>विवरण</th><th>प्रकार</th><th>जमा (+)</th><th>निकासी (-)</th><th>Running Balance</th></tr></thead>
+        <tbody>
+          <tr><td>-</td><td><b>Opening Balance</b></td><td>Opening</td><td>-</td><td>-</td><td><b>₹${cl.openingForPeriod.toLocaleString('en-IN')}</b></td></tr>
+          ${cl.rows.map(r => `<tr>
+            <td>${escHtml(r.date)}</td><td>${escHtml(r.desc)}</td><td>${escHtml(r.label)}</td>
+            <td>${r.inAmt > 0 ? '₹' + r.inAmt.toLocaleString('en-IN') : '-'}</td>
+            <td>${r.outAmt > 0 ? '₹' + r.outAmt.toLocaleString('en-IN') : '-'}</td>
+            <td><b>₹${r.runningBalance.toLocaleString('en-IN')}</b></td>
+          </tr>`).join('')}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3"><b>Closing Balance (अंतिम गल्ला)</b></td>
+            <td><b>₹${(cl.periodCashIn + cl.periodDeposit).toLocaleString('en-IN')}</b></td>
+            <td><b>₹${(cl.periodExpense + cl.periodWithdrawal).toLocaleString('en-IN')}</b></td>
+            <td><b>₹${cl.periodClosing.toLocaleString('en-IN')}</b></td>
+          </tr>
+        </tfoot>
+      </table>`;
+    openStatementModal('💰 Cash Ledger रिपोर्ट', html, `*${state.shopTitle} Cash Ledger (${cl.bounds.label})*
+Opening: ₹${cl.openingForPeriod}
+Cash In: ₹${cl.periodCashIn}
+Expense: ₹${cl.periodExpense}
+Closing Balance: ₹${cl.periodClosing}`, '');
+  }
+
+  function openSmartAuditModal() {
+    renderSmartAudit();
+    renderAuditHistory();
+    openModal('smartAuditModal');
+  }
+
+  function renderSmartAudit() {
+    const issues = AccountingEngine.runSmartAudit();
+    const sumBar = document.getElementById('smartAuditSummaryBar');
+    const listEl = document.getElementById('smartAuditList');
+    if (sumBar) {
+      const errs = issues.filter(i => i.level === 'err').length;
+      const warns = issues.filter(i => i.level === 'warn').length;
+      sumBar.innerHTML = issues.length === 0
+        ? `<div style="color:var(--green); font-weight:900;">✅ कोई त्रुटि नहीं मिली! सारा हिसाब-किताब और गल्ला बिल्कुल सही है।</div>`
+        : `<div style="font-weight:900; color:var(--red);">⚠️ कुल ${issues.length} जाँच बिंदु मिले (गंभीर: ${errs} • चेतावनी: ${warns})</div>`;
+    }
+    if (!listEl) return;
+    if (!issues.length) {
+      listEl.innerHTML = '<div class="audit-card ok">✅ सभी बिल, भुगतान, खर्चे और गल्ला मिलान सुरक्षित हैं।</div>';
+      return;
+    }
+    listEl.innerHTML = issues.map((iss, idx) => `
+      <div class="audit-card ${iss.level}">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+          <div>
+            <span class="badge ${iss.level === 'err' ? 'badge-udhar' : 'badge-packet'}">${escHtml(iss.cat)}</span>
+            <div style="font-weight:900; font-size:13px; margin-top:4px;">${idx + 1}. ${escHtml(iss.title)}</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${escHtml(iss.detail)}</div>
+          </div>
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <button type="button" class="btn-green" style="padding:6px 8px; font-size:11px;" data-audit-ignore="${escHtml(iss.issueKey || '')}">✅ सही है</button>
+            <button type="button" class="btn-dark" style="padding:6px 9px; font-size:11px;" data-audit-fix="${escHtml(iss.fixType)}" data-audit-target="${escHtml(iss.targetId)}">🔐 सुधारें</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function handleAuditFixWithAdminPermission(fixType, targetId) {
+    const pin = window.prompt('सुधार के लिए Admin PIN दर्ज करें (डिफ़ॉल्ट: 1234):');
+    if (pin === null) return;
+    if (String(pin).trim() !== String(state.pin)) {
+      toast('❌ गलत Admin PIN — कोई बदलाव नहीं किया गया');
+      return;
+    }
+    closeModal('smartAuditModal');
+    if (fixType === 'edit_entry' && targetId) {
+      startEditEntryInTab(targetId);
+    } else if (fixType === 'goto_expense') {
+      switchTab(3);
+      toast('💸 कृपया खर्चा लिस्ट में जाकर सुधार करें');
+    } else if (fixType === 'open_cash_ledger') {
+      openCashLedgerModal();
+    }
+  }
+
+  function renderAuditHistory() {
+    const el = document.getElementById('auditHistoryList');
+    if (!el) return;
+    const q = (document.getElementById('auditHistorySearch')?.value || '').trim().toLowerCase();
+    const logs = (state.auditLogs || []).filter(l => {
+      if (!q) return true;
+      return `${l.action} ${l.target} ${l.name} ${l.oldVal} ${l.newVal} ${l.detail} ${l.at}`.toLowerCase().includes(q);
+    });
+    if (!logs.length) {
+      el.innerHTML = '<div class="card" style="text-align:center; color:var(--muted);">अभी कोई Audit History रिकॉर्ड नहीं है</div>';
+      return;
+    }
+    el.innerHTML = logs.map(l => `
+      <div class="entry-item" style="padding:9px 11px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+          <span class="badge ${l.action.includes('DEL') ? 'badge-udhar' : 'badge-paid'}">${escHtml(l.action)} • ${escHtml(l.target)}</span>
+          <span style="font-size:10.5px; color:var(--muted);">🕒 ${escHtml(l.at)}</span>
+        </div>
+        <div style="font-weight:800; font-size:13px; margin-top:4px;">${escHtml(l.name)}</div>
+        <div style="font-size:11.5px; margin-top:2px;">पुरानी: <b>${escHtml(l.oldVal)}</b> → नई: <b>${escHtml(l.newVal)}</b></div>
+        ${l.detail ? `<div style="font-size:11px; color:var(--muted); margin-top:2px;">${escHtml(l.detail)}</div>` : ''}
+      </div>`).join('');
+  }
+
+  function openStatementModal(title, html, waText, waPhone) {
+    document.getElementById('statementModalTitle').textContent = title;
+    document.getElementById('statementPreviewSheet').innerHTML = html;
+    document.getElementById('printArea').innerHTML = html;
+    currentStatementWaText = waText || '';
+    currentStatementWaPhone = waPhone || '';
+    openModal('statementModal');
+  }
+
+  function buildCustomerUdharStatement(custKey, directWa) {
+    const scope = document.getElementById('udharScopeMode')?.value || 'all';
+    const b = AccountingEngine.getPeriodBounds(currentFilter);
+    const items = state.entries
+      .filter(e => getEntryDue(e) > 0 && (e.name || '').trim().toLowerCase() === custKey)
+      .filter(e => scope !== 'period' || AccountingEngine.isDateInRange(e.date, b.start, b.end))
+      .sort((a, b2) => (a.date || '').localeCompare(b2.date || ''));
+    if (!items.length) { toast('⚠️ कोई बकाया बिल नहीं मिला'); return; }
+    const custName = items[0].name;
+    const phone = (items.find(x => x.phone) || {}).phone || '';
+    let totBill = 0, totPaid = 0, totDisc = 0, totDue = 0;
+    const rowsHtml = items.map((e, i) => {
+      const bill = parseNum(e.total, 0), paid = parseNum(e.paid, 0), disc = parseNum(e.discount, 0), due = getEntryDue(e);
+      totBill += bill; totPaid += paid; totDisc += disc; totDue += due;
+      return `<tr><td>${i + 1}</td><td>${escHtml(e.date)}</td><td>${escHtml(e.item)}</td><td>₹${bill.toLocaleString('en-IN')}</td><td>₹${paid.toLocaleString('en-IN')}</td><td>₹${disc.toLocaleString('en-IN')}</td><td><b>₹${due.toLocaleString('en-IN')}</b></td></tr>`;
+    }).join('');
+    const html = `
+      <div style="text-align:center; margin-bottom:10px;">
+        <div style="font-size:17px; font-weight:900;">${escHtml(state.shopTitle)}</div>
+        <div style="font-size:11px;">${escHtml(state.shopSub)} • Customer Udhar Statement (${todayStr()})</div>
+      </div>
+      <div style="margin-bottom:8px; font-size:13px;"><b>ग्राहक:</b> ${escHtml(custName)} ${phone ? `• 📞 ${escHtml(phone)}` : ''} • <b>कुल बकाया: ₹${totDue.toLocaleString('en-IN')}</b></div>
+      <table class="a4-table">
+        <thead><tr><th>#</th><th>तारीख</th><th>काम</th><th>कुल बिल</th><th>जमा</th><th>छूट</th><th>बाकी</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+        <tfoot><tr><td colspan="3"><b>कुल योग</b></td><td><b>₹${totBill.toLocaleString('en-IN')}</b></td><td><b>₹${totPaid.toLocaleString('en-IN')}</b></td><td><b>₹${totDisc.toLocaleString('en-IN')}</b></td><td><b>₹${totDue.toLocaleString('en-IN')}</b></td></tr></tfoot>
+      </table>`;
+    const waLines = items.map((e, i) => `${i + 1}. ${e.date} (${e.item}): बिल ₹${parseNum(e.total, 0)}, जमा ₹${parseNum(e.paid, 0)}, बाकी ₹${getEntryDue(e)}`).join('\n');
+    const waText = `*${state.shopTitle} — उधार स्टेटमेंट*
+ग्राहक: ${custName}
+━━━━━━━━━━
+${waLines}
+━━━━━━━━━━
+*कुल बकाया: ₹${totDue.toLocaleString('en-IN')}*`;
+    if (directWa) {
+      const digits = String(phone).replace(/\D/g, '');
+      const ph = digits.length === 10 ? `91${digits}` : digits;
+      const url = ph ? `https://api.whatsapp.com/send?phone=${ph}&text=${encodeURIComponent(waText)}` : `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    openStatementModal(`📄 उधार स्टेटमेंट — ${custName}`, html, waText, phone);
+  }
+
+  function buildExpenseGroupReport(filterType, filterKey) {
+    const scope = document.getElementById('expPeriodScope')?.value || 'period';
+    const b = AccountingEngine.getPeriodBounds(currentFilter);
+    const periodLbl = scope === 'period' ? b.label : 'All Time';
+    let list = getFilteredExpensesForTab();
+    let title = `💸 पूरा Expense Report (${periodLbl})`;
+    if (filterType === 'person') {
+      list = list.filter(x => (((x.person || '').trim() || (x.category === 'bahar' ? 'बाहर' : 'दुकान')).toLowerCase() === filterKey));
+      title = `👤 Expense Report — ${list[0]?.person || filterKey} (${periodLbl})`;
+    } else if (filterType === 'cat') {
+      list = list.filter(x => (x.category === 'bahar' ? 'bahar' : 'dukan') === filterKey);
+      title = `🏪 Expense Report — ${filterKey === 'bahar' ? 'बाहर' : 'दुकान'} (${periodLbl})`;
+    }
+    if (!list.length) { toast('⚠️ इस ग्रुप में कोई खर्चा नहीं है'); return; }
+
+    const groups = new Map();
+    list.forEach(x => {
+      const pName = (x.person || '').trim() || (x.category === 'bahar' ? 'बाहर' : 'दुकान');
+      const k = pName.toLowerCase();
+      if (!groups.has(k)) groups.set(k, { name: pName, sum: 0, items: [] });
+      const g = groups.get(k);
+      g.sum += parseNum(x.amount, 0);
+      g.items.push(x);
+    });
+    const grandTotal = list.reduce((s, x) => s + parseNum(x.amount, 0), 0);
+    const sectionsHtml = Array.from(groups.values()).sort((a, b2) => b2.sum - a.sum).map(g => `
+      <div style="margin-top:10px;">
+        <div style="background:#1e1b4b; color:#fbbf24; padding:5px 8px; font-weight:800; font-size:12px; display:flex; justify-content:space-between;">
+          <span>👤 ${escHtml(g.name)} (${g.items.length} खर्चे)</span><span>ग्रुप कुल: ₹${g.sum.toLocaleString('en-IN')}</span>
+        </div>
+        <table class="a4-table" style="margin-top:0;">
+          <thead><tr><th>#</th><th>तारीख</th><th>जगह</th><th>विवरण</th><th>रकम (₹)</th></tr></thead>
+          <tbody>${g.items.map((x, i) => `<tr><td>${i + 1}</td><td>${escHtml(x.date)}</td><td>${x.category === 'bahar' ? 'बाहर' : 'दुकान'}</td><td>${escHtml(x.desc)}</td><td><b>₹${parseNum(x.amount, 0).toLocaleString('en-IN')}</b></td></tr>`).join('')}</tbody>
+        </table>
+      </div>`).join('');
+
+    const html = `
+      <div style="text-align:center; margin-bottom:8px;">
+        <div style="font-size:17px; font-weight:900;">${escHtml(state.shopTitle)} — Expense Report</div>
+        <div style="font-size:11px;">${escHtml(state.shopSub)} • अवधि: ${escHtml(periodLbl)} • प्रिंट: ${todayStr()}</div>
+      </div>
+      ${sectionsHtml}
+      <div style="margin-top:10px; padding:8px 10px; background:#fef2f2; border:1.5px solid #dc2626; font-weight:900; font-size:14px; display:flex; justify-content:space-between;">
+        <span>GRAND TOTAL (सभी ग्रुप का कुल खर्च)</span><span>₹${grandTotal.toLocaleString('en-IN')}</span>
+      </div>`;
+    const waText = `*${state.shopTitle} — ${title}*
+कुल खर्चा: ₹${grandTotal.toLocaleString('en-IN')}
+` +
+      Array.from(groups.values()).map(g => `• ${g.name}: ₹${g.sum.toLocaleString('en-IN')} (${g.items.length} खर्चे)`).join('\n');
+    openStatementModal(title, html, waText, '');
   }
 
   function openA4ReportModal() {
-    document.getElementById('a4FromDate').value = document.getElementById('hisabFromDate')?.value || '';
-    document.getElementById('a4ToDate').value = document.getElementById('hisabToDate')?.value || '';
+    const sel = document.getElementById('a4PeriodSelect');
+    if (sel) sel.value = 'sync';
+    const b = AccountingEngine.getPeriodBounds(currentFilter);
+    document.getElementById('a4FromDate').value = b.start || '';
+    document.getElementById('a4ToDate').value = b.end || '';
     buildA4Report();
     openModal('a4ReportModal');
   }
 
   function buildA4Report() {
-    const fD = document.getElementById('a4FromDate')?.value || '';
-    const tD = document.getElementById('a4ToDate')?.value || '';
-    const rows = state.entries
-      .filter(e => (!fD || (e.date || '') >= fD) && (!tD || (e.date || '') <= tD))
-      .sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.id) - Number(b.id)));
+    const selVal = document.getElementById('a4PeriodSelect')?.value || 'sync';
+    let m;
+    if (selVal === 'custom') {
+      const fD = document.getElementById('a4FromDate')?.value || '';
+      const tD = document.getElementById('a4ToDate')?.value || '';
+      m = AccountingEngine.computePeriodMetrics('all', '', fD, tD);
+    } else {
+      const pKey = selVal === 'sync' ? currentFilter : selVal;
+      const b = AccountingEngine.getPeriodBounds(pKey);
+      document.getElementById('a4FromDate').value = b.start || '';
+      document.getElementById('a4ToDate').value = b.end || '';
+      m = AccountingEngine.computePeriodMetrics(pKey);
+    }
+    const rows = [...m.pEntries].sort((a, b) => (a.date || '').localeCompare(b.date || '') || (Number(a.id) - Number(b.id)));
 
     let totWt = 0, totSilver = 0, totLabor = 0, totBill = 0, totPaid = 0, totDue = 0;
     const bodyHtml = rows.map((e, idx) => {
@@ -2894,9 +3722,30 @@
 
     const html = `
       <div style="text-align:center;margin-bottom:8px;">
-        <div style="font-size:16px;font-weight:900;">${escHtml(state.shopTitle || 'MB Laser Creations')}</div>
-        <div style="font-size:11px;">${escHtml(state.shopSub || 'सोनी मणिलाल भुदरजी भाई • रायपुर')} • A4 हिसाब रिपोर्ट (${todayStr()})</div>
+        <div style="font-size:17px;font-weight:900;">${escHtml(state.shopTitle || 'MB Laser Creations')} — मुख्य कमाई व A4 रिपोर्ट</div>
+        <div style="font-size:11px;">${escHtml(state.shopSub || 'सोनी मणिलाल भुदरजी भाई • रायपुर')} • अवधि: <b>${escHtml(m.bounds.label)}</b> • प्रिंट: ${todayStr()}</div>
       </div>
+      <table class="a4-table" style="margin-bottom:10px; background:#f8fafc;">
+        <thead><tr><th colspan="4" style="text-align:center; background:#1e1b4b; color:#fbbf24;">📊 मुख्य कमाई रिपोर्ट (Main Income Summary)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>कुल चाँदी का वजन</b></td><td>${m.silverWeight.toFixed(2)} g</td>
+            <td><b>चाँदी की कुल रकम</b></td><td>₹${m.silverAmount.toLocaleString('en-IN')} (असली ₹${m.actualSilverAmount.toLocaleString('en-IN')} + ₹${m.extraSilverAmount.toLocaleString('en-IN')})</td>
+          </tr>
+          <tr>
+            <td><b>कुल मजदूरी</b></td><td>₹${m.totalLabor.toLocaleString('en-IN')}</td>
+            <td><b>कुल बिल (${m.billCount} बिल)</b></td><td><b>₹${m.totalBillAmount.toLocaleString('en-IN')}</b></td>
+          </tr>
+          <tr>
+            <td><b>वास्तविक प्राप्त भुगतान</b></td><td style="color:#059669;"><b>₹${m.actualCashReceived.toLocaleString('en-IN')}</b></td>
+            <td><b>कुल खर्च (${m.expenseCount} खर्चे)</b></td><td style="color:#dc2626;"><b>₹${m.totalExpense.toLocaleString('en-IN')}</b></td>
+          </tr>
+          <tr>
+            <td><b>खर्च के बाद बची कमाई (नकद)</b></td><td style="color:#059669;"><b>₹${m.netEarningsAfterExpense.toLocaleString('en-IN')}</b></td>
+            <td><b>कुल उधारी व बाकी रकम</b></td><td style="color:#dc2626;"><b>₹${m.periodUdharAmount.toLocaleString('en-IN')}</b> (कुल बकाया: ₹${m.allTimeUdharAmount.toLocaleString('en-IN')})</td>
+          </tr>
+        </tbody>
+      </table>
       <table class="a4-table">
         <thead>
           <tr><th>#</th><th>तारीख</th><th>ग्राहक</th><th>काम</th><th>चांदी (g)</th><th>भाव</th><th>चांदी कीमत</th><th>मजदूरी</th><th>कुल बिल</th><th>जमा</th><th>बाकी</th></tr>
@@ -3033,7 +3882,8 @@
           state.workCatalog = data.workCatalog;
         }
         recalcSilverStock();
-        saveState();
+        logAudit('RESTORE', 'Backup', file.name, '-', `${state.entries.length} बिल / ${state.expenses.length} खर्चे`, 'बैकअप फ़ाइल से Restore');
+        if (!saveState()) return;
         renderAll();
         closeModal('backupModal');
         toast(`✅ ${state.entries.length} एंट्री Restore हो गईं`);
@@ -3424,7 +4274,9 @@
     state.payments = [];
     state.silverStock = 0;
     state.silverPurchases = [];
-    saveState();
+    state.cashTxns = [];
+    logAudit('CLEAR_ALL', 'System', 'Admin Reset', 'All Records', 'CLEARED', 'Admin द्वारा सारा डेटा साफ़ किया गया');
+    if (!saveState()) return;
     renderSilverStockAdmin();
     renderAll();
     const pktBox = document.getElementById('adminPacketList');
@@ -3456,7 +4308,7 @@
     document.getElementById('btnSettingsAdmin')?.addEventListener('click', openAdminModal);
     document.getElementById('btnSettingsBackup')?.addEventListener('click', () => openModal('backupModal'));
 
-    document.getElementById('w-gallaHero')?.addEventListener('click', toggleCashBreakdown);
+    document.getElementById('w-gallaHero')?.addEventListener('click', openCashLedgerModal);
     document.getElementById('kpiCashInCard')?.addEventListener('click', (e) => { e.stopPropagation(); toggleCashBreakdown(); });
     document.getElementById('btnCloseCashTrace')?.addEventListener('click', (e) => { e.stopPropagation(); toggleCashBreakdown(); });
 
@@ -3485,7 +4337,56 @@
       toast('✅ चांदी भाव अपडेट हो गया');
     });
 
-    document.getElementById('btnOpenBatchVoice')?.addEventListener('click', openVoiceBatchModal);
+    document.getElementById('btnOpenCashLedger')?.addEventListener('click', openCashLedgerModal);
+    document.getElementById('btnOpenSmartAudit')?.addEventListener('click', openSmartAuditModal);
+    document.getElementById('a4PeriodSelect')?.addEventListener('change', buildA4Report);
+    document.getElementById('udharScopeMode')?.addEventListener('change', renderUdhar);
+    document.getElementById('expPeriodScope')?.addEventListener('change', renderExpenses);
+    document.getElementById('btnPrintFullExpenseReport')?.addEventListener('click', () => buildExpenseGroupReport('all', ''));
+    document.getElementById('btnPrintAllUdharReport')?.addEventListener('click', () => {
+      const scope = document.getElementById('udharScopeMode')?.value || 'all';
+      const b = AccountingEngine.getPeriodBounds(currentFilter);
+      const list = state.entries.filter(e => getEntryDue(e) > 0 && (scope !== 'period' || AccountingEngine.isDateInRange(e.date, b.start, b.end)));
+      if (!list.length) { toast('⚠️ कोई उधार बकाया नहीं है'); return; }
+      const totDue = list.reduce((s, e) => s + getEntryDue(e), 0);
+      const html = `<div style="text-align:center; margin-bottom:8px;"><div style="font-size:17px;font-weight:900;">${escHtml(state.shopTitle)} — कुल उधार रिपोर्ट</div><div style="font-size:11px;">${escHtml(scope === 'period' ? b.label : 'All Time')} • ${todayStr()}</div></div>
+        <table class="a4-table"><thead><tr><th>#</th><th>तारीख</th><th>ग्राहक</th><th>काम</th><th>कुल बिल</th><th>जमा</th><th>बाकी</th></tr></thead>
+        <tbody>${list.map((e, i) => `<tr><td>${i+1}</td><td>${escHtml(e.date)}</td><td><b>${escHtml(e.name)}</b></td><td>${escHtml(e.item)}</td><td>₹${parseNum(e.total,0).toLocaleString('en-IN')}</td><td>₹${parseNum(e.paid,0).toLocaleString('en-IN')}</td><td><b>₹${getEntryDue(e).toLocaleString('en-IN')}</b></td></tr>`).join('')}</tbody>
+        <tfoot><tr><td colspan="6"><b>कुल बकाया उधार</b></td><td><b>₹${totDue.toLocaleString('en-IN')}</b></td></tr></tfoot></table>`;
+      openStatementModal('⏳ कुल उधार रिपोर्ट', html, `*${state.shopTitle} — कुल उधार बकाया: ₹${totDue.toLocaleString('en-IN')}* (${list.length} बिल)`, '');
+    });
+    document.getElementById('btnSaveCashOpeningTarget')?.addEventListener('click', saveCashOpeningAndTarget);
+    document.getElementById('btnReconcileCashToTarget')?.addEventListener('click', reconcileCashToActualTarget);
+    document.getElementById('btnReconcileViaTxn')?.addEventListener('click', reconcileCashViaTxn);
+    document.getElementById('btnAddCashTxn')?.addEventListener('click', addManualCashTxn);
+    document.getElementById('btnPrintCashLedger')?.addEventListener('click', printCashLedgerReport);
+    document.getElementById('auditHistorySearch')?.addEventListener('input', renderAuditHistory);
+    document.getElementById('btnPrintAuditHistory')?.addEventListener('click', () => {
+      const logs = state.auditLogs || [];
+      const html = `<div style="text-align:center;margin-bottom:8px;"><div style="font-size:16px;font-weight:900;">${escHtml(state.shopTitle)} — Audit History Log</div><div style="font-size:11px;">${todayStr()}</div></div>
+        <table class="a4-table"><thead><tr><th>समय</th><th>कार्रवाई</th><th>भाग</th><th>नाम</th><th>पुरानी</th><th>नई</th><th>विवरण</th></tr></thead>
+        <tbody>${logs.map(l => `<tr><td>${escHtml(l.at)}</td><td>${escHtml(l.action)}</td><td>${escHtml(l.target)}</td><td>${escHtml(l.name)}</td><td>${escHtml(l.oldVal)}</td><td>${escHtml(l.newVal)}</td><td>${escHtml(l.detail)}</td></tr>`).join('')}</tbody></table>`;
+      openStatementModal('📜 Audit History Log', html, `${state.shopTitle} Audit Log (${logs.length} records)`, '');
+    });
+    document.getElementById('btnPrintStatement')?.addEventListener('click', () => {
+      setTimeout(() => { try { window.print(); } catch (_) { toast('⚠️ प्रिंट नहीं खुल सका'); } }, 120);
+    });
+    document.getElementById('btnShareStatementWa')?.addEventListener('click', () => {
+      const digits = String(currentStatementWaPhone || '').replace(/\D/g, '');
+      const ph = digits.length === 10 ? `91${digits}` : digits;
+      const url = ph
+        ? `https://api.whatsapp.com/send?phone=${ph}&text=${encodeURIComponent(currentStatementWaText)}`
+        : `https://api.whatsapp.com/send?text=${encodeURIComponent(currentStatementWaText)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+    document.querySelectorAll('.ds-tab-btn[data-audit-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tgt = btn.getAttribute('data-audit-tab');
+        document.querySelectorAll('.ds-tab-btn[data-audit-tab]').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('audit-panel-errors')?.classList.toggle('active', tgt === 'errors');
+        document.getElementById('audit-panel-history')?.classList.toggle('active', tgt === 'history');
+      });
+    });
     document.getElementById('btnOpenA4Report')?.addEventListener('click', openA4ReportModal);
     document.querySelectorAll('#btnHisabA4Report').forEach(btn => btn.addEventListener('click', openA4ReportModal));
     document.getElementById('btnPrintA4')?.addEventListener('click', () => {
@@ -3494,8 +4395,8 @@
         try { window.print(); } catch (_) { toast('⚠️ प्रिंट संवाद नहीं खुल सका'); }
       }, 150);
     });
-    document.getElementById('a4FromDate')?.addEventListener('change', buildA4Report);
-    document.getElementById('a4ToDate')?.addEventListener('change', buildA4Report);
+    document.getElementById('a4FromDate')?.addEventListener('change', () => { const s = document.getElementById('a4PeriodSelect'); if (s) s.value = 'custom'; buildA4Report(); });
+    document.getElementById('a4ToDate')?.addEventListener('change', () => { const s = document.getElementById('a4PeriodSelect'); if (s) s.value = 'custom'; buildA4Report(); });
 
     document.querySelectorAll('.period-btn[data-period]').forEach(btn => {
       btn.addEventListener('click', () => setPeriod(btn.getAttribute('data-period'), btn));
@@ -3584,11 +4485,7 @@
     document.getElementById('btnPickRestoreFile')?.addEventListener('click', () => document.getElementById('restoreFileInput')?.click());
     document.getElementById('restoreFileInput')?.addEventListener('change', restoreFromBackupFile);
 
-    document.getElementById('micBatchBtn')?.addEventListener('click', toggleBatchVoiceListen);
-    document.getElementById('btnParseBatch')?.addEventListener('click', parseBatchVoiceText);
-    document.getElementById('voiceBatchDate')?.addEventListener('change', parseBatchVoiceText);
-    document.getElementById('voiceBatchRaw')?.addEventListener('input', parseBatchVoiceText);
-    document.getElementById('btnSaveBatchVoice')?.addEventListener('click', saveAllParsedVoiceEntries);
+
 
     document.getElementById('adminPinForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -3665,6 +4562,63 @@
         ev.preventDefault();
         const pInp = document.getElementById('expPerson');
         if (pInp) pInp.value = expPersonChip.getAttribute('data-exp-person') || '';
+        return;
+      }
+
+      const udharStmtBtn = ev.target.closest('button[data-udhar-stmt]');
+      if (udharStmtBtn) {
+        ev.preventDefault();
+        buildCustomerUdharStatement(udharStmtBtn.getAttribute('data-udhar-stmt'), false);
+        return;
+      }
+
+      const udharWaBtn = ev.target.closest('button[data-udhar-wa]');
+      if (udharWaBtn) {
+        ev.preventDefault();
+        buildCustomerUdharStatement(udharWaBtn.getAttribute('data-udhar-wa'), true);
+        return;
+      }
+
+      const expPrintPerson = ev.target.closest('button[data-exp-print-person]');
+      if (expPrintPerson) {
+        ev.preventDefault();
+        buildExpenseGroupReport('person', expPrintPerson.getAttribute('data-exp-print-person'));
+        return;
+      }
+
+      const expPrintCat = ev.target.closest('button[data-exp-print-cat]');
+      if (expPrintCat) {
+        ev.preventDefault();
+        buildExpenseGroupReport('cat', expPrintCat.getAttribute('data-exp-print-cat'));
+        return;
+      }
+
+      const delCashTxnBtn = ev.target.closest('button[data-del-cashtxn]');
+      if (delCashTxnBtn) {
+        ev.preventDefault();
+        deleteManualCashTxn(delCashTxnBtn.getAttribute('data-del-cashtxn'));
+        return;
+      }
+
+      const auditIgnoreBtn = ev.target.closest('button[data-audit-ignore]');
+      if (auditIgnoreBtn) {
+        ev.preventDefault();
+        const iKey = auditIgnoreBtn.getAttribute('data-audit-ignore');
+        if (iKey && !state.ignoredAuditKeys.includes(iKey)) {
+          state.ignoredAuditKeys.push(iKey);
+          logAudit('AUDIT_OK', 'Smart Audit', 'Verified OK', '-', 'Ignored', iKey);
+          if (!saveState()) return;
+          renderSmartAudit();
+          renderAll();
+          toast('✅ एंट्री सही मार्क हो गई — अब यह चेतावनी नहीं दिखेगी');
+        }
+        return;
+      }
+
+      const auditFixBtn = ev.target.closest('button[data-audit-fix]');
+      if (auditFixBtn) {
+        ev.preventDefault();
+        handleAuditFixWithAdminPermission(auditFixBtn.getAttribute('data-audit-fix'), auditFixBtn.getAttribute('data-audit-target'));
         return;
       }
 
