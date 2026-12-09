@@ -1422,6 +1422,20 @@
     </div>
   </div>
 
+  <!-- DUPLICATE INSPECTOR MODAL (Click any Smart Audit duplicate to see ONLY those exact 2 entries) -->
+  <div id="dupInspectModal" class="modal-backdrop" data-modal-id="dupInspectModal">
+    <div class="modal-sheet" style="max-width:720px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <strong id="dupInspectTitle">👀 डुप्लीकेट एंट्री जाँच (दोनों एंट्री)</strong>
+        <button type="button" class="btn-outline" data-close-modal="dupInspectModal">✕</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">
+        नीचे सिर्फ़ वही 2 एंट्री दिख रही हैं जिन्हें Smart Audit ने डुप्लीकेट बताया है। आप यहीं से किसी भी एक को एडिट या डिलीट कर सकते हैं।
+      </div>
+      <div id="dupInspectList"></div>
+    </div>
+  </div>
+
   <!-- PRINT / STATEMENT PREVIEW MODAL (Used for Customer Udhar Statement & Group Expense PDF) -->
   <div id="statementModal" class="modal-backdrop" data-modal-id="statementModal">
     <div class="modal-sheet" style="max-width:880px;">
@@ -2461,8 +2475,9 @@
             pushIssue({
               level: 'warn', cat: 'संभावित Duplicate Bill',
               title: `एकदम एक जैसा बिल (5 मिनट के अंदर): ${e.name} (${e.date})`,
-              detail: `${e.item} • ₹${parseNum(e.total, 0).toLocaleString('en-IN')} (${e.weight}g) दो बार सेव हुआ है। अगर ग्राहक ने सच में 2 बार काम कराया है तो "सही है" दबाएं।`,
-              fixType: 'edit_entry', targetId: String(e.id)
+              detail: `${e.item} • ₹${parseNum(e.total, 0).toLocaleString('en-IN')} (${e.weight}g) दो बार सेव हुआ है। दोनों बिल देखने के लिए नीचे क्लिक करें।`,
+              fixType: 'edit_entry', targetId: String(e.id),
+              dupKind: 'entry', dupIds: [String(prev.id), String(e.id)]
             });
           }
         } else {
@@ -2479,7 +2494,8 @@
             level: 'warn', cat: 'पुराना/अनाथ Payment (बिल नहीं है)',
             title: `बिल डिलीट हो चुका है पर पेमेंट पड़ा है: ${p.custName || 'ग्राहक'} (${p.date})`,
             detail: `₹${parseNum(p.amount, 0).toLocaleString('en-IN')} का यह पेमेंट किसी डिलीट हुए बिल का बचा हुआ रिकॉर्ड है। इसे हटाने के लिए "सुधारें" दबाएं।`,
-            fixType: 'del_orphan_payment', targetId: String(p.id)
+            fixType: 'del_orphan_payment', targetId: String(p.id),
+            dupKind: 'payment', dupIds: [String(p.id)]
           });
           return;
         }
@@ -2491,8 +2507,9 @@
             pushIssue({
               level: 'warn', cat: 'संभावित Duplicate Payment',
               title: `एकदम एक जैसा भुगतान (5 मिनट के अंदर): ${p.custName || 'ग्राहक'} (${p.date})`,
-              detail: `₹${parseNum(p.amount, 0).toLocaleString('en-IN')} दो बार जमा हुआ है। अगर सही है तो "सही है" दबाएं।`,
-              fixType: 'edit_entry', targetId: String(p.entryId)
+              detail: `₹${parseNum(p.amount, 0).toLocaleString('en-IN')} दो बार जमा हुआ है। दोनों पेमेंट देखने के लिए नीचे क्लिक करें।`,
+              fixType: 'edit_entry', targetId: String(p.entryId),
+              dupKind: 'payment', dupIds: [String(prevP.id), String(p.id)]
             });
           }
         } else {
@@ -2511,8 +2528,9 @@
             pushIssue({
               level: 'warn', cat: 'संभावित Duplicate Expense',
               title: `एकदम एक जैसा खर्चा (5 मिनट के अंदर): ${x.desc} (${x.date})`,
-              detail: `₹${parseNum(x.amount, 0).toLocaleString('en-IN')} (${x.person || 'दुकान'}) दो बार दर्ज हुआ है। अगर सही है तो "सही है" दबाएं।`,
-              fixType: 'goto_expense', targetId: String(x.id)
+              detail: `₹${parseNum(x.amount, 0).toLocaleString('en-IN')} (${x.person || 'दुकान'}) दो बार दर्ज हुआ है। दोनों खर्चे देखने के लिए नीचे क्लिक करें।`,
+              fixType: 'goto_expense', targetId: String(x.id),
+              dupKind: 'expense', dupIds: [String(prevX.id), String(x.id)]
             });
           }
         } else {
@@ -3528,11 +3546,83 @@ Closing Balance: ₹${cl.periodClosing}`, '');
             <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">${escHtml(iss.detail)}</div>
           </div>
           <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            ${(iss.dupKind && Array.isArray(iss.dupIds) && iss.dupIds.length) ? `<button type="button" class="btn-gold" style="padding:6px 9px; font-size:11px;" data-audit-inspect-kind="${escHtml(iss.dupKind)}" data-audit-inspect-ids="${escHtml(iss.dupIds.join(','))}">👀 दोनों एंट्री देखें</button>` : ''}
             <button type="button" class="btn-green" style="padding:6px 8px; font-size:11px;" data-audit-ignore="${escHtml(iss.issueKey || '')}">✅ सही है</button>
             <button type="button" class="btn-dark" style="padding:6px 9px; font-size:11px;" data-audit-fix="${escHtml(iss.fixType)}" data-audit-target="${escHtml(iss.targetId)}">🔐 सुधारें</button>
           </div>
         </div>
       </div>`).join('');
+  }
+
+  function openDuplicateInspector(kind, idsCsv) {
+    const ids = String(idsCsv || '').split(',').map(s => s.trim()).filter(Boolean);
+    const listEl = document.getElementById('dupInspectList');
+    const titleEl = document.getElementById('dupInspectTitle');
+    if (!listEl) return;
+
+    if (kind === 'entry') {
+      if (titleEl) titleEl.textContent = `👀 डुप्लीकेट बिल जाँच (${ids.length} एंट्री)`;
+      const matched = (state.entries || []).filter(e => ids.includes(String(e.id)));
+      if (!matched.length) {
+        listEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">ये एंट्री अब मौजूद नहीं हैं (शायद डिलीट हो चुकी हैं)।</div>';
+      } else {
+        listEl.innerHTML = matched.map((e, idx) => `
+          <div class="card" style="border:1.5px solid var(--accent); padding:10px 12px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge-packet">एंट्री #${idx + 1} • ID: ${escHtml(String(e.id))}</span>
+              <span style="font-size:11px; color:var(--muted);">📅 ${escHtml(e.date || '')}</span>
+            </div>
+            <div style="font-weight:900; font-size:14px;">${escHtml(e.name || 'ग्राहक')} — ${escHtml(e.item || '')}</div>
+            <div style="font-size:12px; margin-top:4px;">
+              वजन: <b>${parseNum(e.weight, 0).toFixed(2)}g</b> • कुल बिल: <b>₹${parseNum(e.total, 0).toLocaleString('en-IN')}</b> • जमा: <b>₹${parseNum(e.paid, 0).toLocaleString('en-IN')}</b> • छूट: <b>₹${parseNum(e.discount, 0).toLocaleString('en-IN')}</b>
+            </div>
+            ${e.note ? `<div style="font-size:11px; color:var(--muted); margin-top:2px;">नोट: ${escHtml(e.note)}</div>` : ''}
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-blue" data-dup-edit-entry="${escHtml(String(e.id))}">✏️ एडिट करें</button>
+              <button type="button" class="btn-red" data-dup-del-entry="${escHtml(String(e.id))}">🗑️ यह एंट्री डिलीट करें</button>
+            </div>
+          </div>`).join('');
+      }
+    } else if (kind === 'expense') {
+      if (titleEl) titleEl.textContent = `👀 डुप्लीकेट खर्चा जाँच (${ids.length} एंट्री)`;
+      const matched = (state.expenses || []).filter(x => ids.includes(String(x.id)));
+      if (!matched.length) {
+        listEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">ये खर्चे अब मौजूद नहीं हैं।</div>';
+      } else {
+        listEl.innerHTML = matched.map((x, idx) => `
+          <div class="card" style="border:1.5px solid var(--red); padding:10px 12px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge-udhar">खर्चा #${idx + 1} • ID: ${escHtml(String(x.id))}</span>
+              <span style="font-size:11px; color:var(--muted);">📅 ${escHtml(x.date || '')}</span>
+            </div>
+            <div style="font-weight:900; font-size:14px;">${escHtml(x.desc || 'खर्चा')} — ₹${parseNum(x.amount, 0).toLocaleString('en-IN')}</div>
+            <div style="font-size:12px; color:var(--muted); margin-top:3px;">व्यक्ति: <b>${escHtml(x.person || 'दुकान')}</b> • जगह: <b>${x.category === 'bahar' ? 'बाहर' : 'दुकान'}</b></div>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-red" data-dup-del-exp="${escHtml(String(x.id))}">🗑️ यह खर्चा डिलीट करें</button>
+            </div>
+          </div>`).join('');
+      }
+    } else if (kind === 'payment') {
+      if (titleEl) titleEl.textContent = `👀 डुप्लीकेट पेमेंट जाँच (${ids.length} एंट्री)`;
+      const matched = (state.payments || []).filter(p => ids.includes(String(p.id)));
+      if (!matched.length) {
+        listEl.innerHTML = '<div class="card" style="text-align:center;color:var(--muted);">ये पेमेंट अब मौजूद नहीं हैं।</div>';
+      } else {
+        listEl.innerHTML = matched.map((p, idx) => `
+          <div class="card" style="border:1.5px solid var(--green); padding:10px 12px; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span class="badge badge-paid">पेमेंट #${idx + 1} • ID: ${escHtml(String(p.id))}</span>
+              <span style="font-size:11px; color:var(--muted);">📅 ${escHtml(p.date || '')}</span>
+            </div>
+            <div style="font-weight:900; font-size:14px;">${escHtml(p.custName || 'ग्राहक')} — ₹${parseNum(p.amount, 0).toLocaleString('en-IN')}</div>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">Bill ID: ${escHtml(String(p.entryId || '-'))} ${p.note ? '• ' + escHtml(p.note) : ''}</div>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-red" data-dup-del-pay="${escHtml(String(p.id))}">🗑️ यह पेमेंट डिलीट करें</button>
+            </div>
+          </div>`).join('');
+      }
+    }
+    openModal('dupInspectModal');
   }
 
   function handleAuditFixWithAdminPermission(fixType, targetId) {
@@ -4624,6 +4714,77 @@ ${waLines}
       if (delCashTxnBtn) {
         ev.preventDefault();
         deleteManualCashTxn(delCashTxnBtn.getAttribute('data-del-cashtxn'));
+        return;
+      }
+
+      const auditInspectBtn = ev.target.closest('button[data-audit-inspect-kind]');
+      if (auditInspectBtn) {
+        ev.preventDefault();
+        openDuplicateInspector(auditInspectBtn.getAttribute('data-audit-inspect-kind'), auditInspectBtn.getAttribute('data-audit-inspect-ids'));
+        return;
+      }
+
+      const dupEditEntryBtn = ev.target.closest('button[data-dup-edit-entry]');
+      if (dupEditEntryBtn) {
+        ev.preventDefault();
+        closeModal('dupInspectModal');
+        closeModal('smartAuditModal');
+        startEditEntryInTab(dupEditEntryBtn.getAttribute('data-dup-edit-entry'));
+        return;
+      }
+
+      const dupDelEntryBtn = ev.target.closest('button[data-dup-del-entry]');
+      if (dupDelEntryBtn) {
+        ev.preventDefault();
+        const sid = dupDelEntryBtn.getAttribute('data-dup-del-entry');
+        const pin = window.prompt('डिलीट करने के लिए Admin PIN दर्ज करें (डिफ़ॉल्ट: 1234):');
+        if (pin === null) return;
+        if (String(pin).trim() !== String(state.pin)) { toast('❌ गलत Admin PIN'); return; }
+        const deletedObj = state.entries.find(e => String(e.id) === String(sid));
+        state.entries = state.entries.filter(e => String(e.id) !== String(sid));
+        state.payments = state.payments.filter(p => String(p.entryId) !== String(sid));
+        recalcSilverStock();
+        if (deletedObj) logAudit('DELETE', 'Bill (Audit)', deletedObj.name, `Total ₹${deletedObj.total}`, 'DELETED', `ता. ${deletedObj.date}`);
+        if (!saveState()) return;
+        closeModal('dupInspectModal');
+        renderSmartAudit();
+        renderAll();
+        toast('🗑️ डुप्लीकेट बिल डिलीट हो गया');
+        return;
+      }
+
+      const dupDelExpBtn = ev.target.closest('button[data-dup-del-exp]');
+      if (dupDelExpBtn) {
+        ev.preventDefault();
+        const sid = dupDelExpBtn.getAttribute('data-dup-del-exp');
+        const pin = window.prompt('डिलीट करने के लिए Admin PIN दर्ज करें (डिफ़ॉल्ट: 1234):');
+        if (pin === null) return;
+        if (String(pin).trim() !== String(state.pin)) { toast('❌ गलत Admin PIN'); return; }
+        deleteExpense(sid);
+        closeModal('dupInspectModal');
+        renderSmartAudit();
+        return;
+      }
+
+      const dupDelPayBtn = ev.target.closest('button[data-dup-del-pay]');
+      if (dupDelPayBtn) {
+        ev.preventDefault();
+        const sid = dupDelPayBtn.getAttribute('data-dup-del-pay');
+        const pin = window.prompt('डिलीट करने के लिए Admin PIN दर्ज करें (डिफ़ॉल्ट: 1234):');
+        if (pin === null) return;
+        if (String(pin).trim() !== String(state.pin)) { toast('❌ गलत Admin PIN'); return; }
+        const target = (state.payments || []).find(p => String(p.id) === String(sid));
+        if (target) {
+          const parent = (state.entries || []).find(e => String(e.id) === String(target.entryId));
+          if (parent) parent.paid = Math.max(0, parseNum(parent.paid, 0) - parseNum(target.amount, 0));
+          logAudit('DELETE', 'Payment (Audit)', target.custName || 'ग्राहक', `₹${target.amount}`, 'DELETED', `ता. ${target.date}`);
+        }
+        state.payments = (state.payments || []).filter(p => String(p.id) !== String(sid));
+        if (!saveState()) return;
+        closeModal('dupInspectModal');
+        renderSmartAudit();
+        renderAll();
+        toast('🗑️ डुप्लीकेट पेमेंट डिलीट हो गया');
         return;
       }
 
